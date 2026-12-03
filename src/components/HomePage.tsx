@@ -8,6 +8,7 @@ import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
+import PublicationsSection from "@/components/section/publications-section";
 import WorkSection from "@/components/section/work-section";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -37,6 +38,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
           <WorkSection />
         </BlurFade>
       </div>
+    </section>
+  ),
+  publications: (
+    <section id="publications">
+      <PublicationsSection />
     </section>
   ),
   education: (

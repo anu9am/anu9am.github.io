@@ -26,26 +26,27 @@ export const DATA = {
   sections: {
     about: { order: 0, enabled: false, heading: "About" },
     work: { order: 1, enabled: true, heading: "Research & Work Experience", presentLabel: "Present" },
+    publications: { order: 2, enabled: true, heading: "Research Publications" },
     projects: {
-      order: 2, enabled: true,
+      order: 3, enabled: true,
       label: "My Projects",
       heading: "Featured Robotics & Edge AI Projects",
       text: "From self-balancing robots to FPGA-based maze solvers, here are some of the hardware and software systems I have built.",
     },
     hackathons: {
-      order: 3, enabled: true,
+      order: 4, enabled: true,
       label: "Competitions",
       heading: "Hackathons & Achievements",
       text: "I actively compete in national and international engineering challenges, building rapid prototypes that solve real-world problems.",
     },
-    education: { order: 4, enabled: true, heading: "Education" },
-    skills: { order: 5, enabled: true, heading: "Skills" },
+    education: { order: 5, enabled: true, heading: "Education" },
+    skills: { order: 6, enabled: true, heading: "Skills" },
     photos: {
-      order: 6, enabled: false,
+      order: 7, enabled: false,
       heading: "My Recent Travels",
     },
     contact: {
-      order: 7, enabled: true,
+      order: 8, enabled: true,
       label: "Contact",
       heading: "Get in Touch",
       text: "Whether you have a question about my robotics projects, research, or just want to connect, feel free to send me an email!",
@@ -263,5 +264,54 @@ export const DATA = {
       date: "Filed on Jun'25",
       logoUrl: "/Logos/Patent.png",
     }
+  ],
+  publications: [
+    {
+      category: "Accepted & Presented Conference Papers",
+      items: [
+        {
+          title:
+            "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots",
+          conference:
+            "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
+          authors: [
+            { text: "A. Kumari, " },
+            { text: "A. Chatterjee", bold: true },
+            { text: ", & R. Srivastava (2026)" },
+          ],
+          preprint: "10.48550/arXiv.2609.36091",
+          preprintUrl: "https://doi.org/10.48550/arXiv.2609.36091",
+          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/INSPECT.png")
+        },
+        {
+          title:
+            "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots",
+          conference:
+            "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
+          authors: [
+            { text: "A. Chatterjee", bold: true },
+            { text: " & A. Kumari (2026)" },
+          ],
+          preprint: "10.48550/arXiv.2609.35700",
+          preprintUrl: "https://doi.org/10.48550/arXiv.2609.35700",
+          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/CINS.png")
+        },
+      ],
+    },
+    {
+      category: "Manuscripts Under Review",
+      items: [
+        {
+          title:
+            "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control",
+          conference: "Submitted to: 2027 IEEE RoboSoft",
+          authors: [
+            { text: "A. Chatterjee*", bold: true },
+            { text: ", A. Kumari*, K. Gilday, & J. Hughes (2027) (*Equal contribution)" },
+          ],
+          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/RoboSoft.png")
+        },
+      ],
+    },
   ],
 } as const;
