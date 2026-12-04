@@ -277,7 +277,7 @@ export const DATA = {
           authors: [
             { text: "A. Kumari, " },
             { text: "A. Chatterjee", bold: true },
-            { text: ", & R. Srivastava (2026)" },
+            { text: ", & R. Srivastava" },
           ],
           preprint: "10.48550/arXiv.2609.36091",
           preprintUrl: "https://doi.org/10.48550/arXiv.2609.36091",
@@ -290,7 +290,7 @@ export const DATA = {
             "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
           authors: [
             { text: "A. Chatterjee", bold: true },
-            { text: " & A. Kumari (2026)" },
+            { text: " & A. Kumari" },
           ],
           preprint: "10.48550/arXiv.2609.35700",
           preprintUrl: "https://doi.org/10.48550/arXiv.2609.35700",
@@ -304,10 +304,11 @@ export const DATA = {
         {
           title:
             "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control",
-          conference: "Submitted to: 2027 IEEE RoboSoft",
+          conference:
+            "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft)",
           authors: [
             { text: "A. Chatterjee*", bold: true },
-            { text: ", A. Kumari*, K. Gilday, & J. Hughes (2027) (*Equal contribution)" },
+            { text: ", A. Kumari*, K. Gilday, & J. Hughes (*Equal contribution)" },
           ],
           logoUrl: "/Logos/RoboSoft27.svg",
         },
