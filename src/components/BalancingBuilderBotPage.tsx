@@ -63,7 +63,7 @@ export default function BalancingBuilderBotPage() {
                 </p>
                 <div className="group flex items-start gap-4 w-full text-left mt-2">
                   <img
-                    src="/Logos/eYantra.png"
+                    src="/Logos/eYantra.svg"
                     alt="e-Yantra Robotics Competition"
                     className="size-14 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-muted"
                   />

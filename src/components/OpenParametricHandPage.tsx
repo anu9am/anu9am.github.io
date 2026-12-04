@@ -140,7 +140,7 @@ export default function OpenParametricHandPage() {
               className="group flex items-start md:items-center gap-4 w-full text-left py-4 hover:bg-muted/50 rounded-xl px-2 -mx-2 transition-colors cursor-pointer"
             >
               <img
-                src="/Logos/EPFL.png"
+                src="/Logos/EPFL.svg"
                 alt="CREATE Lab, EPFL"
                 className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
               />

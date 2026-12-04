@@ -101,7 +101,7 @@ export const DATA = {
       location: "EPFL, Switzerland",
       title: "Research Intern",
       guide: "Prof. Josie Hughes", // Added new custom field
-      logoUrl: "/Logos/EPFL.png",
+      logoUrl: "/Logos/EPFL.svg",
       start: "Mar'26",
       end: "Jul'26",
       description:
@@ -114,7 +114,7 @@ export const DATA = {
       location: "IIT Madras, India",
       title: "Academic Research Intern",
       guide: "Prof. Jayaraj Joseph", // Added new custom field
-      logoUrl: "/Logos/IIT_Madras.png",
+      logoUrl: "/Logos/IIT_Madras.svg",
       start: "Sep'25",
       end: "Nov'25",
       description:
@@ -127,7 +127,7 @@ export const DATA = {
       location: "IIT Bombay, India",
       title: "Project Intern",
       guide: "Prof. Kavi Arya", // Added new custom field
-      logoUrl: "/Logos/IIT_Bombay.png",
+      logoUrl: "/Logos/IIT_Bombay.svg",
       start: "May'25",
       end: "Jul'25",
       description:
@@ -139,7 +139,7 @@ export const DATA = {
       school: "Dr. A. P. J. Abdul Kalam Technical University",
       degree: "Bachelor of Technology",
       department: "Electronics and Communication Engineering",
-      logoUrl: "/Logos/AKTU.png", // Ensure you have an appropriate logo, or leave blank/remove this line
+      logoUrl: "/Logos/AKTU.svg", // Ensure you have an appropriate logo, or leave blank/remove this line
       start: "Oct'23",
       end: "Jul'27",
     },
@@ -224,7 +224,7 @@ export const DATA = {
       dates: "2024-25 and 2025-26",
       location: "IIT Bombay",
       description: "Participated twice: In 2024-25, built the Balancing Builder Bot and secured 4th place internationally. In 2025-26, built the Maze Solver Bot and achieved a top 10 rank among over 680 teams.",
-      image: "/Logos/eYantra.png",
+      image: "/Logos/eYantra.svg",
       win: "Multiple International & National Ranks",
       links: [],
     },
@@ -233,7 +233,7 @@ export const DATA = {
       dates: "Sep'25 - Nov'25",
       location: "HMEL",
       description: "Proposed a systems-level concept integrating offshore renewables, desalination, and hydrogen production as Dynamic Floating Hydrogen Islands.",
-      image: "/Logos/HMEL.png",
+      image: "/Logos/HMEL.svg",
       win: "2nd Position Nationally",
       links: [],
     },
@@ -242,7 +242,7 @@ export const DATA = {
       dates: "Aug'25 - Sep'25",
       location: "AICRA",
       description: "Competed in the high-speed autonomous navigation challenge by building and programming a custom STM32-based Fast Line Follower robot with yaw stabilization.",
-      image: "/Logos/Technoxian.png",
+      image: "/Logos/Technoxian.svg",
       win: "",
       links: [],
     },
@@ -251,7 +251,7 @@ export const DATA = {
       dates: "Sep'24 - Oct'24",
       location: "BETIC Lab, IIT Bombay",
       description: "Designed and built the 'Derma Scan', a portable CNN-based dermatological screening device with optimized on-device inference.",
-      image: "/Logos/BETIC.png", // Kept BETIC logo since MEDHA was held there, update if you have a specific MEDHA logo
+      image: "/Logos/BETIC.svg", // Kept BETIC logo since MEDHA was held there, update if you have a specific MEDHA logo
       win: "Best Prototype",
       links: [],
     },
@@ -262,7 +262,7 @@ export const DATA = {
       status: "Published",
       applicationNumber: "202511061177",
       date: "Filed on Jun'25",
-      logoUrl: "/Logos/Patent.png",
+      logoUrl: "/Logos/Patent.svg",
     }
   ],
   publications: [
@@ -281,7 +281,7 @@ export const DATA = {
           ],
           preprint: "10.48550/arXiv.2609.36091",
           preprintUrl: "https://doi.org/10.48550/arXiv.2609.36091",
-          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/INSPECT.png")
+          logoUrl: "/Logos/INSPECT26.svg",
         },
         {
           title:
@@ -294,7 +294,7 @@ export const DATA = {
           ],
           preprint: "10.48550/arXiv.2609.35700",
           preprintUrl: "https://doi.org/10.48550/arXiv.2609.35700",
-          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/CINS.png")
+          logoUrl: "/Logos/CINS26.svg",
         },
       ],
     },
@@ -309,7 +309,7 @@ export const DATA = {
             { text: "A. Chatterjee*", bold: true },
             { text: ", A. Kumari*, K. Gilday, & J. Hughes (2027) (*Equal contribution)" },
           ],
-          logoUrl: "", // Add conference logo path here later (e.g., "/Logos/RoboSoft.png")
+          logoUrl: "/Logos/RoboSoft27.svg",
         },
       ],
     },

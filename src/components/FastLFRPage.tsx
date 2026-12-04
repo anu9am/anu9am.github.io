@@ -123,7 +123,7 @@ export default function FastLFRPage() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="group flex items-start md:items-center gap-4 w-full text-left py-4 hover:bg-muted/50 rounded-xl px-2 -mx-2 transition-colors">
               <img
-                src="/Logos/Technoxian.png"
+                src="/Logos/Technoxian.svg"
                 alt="Technoxian World Robotics Championship"
                 className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
               />

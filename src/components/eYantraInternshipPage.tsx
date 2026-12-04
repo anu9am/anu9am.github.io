@@ -71,7 +71,7 @@ export default function eYantraInternshipPage() {
               <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
                 <img 
                   alt="IIT Bombay" 
-                  src="/Logos/IIT_Bombay.png" 
+                  src="/Logos/IIT_Bombay.svg" 
                   className="w-full h-full object-cover" 
                 />
               </div>
