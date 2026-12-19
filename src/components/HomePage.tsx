@@ -6,6 +6,7 @@ import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
+import LeadershipSection from "@/components/section/leadership-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import PublicationsSection from "@/components/section/publications-section";
@@ -133,6 +134,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
       <BlurFade delay={BLUR_FADE_DELAY * 13}>
         <HackathonsSection />
       </BlurFade>
+    </section>
+  ),
+  leadership: (
+    <section id="leadership">
+      <LeadershipSection />
     </section>
   ),
   photos: <PhotosSection />,

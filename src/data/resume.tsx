@@ -39,14 +39,15 @@ export const DATA = {
       heading: "Hackathons & Achievements",
       text: "I actively compete in national and international engineering challenges, building rapid prototypes that solve real-world problems.",
     },
-    education: { order: 5, enabled: true, heading: "Education" },
-    skills: { order: 6, enabled: true, heading: "Skills" },
+    leadership: { order: 5, enabled: true, heading: "Leadership & Mentorship" },
+    education: { order: 6, enabled: true, heading: "Education" },
+    skills: { order: 7, enabled: true, heading: "Skills" },
     photos: {
-      order: 7, enabled: false,
+      order: 8, enabled: false,
       heading: "My Recent Travels",
     },
     contact: {
-      order: 8, enabled: true,
+      order: 9, enabled: true,
       label: "Contact",
       heading: "Get in Touch",
       text: "Whether you have a question about my robotics projects, research, or just want to connect, feel free to send me an email!",
@@ -313,6 +314,17 @@ export const DATA = {
           logoUrl: "/Logos/RoboSoft27.svg",
         },
       ],
+    },
+  ],
+  leadership: [
+    {
+      title: "Global Soft Robotics Day 2026 (IEEE RAS Technical Committee on Soft Robotics)",
+      role: "Co-Organiser of India Hub",
+      date: "20th November 2026",
+      location: "Delhi-NCR, India",
+      description:
+        "Co-organised the India Hub, aligning with international hubs in Switzerland, Boston, Mexico, Australia, and Nigeria to direct speaker coordination, young researcher presentations, and national participant outreach for in-person technical events at KIET Deemed to be University.",
+      logoUrl: "",
     },
   ],
 } as const;
