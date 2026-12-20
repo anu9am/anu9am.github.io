@@ -18,7 +18,7 @@ export const DATA = {
   location: "Uttar Pradesh, India", //[cite: 6]
   locationLink: "https://www.google.com/maps/place/Uttar+Pradesh",
   description:
-    "Electronics and Communication Engineering student passionate about Robot Operating System (ROS2), Edge AI, and autonomous navigation.", //[cite: 6]
+    "Research Intern at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
   summary:
     "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
   avatarUrl: "/me.png",
@@ -103,8 +103,8 @@ export const DATA = {
       title: "Research Intern",
       guide: "Prof. Josie Hughes", // Added new custom field
       logoUrl: "/Logos/EPFL.svg",
-      start: "Mar'26",
-      end: "Jul'26",
+      start: "Mar 2026",
+      end: null,
       description:
         "Working on control and actuation systems for the Open Parametric Hand (OPH) in prosthetic applications. Designing feedback loops for smart actuators, tuning control parameters for stable movements, and integrating actuator systems with overall hardware architecture.",
     },
@@ -116,8 +116,8 @@ export const DATA = {
       title: "Academic Research Intern",
       guide: "Prof. Jayaraj Joseph", // Added new custom field
       logoUrl: "/Logos/IIT_Madras.svg",
-      start: "Sep'25",
-      end: "Nov'25",
+      start: "Sep 2025",
+      end: "Nov 2025",
       description:
         "Configured and characterized the MAX30009 Bioimpedance (BioZ) analog front-end. Tuned analog and digital signal-conditioning stages including high-pass/low-pass filters and baseline drift removal to improve signal integrity.",
     },
@@ -129,8 +129,8 @@ export const DATA = {
       title: "Project Intern",
       guide: "Prof. Kavi Arya", // Added new custom field
       logoUrl: "/Logos/IIT_Bombay.svg",
-      start: "May'25",
-      end: "Jul'25",
+      start: "May 2025",
+      end: "Jul 2025",
       description:
         "Designed and implemented dual autonomous navigation systems for a two-wheeled self-balancing robot. Integrated PID control for path tracking and LQR control for balance using differential motor actuation.",
     },
@@ -141,15 +141,15 @@ export const DATA = {
       degree: "Bachelor of Technology",
       department: "Electronics and Communication Engineering",
       logoUrl: "/Logos/AKTU.svg", // Ensure you have an appropriate logo, or leave blank/remove this line
-      start: "Oct'23",
-      end: "Jul'27",
+      start: "Oct 2023",
+      end: "Jul 2027",
     },
   ],
   projects: [
     {
       title: "Open Parametric Hand",
       href: "/OpenParametricHand",
-      dates: "Mar'26 - Jul'26",
+      dates: "Mar 2026 - Jul 2026",
       active: true,
       description:
         "Developed control and actuation systems for a bionic hand using biomimetic tendon-driven actuation. Designed smart feedback loops to improve dexterity and responsiveness across different grasping tasks.",
@@ -161,7 +161,7 @@ export const DATA = {
     {
       title: "Autonomous Self Balancing Robot",
       href: "/AutonomousSBR",
-      dates: "May'25 - Jul'25",
+      dates: "May 2025 - Jul 2025",
       active: true,
       description:
         "Designed and implemented dual autonomous navigation systems (Vision-based and Line-based) on a two-wheeled self-balancing robot utilizing MPU6050, motor encoders, and LQR/PID control loops.",
@@ -173,7 +173,7 @@ export const DATA = {
     {
       title: "Maze Solver Bot",
       href: "/MazeSolverBot",
-      dates: "Aug'25 - Mar'26",
+      dates: "Aug 2025 - Mar 2026",
       active: true,
       description:
         "Developed an FPGA-based autonomous maze-solving robot using Verilog HDL for post-harvest agricultural optimization. Implemented full hardware pipeline for real-time navigation and microclimate monitoring.",
@@ -185,7 +185,7 @@ export const DATA = {
     {
       title: "Balancing Builder Bot",
       href: "/BalancingBuilderBot",
-      dates: "Aug'24 - Mar'25",
+      dates: "Aug 2024 - Mar 2025",
       active: true,
       description:
         "Developed a two-wheeled self-balancing robot integrating inverted-pendulum dynamics, IMU-based state estimation, and an autonomous pick-and-place mechanism themed for smart-city infrastructure.",
@@ -197,7 +197,7 @@ export const DATA = {
     {
       title: "Fast Line Follower",
       href: "/FastLFR",
-      dates: "Aug'25 - Sep'25",
+      dates: "Aug 2025 - Sep 2025",
       active: true,
       description:
         "Built a high-speed STM32-based line-follower robot using Pololu QTRX-16MD sensors and encoder-equipped micro metal-gear motors for precise and responsive navigation.",
@@ -209,7 +209,7 @@ export const DATA = {
     {
       title: "Derma Scan",
       href: "/DermaScan",
-      dates: "Sep'24 - Oct'24",
+      dates: "Sep 2024 - Oct 2024",
       active: true,
       description:
         "Designed and built a portable dermatological screening device using Raspberry Pi and a camera module. Deployed CNN-based image classification with optimized on-device inference.",
@@ -222,16 +222,16 @@ export const DATA = {
   hackathons: [
     {
       title: "e-Yantra Robotics Competition",
-      dates: "2024-25 and 2025-26",
+      dates: "2024-2025 and 2025-2026",
       location: "IIT Bombay",
-      description: "Participated twice: In 2024-25, built the Balancing Builder Bot and secured 4th place internationally. In 2025-26, built the Maze Solver Bot and achieved a top 10 rank among over 680 teams.",
+      description: "Participated twice: In 2024-2025, built the Balancing Builder Bot and secured 4th place internationally. In 2025-2026, built the Maze Solver Bot and achieved a top 10 rank among over 680 teams.",
       image: "/Logos/eYantra.svg",
       win: "Multiple International & National Ranks",
       links: [],
     },
     {
       title: "QUEST 2025 Innovation Challenge",
-      dates: "Sep'25 - Nov'25",
+      dates: "Sep 2025 - Nov 2025",
       location: "HMEL",
       description: "Proposed a systems-level concept integrating offshore renewables, desalination, and hydrogen production as Dynamic Floating Hydrogen Islands.",
       image: "/Logos/HMEL.svg",
@@ -240,7 +240,7 @@ export const DATA = {
     },
     {
       title: "Technoxian World Robotics Championship",
-      dates: "Aug'25 - Sep'25",
+      dates: "Aug 2025 - Sep 2025",
       location: "AICRA",
       description: "Competed in the high-speed autonomous navigation challenge by building and programming a custom STM32-based Fast Line Follower robot with yaw stabilization.",
       image: "/Logos/Technoxian.svg",
@@ -249,7 +249,7 @@ export const DATA = {
     },
     {
       title: "Medical Device Hackathon",
-      dates: "Sep'24 - Oct'24",
+      dates: "Sep 2024 - Oct 2024",
       location: "BETIC Lab, IIT Bombay",
       description: "Designed and built the 'Derma Scan', a portable CNN-based dermatological screening device with optimized on-device inference.",
       image: "/Logos/BETIC.svg", // Kept BETIC logo since MEDHA was held there, update if you have a specific MEDHA logo
@@ -262,7 +262,7 @@ export const DATA = {
       title: "A Dual-Module System for Skin Condition Detection Using Machine Learning",
       status: "Published",
       applicationNumber: "202511061177",
-      date: "Filed on Jun'25",
+      date: "Filed on Jun 2025",
       logoUrl: "/Logos/Patent.svg",
     }
   ],

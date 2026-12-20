@@ -135,7 +135,7 @@ export default function FastLFRPage() {
                   AICRA, India
                 </div>
                 <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                  Aug'2025 - Sep'2025
+                  Aug 2025 - Sep 2025
                 </div>
               </div>
             </div>

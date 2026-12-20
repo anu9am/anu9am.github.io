@@ -75,7 +75,7 @@ export default function MazeSolverBotPage() {
                       />
                     </div>
                     <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                      2025-26 Season <span className="block sm:inline">(Top 10 Rank among 680+ teams)</span>
+                      2025-2026 Season <span className="block sm:inline">(Top 10 Rank among 680+ teams)</span>
                     </div>
                   </div>
                 </div>

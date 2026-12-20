@@ -67,7 +67,7 @@ export default function CREATEInternshipPage() {
                 </h2>
                 {/* Internship Duration */}
                 <p className="text-lg font-medium text-muted-foreground italic mt-1">
-                  March 2026 - July 2026
+                  March 2026 - Present
                 </p>
               </BlurFade>
             </div>
@@ -90,7 +90,7 @@ export default function CREATEInternshipPage() {
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I worked as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. My work focused on developing and optimizing the control and actuation system for the Open Parametric Hand (OPH), a research platform for next-generation prosthetic hands. The internship involved studying the biomechanics of the human hand, biomimetic tendon-driven actuation, and designing intelligent feedback-controlled systems to improve dexterity and responsiveness for prosthetic applications.
+              I am working as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. My work focuses on developing and optimizing the control and actuation system for the Open Parametric Hand (OPH), a research platform for next-generation prosthetic hands. The internship involves studying the biomechanics of the human hand, biomimetic tendon-driven actuation, and designing intelligent feedback-controlled systems to improve dexterity and responsiveness for prosthetic applications.
             </p>
           </div>
         </BlurFade>

@@ -80,7 +80,7 @@ export default function BalancingBuilderBotPage() {
                       />
                     </div>
                     <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                      2024-25 Season <span className="block sm:inline">(4th Place Internationally)</span>
+                      2024-2025 Season <span className="block sm:inline">(4th Place Internationally)</span>
                     </div>
                   </div>
                 </div>

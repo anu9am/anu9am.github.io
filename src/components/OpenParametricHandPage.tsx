@@ -152,7 +152,7 @@ export default function OpenParametricHandPage() {
                   EPFL, Switzerland
                 </div>
                 <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                  Mar'2026 - Jul'2026
+                  Mar 2026 - Present
                 </div>
               </div>
               <div className="shrink-0 text-muted-foreground group-hover:text-primary transform transition-transform duration-300 group-hover:translate-x-1 pr-2">

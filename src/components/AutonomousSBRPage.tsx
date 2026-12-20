@@ -204,7 +204,7 @@ export default function AutonomousSBRPage() {
                   IIT Bombay, India
                 </div>
                 <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                  May'2025 - Jul'2025
+                  May 2025 - Jul 2025
                 </div>
               </div>
               <div className="shrink-0 text-muted-foreground group-hover:text-primary transform transition-transform duration-300 group-hover:translate-x-1 pr-2">
