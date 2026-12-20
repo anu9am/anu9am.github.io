@@ -9,7 +9,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 
   if (!src || imageError) {
     return (
-      <div className="size-12 md:size-16 p-1 border rounded-xl shadow ring-4 ring-border bg-muted flex-none" />
+      <div className="homepage-logo" />
     );
   }
 
@@ -17,7 +17,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      className="size-12 md:size-16 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none"
+      className="homepage-logo"
       onError={() => setImageError(true)}
     />
   );

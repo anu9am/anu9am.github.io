@@ -62,10 +62,10 @@ const sectionComponents: Record<string, React.ReactNode> = {
                   <img
                     src={education.logoUrl}
                     alt={education.school}
-                    className="size-12 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                    className="homepage-logo"
                   />
                 ) : (
-                  <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                  <div className="homepage-logo" />
                 )}
                 
                 {/* Responsive Text Layout */}
@@ -218,10 +218,10 @@ export default function HomePage() {
                           <img
                             src={item.logoUrl}
                             alt="Patent Logo"
-                            className="size-12 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                            className="homepage-logo"
                           />
                         ) : (
-                          <div className="size-12 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border bg-muted flex-none" />
+                          <div className="homepage-logo" />
                         )}
                         
                         {/* Responsive Text Layout (Matches Education Section) */}

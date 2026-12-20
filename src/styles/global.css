@@ -235,3 +235,22 @@
     @apply border-b-0;
   }
 }
+
+.homepage-logo {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--card);
+  object-fit: contain;
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .homepage-logo {
+    width: 72px;
+    height: 72px;
+  }
+}

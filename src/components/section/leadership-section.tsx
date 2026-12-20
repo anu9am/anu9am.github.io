@@ -13,7 +13,7 @@ function LeadershipLogo({ src, alt }: { src?: string; alt: string }) {
     return (
       <div
         aria-label={`${alt} placeholder logo`}
-        className="size-12 md:size-16 bg-card shrink-0 overflow-hidden p-1 border rounded-xl shadow ring-2 ring-border flex items-center justify-center flex-none text-muted-foreground"
+        className="homepage-logo flex items-center justify-center text-muted-foreground"
       >
         <Users className="size-5 md:size-6 opacity-60" aria-hidden="true" />
       </div>
@@ -24,7 +24,7 @@ function LeadershipLogo({ src, alt }: { src?: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      className="size-12 md:size-16 bg-card shrink-0 overflow-hidden p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none"
+      className="homepage-logo"
       onError={() => setImageError(true)}
     />
   );
