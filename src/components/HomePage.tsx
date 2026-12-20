@@ -1,4 +1,5 @@
 import React from "react";
+import { MapPin } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -175,6 +176,17 @@ export default function HomePage() {
                 text={DATA.description}
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{DATA.location}</span>
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/330/330439.png"
+                    alt="India Flag"
+                    className="size-5 shrink-0 object-contain"
+                  />
+                </div>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 3}>
                 <a 
                   href="/Curriculum Vitae - Anupam Chatterjee.pdf" 
                   target="_blank" 

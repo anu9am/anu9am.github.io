@@ -55,7 +55,7 @@ export default function WorkSection() {
               </div>
             </div>
 
-            {/* RIGHT SIDE: Duration (Top on desktop), Guide (Bottom on desktop) */}
+            {/* RIGHT SIDE: Duration (Top on desktop), Supervisor (Bottom on desktop) */}
             <div className="flex flex-col md:items-end text-left md:text-right gap-1 flex-none mt-1 md:mt-0">
               
               {/* Duration: order-2 on mobile (bottom), md:order-1 on desktop (top) */}
@@ -63,10 +63,10 @@ export default function WorkSection() {
                 {work.start} - {work.end ?? DATA.sections.work.presentLabel}
               </div>
               
-              {/* Guide: order-1 on mobile (top), md:order-2 on desktop (bottom) */}
-              {(work as any).guide && (
+              {/* Supervisor: order-1 on mobile (top), md:order-2 on desktop (bottom) */}
+              {work.supervisor && (
                 <div className="order-1 md:order-2 font-sans text-sm italic text-muted-foreground">
-                  Guide: {(work as any).guide}
+                  Supervisor: {work.supervisor}
                 </div>
               )}
               

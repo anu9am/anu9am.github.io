@@ -15,12 +15,12 @@ export const DATA = {
   name: "Anupam Chatterjee", //[cite: 6]
   initials: "AC", //[cite: 6]
   url: "https://anu9am.github.io",
-  location: "Uttar Pradesh, India", //[cite: 6]
-  locationLink: "https://www.google.com/maps/place/Uttar+Pradesh",
+  location: "Delhi-NCR, India",
+  locationLink: "https://www.google.com/maps/search/?api=1&query=Delhi-NCR%2C%20India",
   description:
-    "Research Collaborator at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
+    "Research Intern at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
   summary:
-    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I collaborate with CREATE Lab at EPFL and have pursued research internships at IIT Madras and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
+    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
   avatarUrl: "/me.png",
   ogImage: "/og_image.png",
   sections: {
@@ -98,10 +98,10 @@ export const DATA = {
     {
       company: "CREATE Lab",
       href: "/CREATEInternship",
-      badges: ["Research Collaboration", "Remote"],
+      badges: ["Research Internship", "Remote"],
       location: "EPFL, Switzerland",
-      title: "Research Collaborator",
-      guide: "Prof. Josie Hughes", // Added new custom field
+      title: "Research Intern",
+      supervisor: "Prof. Josie Hughes",
       logoUrl: "/Logos/EPFL.svg",
       start: "Mar 2026",
       end: null,
@@ -109,12 +109,12 @@ export const DATA = {
         "Working on control and actuation systems for the Open Parametric Hand (OPH) in prosthetic applications. Designing feedback loops for smart actuators, tuning control parameters for stable movements, and integrating actuator systems with overall hardware architecture.",
     },
     {
-      company: "Advanced Cardiovascular Technology (ACT) Lab",
+      company: "ACT Lab",
       href: "/HTICInternship",
       badges: ["Research Internship", "Onsite"],
       location: "IIT Madras, India",
       title: "Research Intern",
-      guide: "Prof. Jayaraj Joseph", // Added new custom field
+      supervisor: "Prof. Jayaraj Joseph",
       logoUrl: "/Logos/IIT_Madras.svg",
       start: "Sep 2025",
       end: "Nov 2025",
@@ -127,7 +127,7 @@ export const DATA = {
       badges: ["Research Internship", "Onsite"],
       location: "IIT Bombay, India",
       title: "Research Intern",
-      guide: "Prof. Kavi Arya", // Added new custom field
+      supervisor: "Prof. Kavi Arya",
       logoUrl: "/Logos/IIT_Bombay.svg",
       start: "May 2025",
       end: "Jul 2025",

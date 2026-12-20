@@ -39,9 +39,9 @@ export default function CREATEInternshipPage() {
   return (
     <main className="min-h-dvh flex flex-col gap-8 relative">
 
-      {/* BACKGROUND "COLLABORATION" TEXT */}
-      <h1 className="text-[40px] sm:text-[70px] md:text-[90px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-10 md:-top-24 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_30%,transparent_130%)] tracking-tighter uppercase [-webkit-text-stroke:2px_hsl(var(--primary)/0.6)] md:[-webkit-text-stroke:3px_hsl(var(--primary)/0.6)] whitespace-nowrap pointer-events-none select-none -z-10">
-        COLLABORATION
+      {/* BACKGROUND "INTERNSHIP" TEXT */}
+      <h1 className="text-[50px] sm:text-[90px] md:text-[120px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-10 md:-top-24 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_30%,transparent_130%)] tracking-tighter uppercase [-webkit-text-stroke:2px_hsl(var(--primary)/0.6)] md:[-webkit-text-stroke:3px_hsl(var(--primary)/0.6)] whitespace-nowrap pointer-events-none select-none -z-10">
+        INTERNSHIP
       </h1>
       
       {/* 1. HERO SECTION */}
@@ -65,7 +65,7 @@ export default function CREATEInternshipPage() {
                     className="h-5 w-5 object-contain"
                   />
                 </h2>
-                {/* Collaboration Duration */}
+                {/* Internship Duration */}
                 <p className="text-lg font-medium text-muted-foreground italic mt-1">
                   March 2026 - Present
                 </p>
@@ -84,13 +84,13 @@ export default function CREATEInternshipPage() {
         </div>
       </section>
 
-      {/* 2. ABOUT THE COLLABORATION */}
+      {/* 2. ABOUT THE INTERNSHIP */}
       <section id="about">
-        <SectionBadge label="About the Collaboration" />
+        <SectionBadge label="About the Internship" />
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I am working as a Research Collaborator at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. My work focuses on developing and optimizing the control and actuation system for the Open Parametric Hand (OPH), a research platform for next-generation prosthetic hands. The collaboration involves studying the biomechanics of the human hand, biomimetic tendon-driven actuation, and designing intelligent feedback-controlled systems to improve dexterity and responsiveness for prosthetic applications.
+              I am working as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. My work focuses on developing and optimizing the control and actuation system for the Open Parametric Hand (OPH), a research platform for next-generation prosthetic hands. The internship involves studying the biomechanics of the human hand, biomimetic tendon-driven actuation, and designing intelligent feedback-controlled systems to improve dexterity and responsiveness for prosthetic applications.
             </p>
           </div>
         </BlurFade>

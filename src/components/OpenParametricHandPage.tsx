@@ -146,7 +146,7 @@ export default function OpenParametricHandPage() {
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">
-                  Research Collaboration at CREATE Lab
+                  Research Internship at CREATE Lab
                 </div>
                 <div className="font-sans text-sm font-medium text-foreground">
                   EPFL, Switzerland
