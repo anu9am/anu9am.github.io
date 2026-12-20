@@ -198,7 +198,7 @@ export default function AutonomousSBRPage() {
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">
-                  Project Internship at e-Yantra Lab
+                  Research Internship at e-Yantra Lab
                 </div>
                 <div className="font-sans text-sm font-medium text-foreground">
                   IIT Bombay, India

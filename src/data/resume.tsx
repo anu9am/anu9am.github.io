@@ -18,9 +18,9 @@ export const DATA = {
   location: "Uttar Pradesh, India", //[cite: 6]
   locationLink: "https://www.google.com/maps/place/Uttar+Pradesh",
   description:
-    "Research Intern at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
+    "Research Collaborator at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
   summary:
-    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
+    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I collaborate with CREATE Lab at EPFL and have pursued research internships at IIT Madras and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
   avatarUrl: "/me.png",
   ogImage: "/og_image.png",
   sections: {
@@ -98,9 +98,9 @@ export const DATA = {
     {
       company: "CREATE Lab",
       href: "/CREATEInternship",
-      badges: ["Research Internship", "Remote"],
+      badges: ["Research Collaboration", "Remote"],
       location: "EPFL, Switzerland",
-      title: "Research Intern",
+      title: "Research Collaborator",
       guide: "Prof. Josie Hughes", // Added new custom field
       logoUrl: "/Logos/EPFL.svg",
       start: "Mar 2026",
@@ -109,11 +109,11 @@ export const DATA = {
         "Working on control and actuation systems for the Open Parametric Hand (OPH) in prosthetic applications. Designing feedback loops for smart actuators, tuning control parameters for stable movements, and integrating actuator systems with overall hardware architecture.",
     },
     {
-      company: "Healthcare Technology Innovation Centre",
+      company: "Advanced Cardiovascular Technology (ACT) Lab",
       href: "/HTICInternship",
       badges: ["Research Internship", "Onsite"],
       location: "IIT Madras, India",
-      title: "Academic Research Intern",
+      title: "Research Intern",
       guide: "Prof. Jayaraj Joseph", // Added new custom field
       logoUrl: "/Logos/IIT_Madras.svg",
       start: "Sep 2025",
@@ -126,7 +126,7 @@ export const DATA = {
       href: "/eYantraInternship",
       badges: ["Research Internship", "Onsite"],
       location: "IIT Bombay, India",
-      title: "Project Intern",
+      title: "Research Intern",
       guide: "Prof. Kavi Arya", // Added new custom field
       logoUrl: "/Logos/IIT_Bombay.svg",
       start: "May 2025",

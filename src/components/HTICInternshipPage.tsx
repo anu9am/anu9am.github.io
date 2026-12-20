@@ -31,9 +31,9 @@ export default function HTICInternshipPage() {
 
   // 2. Define your specific photos array (Update paths when you add images)
   const photos = [
-    { src: "/Photos/IIT_Madras/Photo_1.png", alt: "HTIC Lab Photo 1" },
-    { src: "/Photos/IIT_Madras/Photo_2.png", alt: "HTIC Lab Photo 2" },
-    { src: "/Photos/IIT_Madras/Photo_3.png", alt: "HTIC Lab Photo 3" },
+    { src: "/Photos/IIT_Madras/Photo_1.png", alt: "ACT Lab Photo 1" },
+    { src: "/Photos/IIT_Madras/Photo_2.png", alt: "ACT Lab Photo 2" },
+    { src: "/Photos/IIT_Madras/Photo_3.png", alt: "ACT Lab Photo 3" },
   ];
 
   return (
@@ -53,7 +53,7 @@ export default function HTICInternshipPage() {
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
-                text="Healthcare Technology Innovation Centre"
+                text="Advanced Cardiovascular Technology (ACT) Lab"
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
                 <h2 className="text-xl font-bold mt-2 flex items-center gap-2">
@@ -89,7 +89,7 @@ export default function HTICInternshipPage() {
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I worked as a Research Intern at the Healthcare Technology Innovation Centre (HTIC) at IIT Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My research was deeply focused on biomedical instrumentation, specifically configuring and characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship required a strong intersection of analog circuit design, signal processing, and physiological analysis to improve the capture and integrity of cardiac-induced biosignals.
+              I worked as a Research Intern at the Advanced Cardiovascular Technology (ACT) Lab at IIT Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My research was deeply focused on biomedical instrumentation, specifically configuring and characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship required a strong intersection of analog circuit design, signal processing, and physiological analysis to improve the capture and integrity of cardiac-induced biosignals.
             </p>
           </div>
         </BlurFade>
