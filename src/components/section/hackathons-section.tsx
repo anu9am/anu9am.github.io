@@ -20,14 +20,14 @@ export default function HackathonsSection() {
             </p>
           </div>
         </div>
-        <Timeline>
+        <Timeline className="px-0 sm:px-4">
           {DATA.hackathons.map((hackathon) => (
-            <TimelineItem key={hackathon.title + hackathon.dates} className="w-full flex items-start justify-between gap-10">
+            <TimelineItem key={hackathon.title + hackathon.dates} className="w-full flex items-start justify-between gap-3 sm:gap-6">
               <TimelineConnectItem className="flex items-start justify-center">
                 {hackathon.image ? (
                   <img
                     src={hackathon.image}
-                    alt={hackathon.title}
+                    alt=""
                     className="homepage-logo"
                   />
                 ) : (

@@ -1,17 +1,12 @@
-import { useState } from "react";
 import { Users } from "lucide-react";
 import { DATA } from "@/data/resume";
 import BlurFade from "@/components/magicui/blur-fade";
 
-const BLUR_FADE_DELAY = 0.04;
-
-function LeadershipLogo({ src, alt }: { src?: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
+function LeadershipLogo({ src }: { src?: string }) {
+  if (!src) {
     return (
       <div
-        aria-label={`${alt} placeholder logo`}
+        aria-hidden="true"
         className="homepage-logo flex items-center justify-center text-muted-foreground"
       >
         <Users className="size-5 md:size-6 opacity-60" aria-hidden="true" />
@@ -22,9 +17,8 @@ function LeadershipLogo({ src, alt }: { src?: string; alt: string }) {
   return (
     <img
       src={src}
-      alt={alt}
+      alt=""
       className="homepage-logo"
-      onError={() => setImageError(true)}
     />
   );
 }
@@ -32,15 +26,15 @@ function LeadershipLogo({ src, alt }: { src?: string; alt: string }) {
 export default function LeadershipSection() {
   return (
     <div className="flex min-h-0 flex-col gap-y-6">
-      <BlurFade delay={BLUR_FADE_DELAY * 14}>
+      <BlurFade>
         <h2 className="text-xl font-bold">{DATA.sections.leadership.heading}</h2>
       </BlurFade>
 
       <div className="flex flex-col gap-6">
-        {DATA.leadership.map((item, index) => (
-          <BlurFade key={item.title} delay={BLUR_FADE_DELAY * 15 + index * 0.05}>
+        {DATA.leadership.map((item) => (
+          <BlurFade key={item.title}>
             <div className="flex items-start gap-x-4 w-full">
-              <LeadershipLogo src={item.logoUrl} alt={item.title} />
+              <LeadershipLogo src={item.logoUrl} />
 
               <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                 <div className="w-full flex flex-col sm:flex-row justify-between items-start gap-1 sm:gap-4 min-w-0">

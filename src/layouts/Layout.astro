@@ -2,8 +2,7 @@
 import "../styles/global.css";
 import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
-import NavbarIsland from "@/components/NavbarIsland";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import Navbar from "@/components/navbar";
 
 interface Props {
   title?: string;
@@ -27,6 +26,11 @@ const ogImage = new URL(image, Astro.site);
 const robots = noindex ? "noindex, follow" : CONFIG.seo.robots;
 
 const { light, dark, radius } = CONFIG.theme;
+function themeVars(colors: Record<string, string>) {
+  return Object.entries(colors)
+    .map(([key, value]) => `--${key.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}: ${value};`)
+    .join("\n");
+}
 const { baseFontSize } = CONFIG.typography;
 ---
 
@@ -39,70 +43,49 @@ const { baseFontSize } = CONFIG.typography;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- FOUC prevention: apply stored theme before first paint -->
+    <!-- Resolve the same preference before paint and on subsequent changes. -->
     <script is:inline>
       (function () {
-        try {
-          var theme = localStorage.getItem("theme");
-          if (
-            theme === "dark" ||
-            (!theme &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches)
-          ) {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        let preference;
+        try { preference = localStorage.getItem("theme"); } catch {}
+
+        function applyTheme() {
+          const dark = preference === "dark" || (preference !== "light" && system.matches);
+          root.classList.toggle("dark", dark);
+          root.classList.toggle("light", !dark);
+          document.querySelector("[data-theme-toggle]")?.setAttribute("aria-pressed", String(dark));
+        }
+
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        window.addEventListener("storage", (event) => {
+          if (event.key === "theme" || event.key === null) {
+            preference = event.newValue;
+            applyTheme();
           }
-        } catch (_) {}
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          const button = document.querySelector("[data-theme-toggle]");
+          applyTheme();
+          button.hidden = false;
+          button.addEventListener("click", () => {
+            preference = root.classList.contains("dark") ? "light" : "dark";
+            applyTheme();
+            try { localStorage.setItem("theme", preference); } catch {}
+          });
+        });
       })();
     </script>
 
-    <!-- Theme variables from config.ts -->
-    <style
-      set:html={`
-      :root {
-        --radius: ${radius};
-        --background: ${light.background};
-        --foreground: ${light.foreground};
-        --card: ${light.card};
-        --card-foreground: ${light.cardForeground};
-        --popover: ${light.popover};
-        --popover-foreground: ${light.popoverForeground};
-        --primary: ${light.primary};
-        --primary-foreground: ${light.primaryForeground};
-        --secondary: ${light.secondary};
-        --secondary-foreground: ${light.secondaryForeground};
-        --muted: ${light.muted};
-        --muted-foreground: ${light.mutedForeground};
-        --accent: ${light.accent};
-        --accent-foreground: ${light.accentForeground};
-        --destructive: ${light.destructive};
-        --border: ${light.border};
-        --input: ${light.input};
-        --ring: ${light.ring};
+    <style set:html={`
+      :root { --radius: ${radius}; color-scheme: light; ${themeVars(light)} }
+      :root.dark { color-scheme: dark; ${themeVars(dark)} }
+      @media (prefers-color-scheme: dark) {
+        :root:not(.light) { color-scheme: dark; ${themeVars(dark)} }
       }
-      .dark {
-        --background: ${dark.background};
-        --foreground: ${dark.foreground};
-        --card: ${dark.card};
-        --card-foreground: ${dark.cardForeground};
-        --popover: ${dark.popover};
-        --popover-foreground: ${dark.popoverForeground};
-        --primary: ${dark.primary};
-        --primary-foreground: ${dark.primaryForeground};
-        --secondary: ${dark.secondary};
-        --secondary-foreground: ${dark.secondaryForeground};
-        --muted: ${dark.muted};
-        --muted-foreground: ${dark.mutedForeground};
-        --accent: ${dark.accent};
-        --accent-foreground: ${dark.accentForeground};
-        --destructive: ${dark.destructive};
-        --border: ${dark.border};
-        --input: ${dark.input};
-        --ring: ${dark.ring};
-      }
-    `}
-    ></style>
+    `}></style>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -135,24 +118,11 @@ const { baseFontSize } = CONFIG.typography;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
-    <div class="absolute inset-0 top-0 left-0 right-0 h-25 overflow-hidden z-0">
-      <FlickeringGrid
-        client:load
-        className="h-full w-full"
-        squareSize={2}
-        gridGap={2}
-        style={{
-          maskImage: "linear-gradient(to bottom, black, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-        }}
-      />
-    </div>
-
-    <div class="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div aria-hidden="true" class="flickering-grid absolute inset-x-0 top-0 h-25"></div>
+    <main id="main-content" tabindex="-1" class="relative z-10 max-w-2xl mx-auto pt-12 sm:pt-24 px-4 sm:px-6">
       <slot />
-    </div>
-
-    <!-- Navbar: ThemeProvider + TooltipProvider + Navbar all in one React island -->
-    <NavbarIsland client:load />
+    </main>
+    <Navbar />
   </body>
 </html>

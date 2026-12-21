@@ -1,70 +1,39 @@
-import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-
-import React from "react";
+import CountryFlag from "@/components/CountryFlag";
+import SectionBadge from "@/components/SectionBadge";
+import PhotoGallery from "@/components/PhotoGallery";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Icons } from "@/components/icons";
 
-const BLUR_FADE_DELAY = 0.04;
-
-function SectionBadge({ label }: { label: string }) {
-  return (
-    <div className="flex flex-col gap-y-4 items-center justify-center my-6">
-      <div className="flex items-center w-full">
-        <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
-        <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-          <span className="text-background text-sm font-medium">{label}</span>
-        </div>
-        <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
-      </div>
-    </div>
-  );
-}
-
 export default function BalancingBuilderBotPage() {
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [lightboxPhotos, setLightboxPhotos] = useState<any[]>([]);
-
   const stabilizationPhotos = [
     { src: "/Photos/Projects/BalancingBuilder/InvertedPendulum.png", alt: "Inverted Pendulum" },
     { src: "/Photos/Projects/BalancingBuilder/PIDControl.png", alt: "PID Control" },
     { src: "/Photos/Projects/BalancingBuilder/LQRControl.png", alt: "LQR Control" },
   ];
 
-  const pcbPhotos = [
-    { src: "/Photos/Projects/BalancingBuilder/CustomPCB.png", alt: "Custom PCB Layout" }
-  ];
-
   return (
-    <main className="min-h-dvh flex flex-col gap-8 relative">
+    <div className="min-h-dvh flex flex-col gap-8 relative">
 
-      {/* BACKGROUND "PROJECT" TEXT */}
-      <h1 className="text-[50px] sm:text-[90px] md:text-[120px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-10 md:-top-24 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_30%,transparent_130%)] tracking-tighter uppercase [-webkit-text-stroke:2px_hsl(var(--primary)/0.6)] md:[-webkit-text-stroke:3px_hsl(var(--primary)/0.6)] whitespace-nowrap pointer-events-none select-none -z-10">
-        PROJECT
-      </h1>
+      <div aria-hidden="true" className="detail-watermark">PROJECT</div>
       
       {/* 1. HERO SECTION */}
-      <section id="hero" className="mt-10 md:mt-10">
+      <section id="hero" className="mt-8 md:mt-10">
         <div className="mx-auto w-full space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between items-start md:items-center">
             <div className="gap-2 flex flex-col order-2 md:order-1 flex-1">
               <BlurFadeText
-                delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
                 text="Balancing Builder Bot"
               />
-              <BlurFade delay={BLUR_FADE_DELAY}>
-                <p className="text-amber-500 dark:text-amber-400 font-medium italic text-sm mt-3">
+              <BlurFade>
+                <p className="text-amber-800 dark:text-amber-400 font-medium italic text-sm mt-3">
                   Demonstrated at:
                 </p>
                 <div className="group flex items-start gap-4 w-full text-left mt-2">
                   <img
                     src="/Logos/eYantra.svg"
-                    alt="e-Yantra Robotics Competition"
+                    alt=""
                     className="size-14 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-muted"
                   />
                   <div className="flex-1 min-w-0 gap-1 flex flex-col justify-center">
@@ -73,11 +42,7 @@ export default function BalancingBuilderBotPage() {
                     </div>
                     <div className="font-sans text-sm font-medium text-foreground flex items-center gap-1.5">
                       IIT Bombay, India
-                      <img 
-                        src="https://cdn-icons-png.flaticon.com/512/330/330439.png" 
-                        alt="India Flag" 
-                        className="h-4 w-4 object-contain"
-                      />
+                      <CountryFlag country="IN" />
                     </div>
                     <div className="font-sans text-sm italic text-muted-foreground mt-1">
                       2024-2025 Season <span className="block sm:inline">(4th Place Internationally)</span>
@@ -86,7 +51,7 @@ export default function BalancingBuilderBotPage() {
                 </div>
               </BlurFade>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2 shrink-0">
+            <BlurFade className="order-1 md:order-2 shrink-0">
               <div className="size-28 md:size-36 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
                 <img 
                   alt="Balancing Builder Bot Profile" 
@@ -102,7 +67,7 @@ export default function BalancingBuilderBotPage() {
       {/* 2. IN A NUTSHELL */}
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+        <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
               The Balancing Builder Bot is a two-wheeled self-balancing mobile manipulator developed for the e-Yantra Robotics Competition. The robot combines inverted-pendulum stabilization with a servo-actuated pick-and-place mechanism, enabling an operator to transport and manipulate construction blocks while maintaining dynamic balance. The complete system was designed, simulated, and validated through both virtual and hardware implementations.
@@ -114,7 +79,7 @@ export default function BalancingBuilderBotPage() {
       {/* 3. WHY THIS PROJECT IS IMPORTANT */}
       <section id="importance">
         <SectionBadge label="Why this Project is Important" />
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+        <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
               Operating a manipulator on a dynamically unstable two-wheeled platform is a challenging control problem. Every arm movement and payload transfer shifts the robot's center of mass, introducing disturbances that can destabilize the balancing controller. This project demonstrates the integration of real-time control, embedded systems, and mechanical design to achieve stable teleoperated manipulation while continuously maintaining balance.
@@ -128,35 +93,17 @@ export default function BalancingBuilderBotPage() {
         <SectionBadge label="Project Details" />
         <div className="flex flex-col gap-8">
           
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">Dynamic Stabilization</h3>
               <p>
                 Designed and tuned PID and LQR controllers to stabilize the inverted-pendulum platform. The controller continuously compensates for disturbances caused by manipulator motion, payload transfer, and external perturbations.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {stabilizationPhotos.map((photo, i) => (
-                <div 
-                  key={i}
-                  onClick={() => { 
-                    setLightboxPhotos(stabilizationPhotos);
-                    setIndex(i); 
-                    setOpen(true); 
-                  }}
-                  className="cursor-pointer aspect-[4/3] rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted flex items-center justify-center hover:scale-[1.02] transition-transform duration-300"
-                >
-                  <img 
-                    src={photo.src} 
-                    alt={photo.alt} 
-                    className="w-full h-full object-contain p-2" 
-                  />
-                </div>
-              ))}
-            </div>
+            <PhotoGallery photos={stabilizationPhotos} layout="diagrams" />
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">State Estimation</h3>
               <p>
@@ -170,15 +117,15 @@ export default function BalancingBuilderBotPage() {
                 <li><strong>Gyroscopes</strong> are precise but drift over time.</li>
               </ul>
               <p className="mt-4 font-semibold text-foreground">Arduino Code for Complementary Filter:</p>
-              <pre className="p-4 rounded-lg bg-muted text-xs overflow-x-auto border border-border my-2 font-mono leading-relaxed">
-                <span className="text-blue-500 dark:text-sky-400">float</span>{" "}
-                <span className="text-emerald-600 dark:text-emerald-400">complementaryFilter</span>(
-                <span className="text-blue-500 dark:text-sky-400">float</span> gyroAngle,{" "}
-                <span className="text-blue-500 dark:text-sky-400">float</span> accelAngle) {"{"}
+              <pre tabIndex={0} className="p-4 rounded-lg bg-muted text-xs overflow-x-auto border border-border my-2 font-mono leading-relaxed">
+                <span className="text-blue-800 dark:text-sky-400">float</span>{" "}
+                <span className="text-emerald-800 dark:text-emerald-400">complementaryFilter</span>(
+                <span className="text-blue-800 dark:text-sky-400">float</span> gyroAngle,{" "}
+                <span className="text-blue-800 dark:text-sky-400">float</span> accelAngle) {"{"}
                 <br />
-                &nbsp;&nbsp;<span className="text-purple-600 dark:text-purple-400">return</span> (gyroAngle *{" "}
-                <span className="text-amber-600 dark:text-amber-400">0.98</span>) + (accelAngle *{" "}
-                <span className="text-amber-600 dark:text-amber-400">0.02</span>);
+                &nbsp;&nbsp;<span className="text-purple-800 dark:text-purple-400">return</span> (gyroAngle *{" "}
+                <span className="text-amber-800 dark:text-amber-400">0.98</span>) + (accelAngle *{" "}
+                <span className="text-amber-800 dark:text-amber-400">0.02</span>);
                 <br />
                 {"}"}
               </pre>
@@ -188,7 +135,7 @@ export default function BalancingBuilderBotPage() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 6.5}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">Custom PCB Design</h3>
               <p>
@@ -204,7 +151,7 @@ export default function BalancingBuilderBotPage() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">Mobile Manipulation</h3>
               <p>
@@ -216,7 +163,7 @@ export default function BalancingBuilderBotPage() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 8}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">Wireless Teleoperation</h3>
               <p>
@@ -228,7 +175,7 @@ export default function BalancingBuilderBotPage() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
               <h3 className="text-foreground font-semibold mb-2">Simulation & Hardware Validation</h3>
               <p>
@@ -237,15 +184,15 @@ export default function BalancingBuilderBotPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video src="/Photos/Projects/BalancingBuilder/SimulationDemo.mp4" autoPlay loop muted playsInline className="w-full h-auto object-cover" />
+                <video src="/Photos/Projects/BalancingBuilder/SimulationDemo.mp4" aria-label="Balancing Builder Bot simulation in CoppeliaSim" controls muted playsInline className="w-full h-auto object-cover" />
               </div>
               <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video src="/Photos/Projects/BalancingBuilder/HardwareDemo.mp4" autoPlay loop muted playsInline className="w-full h-auto object-cover" />
+                <video src="/Photos/Projects/BalancingBuilder/HardwareDemo.mp4" aria-label="Balancing Builder Bot performing a hardware trial" controls muted playsInline className="w-full h-auto object-cover" />
               </div>
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 10}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
               <h3 className="text-foreground font-semibold mb-2">Implementation</h3>
               <ul className="list-disc pl-6 space-y-1">
@@ -271,8 +218,8 @@ export default function BalancingBuilderBotPage() {
             { name: "MIT App Inventor", icon: null },
             { name: "Autodesk Fusion", icon: "/Icons/fusion.png" },
             { name: "KiCad", icon: null },
-          ].map((tech, idx) => (
-            <BlurFade key={tech.name} delay={BLUR_FADE_DELAY * 11 + idx * 0.05}>
+          ].map((tech) => (
+            <BlurFade key={tech.name}>
               <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 hover:bg-muted transition-colors border border-border rounded-lg text-sm font-medium text-foreground">
                 {tech.icon ? (
                   <img src={tech.icon} alt="" className="size-5 object-contain" />
@@ -296,9 +243,9 @@ export default function BalancingBuilderBotPage() {
       {/* 6. HARDWARE STACK */}
       <section id="hardware-stack">
         <SectionBadge label="Hardware Stack" />
-        <BlurFade delay={BLUR_FADE_DELAY * 12}>
-          <div className="overflow-x-auto rounded-xl border border-border">
-            <table className="w-full text-sm text-left text-muted-foreground">
+        <BlurFade>
+          <div className="overflow-x-auto rounded-xl border border-border" role="region" aria-label="Hardware specifications" tabIndex={0}>
+            <table className="min-w-[28rem] w-full text-sm text-left text-muted-foreground">
               <thead className="text-xs text-foreground uppercase bg-muted/50">
                 <tr>
                   <th scope="col" className="px-6 py-4 border-b border-border">Component</th>
@@ -344,12 +291,11 @@ export default function BalancingBuilderBotPage() {
         </BlurFade>
       </section>
 
-
       {/* 7. CERTIFICATE */}
       <section id="certificate">
         <SectionBadge label="Certificate" />
         <div className="flex flex-col md:flex-row justify-center items-center gap-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 12} className="flex-1 w-full max-w-[400px]">
+          <BlurFade className="flex-1 w-full max-w-[400px]">
             <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
               <img 
                 src="/Photos/Projects/BalancingBuilder/eYRC24_Certificate_1.png" 
@@ -358,7 +304,7 @@ export default function BalancingBuilderBotPage() {
               />
             </div>
           </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 13} className="flex-1 w-full max-w-[400px]">
+          <BlurFade className="flex-1 w-full max-w-[400px]">
             <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
               <img 
                 src="/Photos/Projects/BalancingBuilder/eYRC24_Certificate_2.png" 
@@ -374,11 +320,11 @@ export default function BalancingBuilderBotPage() {
       <section id="team">
         <SectionBadge label="Team" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 sm:gap-y-6 w-full max-w-xl mx-auto mt-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+          <BlurFade>
             <div className="flex items-center gap-4 w-full text-left py-2">
               <img
                 src="/Photos/Team_Members/Anupam.png"
-                alt="Anupam Chatterjee"
+                alt=""
                 className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none bg-white"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
@@ -387,22 +333,23 @@ export default function BalancingBuilderBotPage() {
                 </div>
                 <a
                   href="https://www.linkedin.com/in/anu9am/"
+                  aria-label="Anupam Chatterjee on LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-sans text-sm font-medium text-primary hover:underline flex items-center gap-1.5 mt-1.5 w-fit"
                 >
-                  <Icons.linkedin className="size-4" />
+                  <Icons.linkedin aria-hidden="true" className="size-4" />
                   LinkedIn
                 </a>
               </div>
             </div>
           </BlurFade>
 
-          <BlurFade delay={BLUR_FADE_DELAY * 15}>
+          <BlurFade>
             <div className="flex items-center gap-4 w-full text-left py-2">
               <img
                 src="/Photos/Team_Members/Arpita.jpg"
-                alt="Arpita Kumari"
+                alt=""
                 className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none bg-white"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
@@ -411,11 +358,12 @@ export default function BalancingBuilderBotPage() {
                 </div>
                 <a
                   href="https://www.linkedin.com/in/OkayArpita/"
+                  aria-label="Arpita Kumari on LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-sans text-sm font-medium text-primary hover:underline flex items-center gap-1.5 mt-1.5 w-fit"
                 >
-                  <Icons.linkedin className="size-4" />
+                  <Icons.linkedin aria-hidden="true" className="size-4" />
                   LinkedIn
                 </a>
               </div>
@@ -424,15 +372,6 @@ export default function BalancingBuilderBotPage() {
         </div>
       </section>
 
-      <Lightbox
-        open={open}
-        close={() => setOpen(false)}
-        index={index}
-        slides={lightboxPhotos}
-        on={{ view: ({ index: currentIndex }) => setIndex(currentIndex) }} 
-        controller={{ closeOnBackdropClick: true }}
-      />
-
-    </main>
+    </div>
   );
 }

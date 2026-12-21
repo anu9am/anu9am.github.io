@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "../layouts/Layout.astro";
 import EYantraInternshipPage from "@/components/eYantraInternshipPage";
 ---
@@ -8,5 +9,6 @@ import EYantraInternshipPage from "@/components/eYantraInternshipPage";
   title="e-Yantra Lab Internship"
   description="At IIT Bombay’s e-Yantra Lab, I developed vision-based and line-based navigation for a self-balancing robot using LQR and PID control."
 >
-  <EYantraInternshipPage client:only="react" />
+  <EYantraInternshipPage />
+  <GalleryDialog />
 </Layout>

@@ -1,37 +1,18 @@
-import React from "react";
+import SectionBadge from "@/components/SectionBadge";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 
-const BLUR_FADE_DELAY = 0.04;
-
-function SectionBadge({ label }: { label: string }) {
-  return (
-    <div className="flex flex-col gap-y-4 items-center justify-center my-6">
-      <div className="flex items-center w-full">
-        <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
-        <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-          <span className="text-background text-sm font-medium">{label}</span>
-        </div>
-        <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
-      </div>
-    </div>
-  );
-}
-
 export default function OpenParametricHandPage() {
   return (
-    <main className="min-h-dvh flex flex-col gap-8 relative">
+    <div className="min-h-dvh flex flex-col gap-8 relative">
 
-      {/* BACKGROUND "PROJECT" TEXT */}
-      <h1 className="text-[50px] sm:text-[90px] md:text-[120px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-10 md:-top-24 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_30%,transparent_130%)] tracking-tighter uppercase [-webkit-text-stroke:2px_hsl(var(--primary)/0.6)] md:[-webkit-text-stroke:3px_hsl(var(--primary)/0.6)] whitespace-nowrap pointer-events-none select-none -z-10">
-        PROJECT
-      </h1>
+      <div aria-hidden="true" className="detail-watermark">PROJECT</div>
       
       {/* 1. HERO SECTION */}
-      <section id="hero" className="mt-10 md:mt-10">
+      <section id="hero" className="mt-8 md:mt-10">
         <div className="mx-auto w-full space-y-8">
           <div className="gap-4 flex flex-col items-start">
-            <BlurFade delay={BLUR_FADE_DELAY}>
+            <BlurFade>
               <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
                 <img 
                   alt="Open Parametric Hand Profile" 
@@ -42,9 +23,7 @@ export default function OpenParametricHandPage() {
             </BlurFade>
             <div className="gap-2 flex flex-col">
               <BlurFadeText
-                delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
                 text="Open Parametric Hand"
               />
             </div>
@@ -55,7 +34,7 @@ export default function OpenParametricHandPage() {
       {/* 2. IN A NUTSHELL */}
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+        <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
               The Voice-Controlled Open Parametric Hand (OPH) is a compact, lightweight, tendon-driven bionic hand designed to replicate the anatomical structure and movement of the human hand. Transitioning the manually operated OPH platform into a fully motorized system, this project integrates five micro metal gear motors and intelligent feedback-controlled actuation to enable advanced grasping and manipulation tasks through intuitive voice commands.
@@ -70,7 +49,7 @@ export default function OpenParametricHandPage() {
       {/* 3. WHY THIS PROJECT IS IMPORTANT */}
       <section id="importance">
         <SectionBadge label="Why this Project is Important" />
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+        <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
               Traditional high-performance prosthetics are often prohibitively expensive, heavy, and rely on complex EMG-based control systems that have a steep learning curve. The OPH addresses these critical barriers by offering a highly customizable, 3D-printable platform. By combining biomimetic tendon routing with voice-based interaction, it provides an accessible, low-cost, yet highly capable alternative for both amputees and researchers exploring next-generation robotic manipulation.
@@ -83,7 +62,7 @@ export default function OpenParametricHandPage() {
       <section id="project-details">
         <SectionBadge label="Project Details" />
         <div className="flex flex-col gap-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Hardware Integration:</strong> Designed the internal housing and mechanical linkages to integrate five independent micro metal gear motors within the confined space of the bionic palm.</li>
@@ -94,7 +73,7 @@ export default function OpenParametricHandPage() {
             </div>
           </BlurFade>
           
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <BlurFade>
             <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border">
               <img 
                 src="/Photos/CREATE_Lab/Demonstration.gif" 
@@ -117,12 +96,12 @@ export default function OpenParametricHandPage() {
             { name: "Voice Recognition", icon: "/Icons/voice.png" },
             { name: "OpenSCAD", icon: "/Icons/openscad.png" },
             { name: "Fusion 360", icon: "/Icons/fusion.png" },
-          ].map((tech, idx) => (
-            <BlurFade key={tech.name} delay={BLUR_FADE_DELAY * 10 + idx * 0.05}>
+          ].map((tech) => (
+            <BlurFade key={tech.name}>
               <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 hover:bg-muted transition-colors border border-border rounded-lg text-sm font-medium text-foreground">
                 <img 
                   src={tech.icon} 
-                  alt={`${tech.name} icon`} 
+                  alt=""
                   className="size-5 object-contain" 
                 />
                 <span>{tech.name}</span>
@@ -136,7 +115,7 @@ export default function OpenParametricHandPage() {
       <section id="demonstrated-at">
         <SectionBadge label="Demonstrated At" />
         <div className="flex flex-col gap-2">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <BlurFade>
             <a 
               href="/CREATEInternship" 
               className="group flex items-start md:items-center gap-4 w-full text-left py-4 hover:bg-muted/50 rounded-xl px-2 -mx-2 transition-colors cursor-pointer"
@@ -182,7 +161,7 @@ export default function OpenParametricHandPage() {
       <section id="certificate">
         <SectionBadge label="Certificate" />
         <div className="flex flex-col items-center gap-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 12}>
+          <BlurFade>
             <div className="w-full max-w-[500px] rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
               <img 
                 src="/Photos/CREATE_Lab/Internship_Certificate_CREATE.png" 
@@ -194,6 +173,6 @@ export default function OpenParametricHandPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

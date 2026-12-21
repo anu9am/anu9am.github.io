@@ -1,37 +1,16 @@
-import { useState } from "react";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-function LogoImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
-    return (
-      <div className="homepage-logo" />
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className="homepage-logo"
-      onError={() => setImageError(true)}
-    />
-  );
-}
 
 export default function WorkSection() {
   return (
-    <div className="w-full grid gap-6">
+    <div className="w-full grid grid-cols-1 gap-6">
       {DATA.work.map((work) => (
         <a
           key={work.company}
           href={work.href}
           className="flex items-start md:items-center gap-x-3 justify-between w-full text-left py-2 group hover:no-underline transition-colors"
         >
-          <LogoImage src={work.logoUrl} alt={work.company} />
+          <img src={work.logoUrl} alt="" className="homepage-logo" />
           
           {/* Responsive Container: Column on mobile, Row on desktop */}
           <div className="flex flex-col md:flex-row justify-between w-full min-w-0 gap-2 md:gap-4">

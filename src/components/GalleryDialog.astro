@@ -1,0 +1,95 @@
+---
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+---
+
+<dialog id="gallery-viewer" aria-label="Photo gallery"
+  class="fixed inset-0 m-auto w-full h-dvh max-w-none max-h-none bg-black/90 text-white backdrop:bg-transparent">
+  <div class="flex items-center justify-between gap-2 p-3">
+    <span aria-live="polite" aria-atomic="true" class="text-sm"></span>
+    <button type="button" aria-label="Close gallery"><X /></button>
+  </div>
+  <img alt="" class="min-h-0 w-full h-full object-contain" />
+  <div class="flex items-center justify-center gap-6 p-3">
+    <button type="button" aria-label="Previous image"><ChevronLeft /></button>
+    <button type="button" aria-label="Next image"><ChevronRight /></button>
+  </div>
+</dialog>
+
+<style>
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #333;
+    outline-color: white;
+  }
+  button:hover { background: #555; }
+  :global(html:has(#gallery-viewer[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#gallery-viewer")!;
+  const image = dialog.querySelector("img")!;
+  const caption = dialog.querySelector("span")!;
+  const [closeButton, previous, next] = dialog.querySelectorAll("button");
+  let photos: HTMLImageElement[] = [];
+  let current = 0;
+  let opener: HTMLButtonElement;
+
+  function show(index: number) {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    image.src = photo.src;
+    image.alt = photo.alt;
+    caption.textContent = [current + 1, "of", photos.length, "—", photo.alt].join(" ");
+  }
+
+  // Keep direct links to full-size images until the modal can take over.
+  if (typeof dialog.showModal === "function") {
+    for (const gallery of document.querySelectorAll("[data-gallery]")) {
+      const slides = Array.from(gallery.querySelectorAll("img"));
+      gallery.querySelectorAll("a").forEach((link, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = link.className;
+        button.setAttribute("aria-label", "Enlarge " + slides[index].alt);
+        button.setAttribute("aria-haspopup", "dialog");
+        button.append(slides[index]);
+        button.addEventListener("click", () => {
+          opener = button;
+          photos = slides;
+          show(index);
+          dialog.showModal();
+        });
+        link.replaceWith(button);
+      });
+    }
+    previous.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    closeButton.onclick = () => dialog.close();
+    dialog.onclose = () => opener.focus({ preventScroll: true });
+    dialog.onclick = (event) => {
+      if (event.target === dialog || event.target === image) dialog.close();
+    };
+    dialog.onkeydown = (event) => {
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    };
+
+    let startX = 0;
+    image.ontouchstart = (event) => { startX = event.touches[0].clientX; };
+    image.ontouchend = (event) => {
+      const delta = event.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) > 60) show(current + (delta < 0 ? 1 : -1));
+    };
+  }
+</script>

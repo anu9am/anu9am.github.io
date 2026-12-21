@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "../layouts/Layout.astro";
 import BalancingBuilderBotPage from "@/components/BalancingBuilderBotPage";
 ---
@@ -8,5 +9,6 @@ import BalancingBuilderBotPage from "@/components/BalancingBuilderBotPage";
   title="Balancing Builder Bot"
   description="A two-wheeled robot uses PID and LQR control to stay upright as its servo-driven arm picks up and moves construction blocks."
 >
-  <BalancingBuilderBotPage client:only="react" />
+  <BalancingBuilderBotPage />
+  <GalleryDialog />
 </Layout>

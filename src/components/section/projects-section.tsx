@@ -2,8 +2,6 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
 
-const BLUR_FADE_DELAY = 0.04;
-
 export default function ProjectsSection() {
     return (
         <section id="projects">
@@ -21,37 +19,29 @@ export default function ProjectsSection() {
                         />
                     </div>
                     <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">{DATA.sections.projects.heading}</h2>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-center">{DATA.sections.projects.heading}</h2>
                         <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
                             {DATA.sections.projects.text}
                         </p>
                     </div>
                 </div>
                 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
-                    {DATA.projects.map((project, id) => (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
+                    {DATA.projects.map((project) => (
                         <BlurFade
                             key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
                             className="h-full"
                         >
-                            {/* WRAPPING THE ENTIRE CARD IN AN ANCHOR TAG */}
-                            <a 
-                                href={project.href} 
-                                className="block h-full transition-transform duration-300 hover:scale-[1.02]"
-                            >
-                                <ProjectCard
-                                    href={project.href}
-                                    key={project.title}
-                                    title={project.title}
-                                    description={project.description}
-                                    dates={project.dates}
-                                    tags={project.technologies}
-                                    image={project.image}
-                                    video={project.video}
-                                    links={project.links}
-                                />
-                            </a>
+                            <ProjectCard
+                                href={project.href}
+                                title={project.title}
+                                description={project.description}
+                                dates={project.dates}
+                                tags={project.technologies}
+                                image={project.image}
+                                video={project.video}
+                                links={project.links}
+                            />
                         </BlurFade>
                     ))}
                 </div>

@@ -1,8 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ChevronRight } from "lucide-react";
 
-const BLUR_FADE_DELAY = 0.04;
-
 interface Post {
   id: string;
   title: string;
@@ -26,7 +24,7 @@ interface BlogListProps {
 export default function BlogList({ posts, allPostsCount, pagination, pageSize }: BlogListProps) {
   return (
     <section id="blog">
-      <BlurFade delay={BLUR_FADE_DELAY}>
+      <BlurFade>
         <h1 className="text-2xl font-semibold tracking-tight mb-4">
           Blog{" "}
           <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">
@@ -40,12 +38,12 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
 
       {posts.length > 0 ? (
         <>
-          <BlurFade delay={BLUR_FADE_DELAY * 2}>
+          <BlurFade>
             <div className="flex flex-col gap-5">
               {posts.map((post, id) => {
                 const indexNumber = (pagination.page - 1) * pageSize + id + 1;
                 return (
-                  <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={post.id}>
+                  <BlurFade key={post.id}>
                     <a
                       className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       href={`/blog/${post.id}`}
@@ -75,7 +73,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           </BlurFade>
 
           {pagination.totalPages > 1 && (
-            <BlurFade delay={BLUR_FADE_DELAY * 4}>
+            <BlurFade>
               <div className="flex gap-3 flex-row items-center justify-between mt-8">
                 <div className="text-sm text-muted-foreground">
                   Page {pagination.page} of {pagination.totalPages}
@@ -111,7 +109,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           )}
         </>
       ) : (
-        <BlurFade delay={BLUR_FADE_DELAY * 2}>
+        <BlurFade>
           <div className="flex flex-col items-center justify-center py-12 px-4 border border-border rounded-xl">
             <p className="text-muted-foreground text-center">
               No blog posts yet. Check back soon!
