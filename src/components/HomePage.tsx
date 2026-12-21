@@ -148,10 +148,9 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
+              <h1 className="blur-fade text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl">
+                <span className="hero-greeting">Hi, I'm {DATA.name.split(" ")[0]}</span>
+              </h1>
               <BlurFadeText
                 as="p"
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
