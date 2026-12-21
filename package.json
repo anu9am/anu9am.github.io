@@ -1,8 +1,8 @@
 {
-  "name": "starfolio",
+  "name": "anu9am-portfolio",
   "type": "module",
-  "description": "Starfolio - Create a personal or professional portfolio site just from a single config file. Built with Astro.",
-  "author": "websiterating",
+  "description": "Anupam Chatterjee's research portfolio in robotics, embedded systems and edge AI.",
+  "author": "Anupam Chatterjee",
   "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"

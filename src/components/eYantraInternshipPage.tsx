@@ -8,7 +8,6 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 
 const BLUR_FADE_DELAY = 0.04;
 
-// Reusable component for the stylish "My Projects" style badge headings
 function SectionBadge({ label }: { label: string }) {
   return (
     <div className="flex flex-col gap-y-4 items-center justify-center my-6">
@@ -27,7 +26,6 @@ export default function eYantraInternshipPage() {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
 
-  // Define your photos array for the lab/internship images
   const photos = [
     { src: "/Photos/eYantra/Photo_1.png", alt: "e-Yantra Lab Photo 1" },
     { src: "/Photos/eYantra/Photo_2.png", alt: "e-Yantra Lab Photo 2" },
@@ -63,7 +61,7 @@ export default function eYantraInternshipPage() {
                   />
                 </h2>
                 <p className="text-lg font-medium text-muted-foreground italic mt-1">
-                  May 2025 - July 2025
+                  May 2025 - Jul 2025
                 </p>
               </BlurFade>
             </div>

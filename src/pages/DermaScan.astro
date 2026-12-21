@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import DermaScanPage from "@/components/DermaScanPage";
 ---
 
-<Layout title="Derma Scan">
+<Layout
+  title="Derma Scan"
+  description="A portable Raspberry Pi prototype captures skin images and runs a convolutional neural network locally for the MEDHA hackathon at IIT Bombay."
+>
   <DermaScanPage client:only="react" />
 </Layout>

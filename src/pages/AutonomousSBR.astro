@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import AutonomousSBRPage from "@/components/AutonomousSBRPage";
 ---
 
-<Layout title="Autonomous Self Balancing Robot">
+<Layout
+  title="Autonomous Self-Balancing Robot"
+  description="A two-wheeled robot combines ArUco vision, optical and magnetic line tracking, and LQR and PID control to navigate while balancing."
+>
   <AutonomousSBRPage client:only="react" />
 </Layout>

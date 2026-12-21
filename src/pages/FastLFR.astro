@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import FastLFRPage from "@/components/FastLFRPage";
 ---
 
-<Layout title="Fast Line Follower">
+<Layout
+  title="Fast Line Follower"
+  description="An STM32 racing robot uses a 16-channel infrared array, motor encoders and PID control to follow tight turns at speed."
+>
   <FastLFRPage client:only="react" />
 </Layout>

@@ -1,26 +1,15 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
-import { Python } from "@/components/ui/svgs/python";
-import { Golang } from "@/components/ui/svgs/golang";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Kubernetes } from "@/components/ui/svgs/kubernetes";
-import { Astro } from "@/components/ui/svgs/astro";
+import { CircuitBoard, Cpu, House } from "lucide-react";
 
 export const DATA = {
-  name: "Anupam Chatterjee", //[cite: 6]
-  initials: "AC", //[cite: 6]
-  url: "https://anu9am.github.io",
+  name: "Anupam Chatterjee",
+  initials: "AC",
   location: "Delhi-NCR, India",
   locationLink: "https://www.google.com/maps/search/?api=1&query=Delhi-NCR%2C%20India",
   description:
     "Research Intern at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
   summary:
-    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning[cite: 6]. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning[cite: 6]. I also recently filed a patent for a Machine Learning-based skin condition detection system[cite: 6].",
+    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning. I also filed a patent application for a machine learning system that detects skin conditions.",
   avatarUrl: "/me.png",
   ogImage: "/og_image.png",
   sections: {
@@ -42,52 +31,47 @@ export const DATA = {
     leadership: { order: 5, enabled: true, heading: "Leadership & Mentorship" },
     education: { order: 6, enabled: true, heading: "Education" },
     skills: { order: 7, enabled: true, heading: "Skills" },
-    photos: {
-      order: 8, enabled: false,
-      heading: "My Recent Travels",
-    },
     contact: {
-      order: 9, enabled: true,
+      order: 8, enabled: true,
       label: "Contact",
       heading: "Get in Touch",
       text: "Whether you have a question about my robotics projects, research, or just want to connect, feel free to send me an email!",
     },
   },
-  photos: [],
   skills: [
-    { name: "ROS 2", icon: "/Icons/ros.png" }, //[cite: 6]
-    { name: "C / C++", icon: "/Icons/cpp.png" }, //[cite: 6]
-    { name: "Python", icon: "/Icons/python.png" }, //[cite: 6]
-    { name: "MATLAB", icon: "/Icons/matlab.png" }, //[cite: 6]
-    { name: "Verilog HDL", icon: Nodejs }, //[cite: 6]
-    { name: "TensorFlow", icon: NextjsIconDark }, //[cite: 6]
-    { name: "PyTorch", icon: Golang }, //[cite: 6]
-    { name: "OpenCV", icon: "/Icons/opencv.png" }, //[cite: 6]
-    { name: "Git & GitHub", icon: Docker }, //[cite: 6]
-    { name: "Embedded Systems", icon: Kubernetes }, //[cite: 6]
+    { name: "ROS 2", icon: "/Icons/ros.png" },
+    { name: "C / C++", icon: "/Icons/cpp.png" },
+    { name: "Python", icon: "/Icons/python.png" },
+    { name: "MATLAB", icon: "/Icons/matlab.png" },
+    { name: "Verilog HDL", icon: Cpu },
+    { name: "TensorFlow", icon: "/Icons/tensorflow.svg" },
+    { name: "PyTorch", icon: "/Icons/pytorch.svg" },
+    { name: "OpenCV", icon: "/Icons/opencv.png" },
+    { name: "Git & GitHub", icon: Icons.github },
+    { name: "Embedded Systems", icon: CircuitBoard },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
   ],
   contact: {
-    email: "anupam.2327ec1095@kiet.edu", //[cite: 6]
-    tel: "+91 7366049437", //[cite: 6]
+    email: "anupam.2327ec1095@kiet.edu",
+    tel: "+91 7366049437",
     social: {
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://linkedin.com/in/anu9am", //[cite: 6]
+        url: "https://linkedin.com/in/anu9am",
         icon: Icons.linkedin,
         navbar: true,
       },
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/anu9am", //[cite: 6]
+        url: "https://github.com/anu9am",
         icon: Icons.github,
         navbar: true,
       },
       email: {
         name: "Send Email",
-        url: "mailto:anupam.2327ec1095@kiet.edu", //[cite: 6]
+        url: "mailto:anupam.2327ec1095@kiet.edu",
         icon: Icons.email,
         navbar: true,
       },
@@ -106,7 +90,7 @@ export const DATA = {
       start: "Mar 2026",
       end: null,
       description:
-        "Working on control and actuation systems for the Open Parametric Hand (OPH) in prosthetic applications. Designing feedback loops for smart actuators, tuning control parameters for stable movements, and integrating actuator systems with overall hardware architecture.",
+        "I developed the control and actuation system for the Open Parametric Hand. The hardware build concluded in July 2026, and our collaboration continues on the RoboSoft 2027 manuscript.",
     },
     {
       company: "ACT Lab",
@@ -132,7 +116,7 @@ export const DATA = {
       start: "May 2025",
       end: "Jul 2025",
       description:
-        "Designed and implemented dual autonomous navigation systems for a two-wheeled self-balancing robot. Integrated PID control for path tracking and LQR control for balance using differential motor actuation.",
+        "Developed vision-based and line-based navigation for a two-wheeled self-balancing robot. Integrated PID control for path tracking and LQR control for balance using differential motor actuation.",
     },
   ],
   education: [
@@ -140,9 +124,9 @@ export const DATA = {
       school: "Dr. A. P. J. Abdul Kalam Technical University",
       degree: "Bachelor of Technology",
       department: "Electronics and Communication Engineering",
-      logoUrl: "/Logos/AKTU.svg", // Ensure you have an appropriate logo, or leave blank/remove this line
+      logoUrl: "/Logos/AKTU.svg",
       start: "Oct 2023",
-      end: "Jul 2027",
+      end: "Aug 2027",
     },
   ],
   projects: [
@@ -152,22 +136,22 @@ export const DATA = {
       dates: "Mar 2026 - Jul 2026",
       active: true,
       description:
-        "Developed control and actuation systems for a bionic hand using biomimetic tendon-driven actuation. Designed smart feedback loops to improve dexterity and responsiveness across different grasping tasks.",
+        "Developed closed-loop control for a voice-controlled, tendon-driven prosthetic hand. The hardware build finished in July 2026. Our collaboration continues on the RoboSoft 2027 manuscript.",
       technologies: ["C++", "PID Control", "Teensy 4.1", "Voice Recognition"],
       links: [],
-      image: "/Photos/CREATE_Lab/OpenParametricHand.png", // Add your project image here
+      image: "/Photos/CREATE_Lab/OpenParametricHand.png",
       video: "",
     },
     {
-      title: "Autonomous Self Balancing Robot",
+      title: "Autonomous Self-Balancing Robot",
       href: "/AutonomousSBR",
       dates: "May 2025 - Jul 2025",
       active: true,
       description:
-        "Designed and implemented dual autonomous navigation systems (Vision-based and Line-based) on a two-wheeled self-balancing robot utilizing MPU6050, motor encoders, and LQR/PID control loops.",
+        "Implemented vision-based and line-based navigation on a two-wheeled self-balancing robot using an MPU6050, motor encoders and LQR/PID control loops.",
       technologies: ["Python", "C++", "OpenCV", "LQR & PID", "MPU6050"],
       links: [],
-      image: "/Photos/eYantra/AutoSBR.png", // Add your project image here
+      image: "/Photos/eYantra/AutoSBR.png",
       video: "",
     },
     {
@@ -179,7 +163,7 @@ export const DATA = {
         "Developed an FPGA-based autonomous maze-solving robot using Verilog HDL for post-harvest agricultural optimization. Implemented full hardware pipeline for real-time navigation and microclimate monitoring.",
       technologies: ["FPGA", "Verilog HDL", "Motor Control"],
       links: [],
-      image: "/Photos/Projects/MazeSolver/MazeSolverBot.png", // Add your project image here
+      image: "/Photos/Projects/MazeSolver/MazeSolverBot.png",
       video: "",
     },
     {
@@ -191,7 +175,7 @@ export const DATA = {
         "Developed a two-wheeled self-balancing robot integrating inverted-pendulum dynamics, IMU-based state estimation, and an autonomous pick-and-place mechanism themed for smart-city infrastructure.",
       technologies: ["PID Control", "LQR Control", "IMU Sensor"],
       links: [],
-      image: "/Photos/Projects/BalancingBuilder/BalancingBuilderBot.png", // Add your project image here
+      image: "/Photos/Projects/BalancingBuilder/BalancingBuilderBot.png",
       video: "",
     },
     {
@@ -203,7 +187,7 @@ export const DATA = {
         "Built a high-speed STM32-based line-follower robot using Pololu QTRX-16MD sensors and encoder-equipped micro metal-gear motors for precise and responsive navigation.",
       technologies: ["STM32", "PID", "Embedded C"],
       links: [],
-      image: "/Photos/Projects/LineFollower/LineFollowerRobot.png", // Add your project image here
+      image: "/Photos/Projects/LineFollower/LineFollowerRobot.png",
       video: "",
     },
     {
@@ -215,7 +199,7 @@ export const DATA = {
         "Designed and built a portable dermatological screening device using Raspberry Pi and a camera module. Deployed CNN-based image classification with optimized on-device inference.",
       technologies: ["Raspberry Pi", "CNN", "Python"],
       links: [],
-      image: "/Photos/Projects/DermaScan/DermaScan.png", // Add your project image here
+      image: "/Photos/Projects/DermaScan/DermaScan.png",
       video: "",
     },
   ],
@@ -227,7 +211,6 @@ export const DATA = {
       description: "Participated twice: In 2024-2025, built the Balancing Builder Bot and secured 4th place internationally. In 2025-2026, built the Maze Solver Bot and achieved a top 10 rank among over 680 teams.",
       image: "/Logos/eYantra.svg",
       win: "Multiple International & National Ranks",
-      links: [],
     },
     {
       title: "QUEST 2025 Innovation Challenge",
@@ -236,7 +219,6 @@ export const DATA = {
       description: "Proposed a systems-level concept integrating offshore renewables, desalination, and hydrogen production as Dynamic Floating Hydrogen Islands.",
       image: "/Logos/HMEL.svg",
       win: "2nd Position Nationally",
-      links: [],
     },
     {
       title: "Technoxian World Robotics Championship",
@@ -245,16 +227,14 @@ export const DATA = {
       description: "Competed in the high-speed autonomous navigation challenge by building and programming a custom STM32-based Fast Line Follower robot with yaw stabilization.",
       image: "/Logos/Technoxian.svg",
       win: "",
-      links: [],
     },
     {
       title: "Medical Device Hackathon",
       dates: "Sep 2024 - Oct 2024",
       location: "BETIC Lab, IIT Bombay",
       description: "Designed and built the 'Derma Scan', a portable CNN-based dermatological screening device with optimized on-device inference.",
-      image: "/Logos/BETIC.svg", // Kept BETIC logo since MEDHA was held there, update if you have a specific MEDHA logo
+      image: "/Logos/BETIC.svg",
       win: "Best Prototype",
-      links: [],
     },
   ],
   patent: [
@@ -262,7 +242,7 @@ export const DATA = {
       title: "A Dual-Module System for Skin Condition Detection Using Machine Learning",
       status: "Published",
       applicationNumber: "202511061177",
-      date: "Filed on Jun 2025",
+      date: "Filed in Jun 2025",
       logoUrl: "/Logos/Patent.svg",
     }
   ],
@@ -319,11 +299,11 @@ export const DATA = {
   leadership: [
     {
       title: "Global Soft Robotics Day 2026 (IEEE RAS Technical Committee on Soft Robotics)",
-      role: "Co-Organiser of India Hub",
+      role: "Co-Lead, India Hub",
       date: "20th November 2026",
       location: "Delhi-NCR, India",
       description:
-        "Co-organised the India Hub, aligning with international hubs in Switzerland, Boston, Mexico, Australia, and Nigeria to direct speaker coordination, young researcher presentations, and national participant outreach for in-person technical events at KIET Deemed to be University.",
+        "Co-led the India Hub at KIET Deemed to be University. I coordinated speakers, presentations by early-career researchers and national outreach with hubs in Switzerland, the USA, Mexico, Australia and Nigeria.",
       logoUrl: "",
     },
   ],

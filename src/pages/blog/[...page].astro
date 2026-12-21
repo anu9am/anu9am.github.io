@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogList from "@/components/BlogList";
+import { CONFIG } from "@/data/config";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  if (!CONFIG.blog.enabled) return [];
+  const posts = await getCollection("blog");
+  posts.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+  return paginate(posts, { pageSize: CONFIG.blog.postsPerPage });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+const posts = page.data.map(({ id, data }) => ({
+  id,
+  title: data.title,
+  publishedAt: data.publishedAt,
+}));
+---
+
+<Layout title="Blog" description="Notes on robotics, control systems and embedded engineering.">
+  <BlogList
+    client:load
+    posts={posts}
+    allPostsCount={page.total}
+    pageSize={page.size}
+    pagination={{
+      page: page.currentPage,
+      totalPages: page.lastPage,
+      previous: page.url.prev,
+      next: page.url.next,
+    }}
+  />
+</Layout>

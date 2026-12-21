@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import MazeSolverBotPage from "@/components/MazeSolverBotPage";
 ---
 
-<Layout title="Maze Solver Bot">
+<Layout
+  title="Maze Solver Bot"
+  description="A Verilog controller on a DE0-Nano FPGA runs maze navigation, motor control and environmental sensing for a warehouse robot."
+>
   <MazeSolverBotPage client:only="react" />
 </Layout>

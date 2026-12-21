@@ -8,7 +8,6 @@ import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import LeadershipSection from "@/components/section/leadership-section";
-import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import PublicationsSection from "@/components/section/publications-section";
 import WorkSection from "@/components/section/work-section";
@@ -142,7 +141,6 @@ const sectionComponents: Record<string, React.ReactNode> = {
       <LeadershipSection />
     </section>
   ),
-  photos: <PhotosSection />,
   contact: (
     <section id="contact">
       <BlurFade delay={BLUR_FADE_DELAY * 16}>
@@ -220,8 +218,7 @@ export default function HomePage() {
                 </BlurFade>
                 
                 <div className="flex flex-col gap-8">
-                  {/* @ts-ignore - Supressing TS error in case patent wasn't typed in the template */}
-                  {DATA.patent.map((item: any, index: number) => (
+                  {DATA.patent.map((item, index) => (
                     <BlurFade key={index} delay={BLUR_FADE_DELAY * 15 + index * 0.05}>
                       <div className="flex items-start gap-x-3 w-full">
                         

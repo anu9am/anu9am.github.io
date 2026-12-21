@@ -1,15 +1,9 @@
-import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-
-import React from "react";
+import { Images, Presentation } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const BLUR_FADE_DELAY = 0.04;
 
-// Reusable component for the stylish "My Projects" style badge headings
 function SectionBadge({ label }: { label: string }) {
   return (
     <div className="flex flex-col gap-y-4 items-center justify-center my-6">
@@ -25,17 +19,6 @@ function SectionBadge({ label }: { label: string }) {
 }
 
 export default function HTICInternshipPage() {
-  // 1. Add state for the Lightbox
-  const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(false);
-
-  // 2. Define your specific photos array (Update paths when you add images)
-  const photos = [
-    { src: "/Photos/IIT_Madras/Photo_1.png", alt: "ACT Lab Photo 1" },
-    { src: "/Photos/IIT_Madras/Photo_2.png", alt: "ACT Lab Photo 2" },
-    { src: "/Photos/IIT_Madras/Photo_3.png", alt: "ACT Lab Photo 3" },
-  ];
-
   return (
     <main className="min-h-dvh flex flex-col gap-8 relative">
 
@@ -66,7 +49,7 @@ export default function HTICInternshipPage() {
                 </h2>
                 {/* Internship Duration */}
                 <p className="text-lg font-medium text-muted-foreground italic mt-1">
-                  September 2025 - November 2025
+                  Sep 2025 - Nov 2025
                 </p>
               </BlurFade>
             </div>
@@ -107,48 +90,23 @@ export default function HTICInternshipPage() {
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              {/* Add your project demo image or block diagram here */}
-              <img 
-                src="/Photos/IIT_Madras/Project_Demo.gif" 
-                alt="BioZ Signal Analysis Demonstration" 
-                className="w-full h-auto object-cover" 
-              />
+            <div className="grid justify-items-center gap-3 rounded-xl border border-dashed bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
+              <Presentation className="size-7" aria-hidden="true" />
+              <p>The bioimpedance signal analysis demo will be added soon.</p>
             </div>
           </BlurFade>
         </div>
       </section>
 
-      {/* 4. PHOTOS */}
       <section id="photos">
         <SectionBadge label="Photos" />
-        
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 items-start">
-          {photos.map((photo, i) => (
-            <BlurFade key={i} delay={BLUR_FADE_DELAY * 6 + (i * 0.05)}>
-              <div 
-                onClick={() => { setIndex(i); setOpen(true); }}
-                className="cursor-pointer overflow-hidden rounded-xl border border-border shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:ring-2 hover:ring-primary/50 bg-muted"
-              >
-                <img 
-                  src={photo.src} 
-                  alt={photo.alt} 
-                  className="w-full object-cover aspect-square transition-transform duration-500 hover:scale-110" 
-                />
-              </div>
-            </BlurFade>
-          ))}
-        </div>
+        <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <div className="grid justify-items-center gap-3 rounded-xl border border-dashed bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
+            <Images className="size-7" aria-hidden="true" />
+            <p>Photos from ACT Lab will be added soon.</p>
+          </div>
+        </BlurFade>
       </section>
-
-      <Lightbox
-        open={open}
-        close={() => setOpen(false)}
-        index={index}
-        slides={photos}
-        on={{ view: ({ index: currentIndex }) => setIndex(currentIndex) }} 
-        controller={{ closeOnBackdropClick: true }}
-      />
 
       {/* TECH STACK SECTION */}
       <section id="tech-stack">

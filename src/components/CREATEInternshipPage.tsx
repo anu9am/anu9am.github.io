@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const BLUR_FADE_DELAY = 0.04;
 
-// Reusable component for the stylish "My Projects" style badge headings
 function SectionBadge({ label }: { label: string }) {
   return (
     <div className="flex flex-col gap-y-4 items-center justify-center my-6">
@@ -25,11 +24,9 @@ function SectionBadge({ label }: { label: string }) {
 }
 
 export default function CREATEInternshipPage() {
-  // 1. Add state for the Lightbox
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
 
-  // 2. Define your specific photos array
   const photos = [
     { src: "/Photos/CREATE_Lab/The_OPH.png", alt: "The Hand" },
     { src: "/Photos/CREATE_Lab/Load_Test.png", alt: "Load Test" },
@@ -67,7 +64,7 @@ export default function CREATEInternshipPage() {
                 </h2>
                 {/* Internship Duration */}
                 <p className="text-lg font-medium text-muted-foreground italic mt-1">
-                  March 2026 - Present
+                  Mar 2026 - Present
                 </p>
               </BlurFade>
             </div>
@@ -90,7 +87,7 @@ export default function CREATEInternshipPage() {
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I am working as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. My work focuses on developing and optimizing the control and actuation system for the Open Parametric Hand (OPH), a research platform for next-generation prosthetic hands. The internship involves studying the biomechanics of the human hand, biomimetic tendon-driven actuation, and designing intelligent feedback-controlled systems to improve dexterity and responsiveness for prosthetic applications.
+              I am working as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de Lausanne) under the supervision of Prof. Josie Hughes. I developed the control and actuation system for the Open Parametric Hand (OPH). We completed the hardware build in July 2026 and continue to collaborate on our manuscript submitted to IEEE RoboSoft 2027.
             </p>
           </div>
         </BlurFade>

@@ -4,7 +4,6 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 
 const BLUR_FADE_DELAY = 0.04;
 
-// Reusable component for the stylish "My Projects" style badge headings
 function SectionBadge({ label }: { label: string }) {
   return (
     <div className="flex flex-col gap-y-4 items-center justify-center my-6">
@@ -60,6 +59,9 @@ export default function OpenParametricHandPage() {
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
               The Voice-Controlled Open Parametric Hand (OPH) is a compact, lightweight, tendon-driven bionic hand designed to replicate the anatomical structure and movement of the human hand. Transitioning the manually operated OPH platform into a fully motorized system, this project integrates five micro metal gear motors and intelligent feedback-controlled actuation to enable advanced grasping and manipulation tasks through intuitive voice commands.
+            </p>
+            <p>
+              We completed the hardware build in July 2026. My collaboration with EPFL’s CREATE Lab continues on our manuscript submitted to IEEE RoboSoft 2027.
             </p>
           </div>
         </BlurFade>

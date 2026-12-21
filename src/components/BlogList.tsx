@@ -12,8 +12,8 @@ interface Post {
 interface Pagination {
   page: number;
   totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
+  next?: string;
+  previous?: string;
 }
 
 interface BlogListProps {
@@ -34,7 +34,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           </span>
         </h1>
         <p className="text-sm text-muted-foreground mb-8">
-          My personal reflections about web development, life, and more.
+          Notes on robotics, control systems and embedded engineering.
         </p>
       </BlurFade>
 
@@ -81,9 +81,9 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
                   Page {pagination.page} of {pagination.totalPages}
                 </div>
                 <div className="flex gap-2 sm:justify-end">
-                  {pagination.hasPreviousPage ? (
+                  {pagination.previous ? (
                     <a
-                      href={`/blog?page=${pagination.page - 1}`}
+                      href={pagination.previous}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Previous
@@ -93,9 +93,9 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
                       Previous
                     </span>
                   )}
-                  {pagination.hasNextPage ? (
+                  {pagination.next ? (
                     <a
-                      href={`/blog?page=${pagination.page + 1}`}
+                      href={pagination.next}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Next

@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { Users } from "lucide-react";
 import { DATA } from "@/data/resume";

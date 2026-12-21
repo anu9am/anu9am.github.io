@@ -21,7 +21,7 @@ const prettyCodeOptions = {
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://anu9am.github.io',
+  site: CONFIG.site.url,
 
   vite: {
     plugins: [tailwindcss()],
@@ -34,7 +34,9 @@ export default defineConfig({
       rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
       syntaxHighlight: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/^\/404(?:\.html|\/)?$/.test(new URL(page).pathname),
+    }),
   ],
 
   markdown: {

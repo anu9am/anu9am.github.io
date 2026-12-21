@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";

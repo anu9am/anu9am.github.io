@@ -9,24 +9,22 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  canonicalURL?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = DATA.description,
-  image,
-  canonicalURL = Astro.url.href,
+  image = DATA.ogImage,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.name)
   : DATA.name;
-const ogImage = image
-  ? image.startsWith("http")
-    ? image
-    : `${CONFIG.site.url}${image}`
-  : `${CONFIG.site.url}${DATA.ogImage}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const robots = noindex ? "noindex, follow" : CONFIG.seo.robots;
 
 const { light, dark, radius } = CONFIG.theme;
 const { baseFontSize } = CONFIG.typography;
@@ -108,7 +106,6 @@ const { baseFontSize } = CONFIG.typography;
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <!-- Primary meta -->
     <title>{pageTitle}</title>
@@ -116,10 +113,10 @@ const { baseFontSize } = CONFIG.typography;
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Robots -->
-    <meta name="robots" content={CONFIG.seo.robots} />
+    <meta name="robots" content={robots} />
     <meta
       name="googlebot"
-      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      content={noindex ? robots : "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}
     />
 
     <!-- OpenGraph -->
@@ -138,7 +135,6 @@ const { baseFontSize } = CONFIG.typography;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
-    <!-- FlickeringGrid header background - matches template exactly -->
     <div class="absolute inset-0 top-0 left-0 right-0 h-25 overflow-hidden z-0">
       <FlickeringGrid
         client:load
@@ -152,7 +148,6 @@ const { baseFontSize } = CONFIG.typography;
       />
     </div>
 
-    <!-- Main content wrapper - matches template's z-10 container exactly -->
     <div class="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
       <slot />
     </div>

@@ -267,19 +267,25 @@ export default function BalancingBuilderBotPage() {
             { name: "PID & LQR Control", icon: "/Icons/control.png" },
             { name: "C/C++", icon: "/Icons/cpp.png" },
             { name: "Python", icon: "/Icons/python.png" },
-            { name: "CoppeliaSim", icon: "/Icons/coppeliasim.png" },
-            { name: "MIT App Inventor", icon: "/Icons/app_inventor.png" },
+            { name: "CoppeliaSim", icon: null },
+            { name: "MIT App Inventor", icon: null },
             { name: "Autodesk Fusion", icon: "/Icons/fusion.png" },
-            { name: "KiCad", icon: "/Icons/kicad.png" },
+            { name: "KiCad", icon: null },
           ].map((tech, idx) => (
             <BlurFade key={tech.name} delay={BLUR_FADE_DELAY * 11 + idx * 0.05}>
               <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 hover:bg-muted transition-colors border border-border rounded-lg text-sm font-medium text-foreground">
-                <img 
-                  src={tech.icon} 
-                  alt={`${tech.name} icon`} 
-                  className="size-5 object-contain"
-                  onError={(e) => { e.currentTarget.style.display = 'none' }}
-                />
+                {tech.icon ? (
+                  <img src={tech.icon} alt="" className="size-5 object-contain" />
+                ) : (
+                  <span
+                    role="img"
+                    aria-label="Icon coming soon"
+                    title="Icon coming soon"
+                    className="grid size-5 place-items-center rounded border border-dashed border-muted-foreground/60 text-xs text-muted-foreground"
+                  >
+                    …
+                  </span>
+                )}
                 <span>{tech.name}</span>
               </div>
             </BlurFade>

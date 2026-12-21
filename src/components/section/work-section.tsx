@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight } from "lucide-react";

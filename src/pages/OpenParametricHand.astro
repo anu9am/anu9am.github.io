@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import OpenParametricHandPage from "@/components/OpenParametricHandPage";
 ---
 
-<Layout title="Open Parametric Hand">
+<Layout
+  title="Open Parametric Hand"
+  description="A voice-controlled prosthetic hand with five motors, tendon-driven fingers and closed-loop control, developed with EPFL’s CREATE Lab."
+>
   <OpenParametricHandPage client:only="react" />
 </Layout>

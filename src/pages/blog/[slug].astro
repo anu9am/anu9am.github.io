@@ -2,17 +2,16 @@
 export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
+import { CONFIG } from "@/data/config";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export async function getStaticPaths() {
+  if (!CONFIG.blog.enabled) return [];
   const posts = await getCollection("blog");
-  const sortedPosts = [...posts].sort((a, b) => {
-    if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
-    return 1;
-  });
+  const sortedPosts = posts.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
   return sortedPosts.map((post, index) => ({
     params: { slug: post.id },
     props: {
@@ -24,8 +23,7 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, summary, image } = post.data;
-const slug = post.id;
+const { title, publishedAt, updatedAt, author, summary, image } = post.data;
 
 const { Content } = await render(post);
 
@@ -34,17 +32,13 @@ const jsonLd = JSON.stringify({
   "@type": "BlogPosting",
   headline: title,
   datePublished: publishedAt,
-  dateModified: publishedAt,
+  dateModified: updatedAt ?? publishedAt,
   description: summary,
-  image: image
-    ? image.startsWith("http")
-      ? image
-      : `${DATA.url}${image}`
-    : `${DATA.url}/og_image.png`,
-  url: `${DATA.url}/blog/${slug}`,
+  image: new URL(image ?? DATA.ogImage, Astro.site),
+  url: new URL(Astro.url.pathname, Astro.site),
   author: {
     "@type": "Person",
-    name: DATA.name,
+    name: author ?? DATA.name,
   },
 }).replace(/</g, "\\u003c");
 ---
@@ -53,7 +47,6 @@ const jsonLd = JSON.stringify({
   title={title}
   description={summary}
   image={image}
-  canonicalURL={`${DATA.url}/blog/${slug}`}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -135,3 +128,27 @@ const jsonLd = JSON.stringify({
     </nav>
   </section>
 </Layout>
+
+<script>
+  // MDX code blocks are static HTML, so attach the copy action here.
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-code]")) {
+    const code = button.nextElementSibling?.textContent;
+    if (!code || !navigator.clipboard) {
+      button.hidden = true;
+      continue;
+    }
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        button.setAttribute("data-copied", "");
+        button.setAttribute("aria-label", "Copied");
+      } catch {
+        button.setAttribute("aria-label", "Copy failed");
+      }
+      window.setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.setAttribute("aria-label", "Copy code");
+      }, 2000);
+    });
+  }
+</script>
