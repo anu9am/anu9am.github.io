@@ -13,7 +13,7 @@ export default function OpenParametricHandPage() {
         <div className="mx-auto w-full space-y-8">
           <div className="gap-4 flex flex-col items-start">
             <BlurFade>
-              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
+              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
                 <img 
                   alt="Open Parametric Hand Profile" 
                   src="/Photos/CREATE_Lab/DP_OpenParametricHand.png" 

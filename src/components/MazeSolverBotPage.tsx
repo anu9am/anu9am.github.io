@@ -41,7 +41,7 @@ export default function MazeSolverBotPage() {
                     </div>
                     <div className="font-sans text-sm font-medium text-foreground flex items-center gap-1.5">
                       IIT Bombay, India
-                      <CountryFlag country="IN" />
+                      <CountryFlag country="IN" compact />
                     </div>
                     <div className="font-sans text-sm italic text-muted-foreground mt-1">
                       2025-2026 Season <span className="block sm:inline">(Top 10 Rank among 680+ teams)</span>
@@ -51,7 +51,7 @@ export default function MazeSolverBotPage() {
               </BlurFade>
             </div>
             <BlurFade className="order-1 md:order-2 shrink-0">
-              <div className="size-28 md:size-36 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
+              <div className="size-28 md:size-36 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
                 <img 
                   alt="Maze Solver Bot Profile" 
                   src="/Photos/Projects/MazeSolver/DP_MazeSolverBot.png" 
@@ -310,7 +310,7 @@ export default function MazeSolverBotPage() {
               <img
                 src="/Photos/Team_Members/Anupam.png"
                 alt=""
-                className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none bg-white"
+                className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">
@@ -335,7 +335,7 @@ export default function MazeSolverBotPage() {
               <img
                 src="/Photos/Team_Members/Arpita.jpg"
                 alt=""
-                className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none bg-white"
+                className="size-16 md:size-20 border rounded-full shadow-lg ring-4 ring-muted overflow-hidden object-cover flex-none"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">

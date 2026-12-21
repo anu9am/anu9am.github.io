@@ -31,7 +31,7 @@ export default function HTICInternshipPage() {
               </BlurFade>
             </div>
             <BlurFade className="order-1 md:order-2 shrink-0">
-              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center bg-white overflow-hidden">
+              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
                 <img 
                   alt=""
                   src="/Logos/IIT_Madras.svg" 
