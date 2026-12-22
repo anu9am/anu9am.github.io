@@ -8,14 +8,13 @@ import BlurFade from "@/components/magicui/blur-fade";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
-import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import LeadershipSection from "@/components/section/leadership-section";
 import ProjectsSection from "@/components/section/projects-section";
 import PublicationsSection from "@/components/section/publications-section";
 import WorkSection from "@/components/section/work-section";
 
-type Section = keyof typeof DATA.sections;
+type Section = Exclude<keyof typeof DATA.sections, "contact">;
 
 const sectionComponents: Record<Section, React.ReactNode> = {
   about: (
@@ -59,18 +58,11 @@ const sectionComponents: Record<Section, React.ReactNode> = {
       <LeadershipSection />
     </section>
   ),
-  contact: (
-    <section id="contact">
-      <BlurFade>
-        <ContactSection />
-      </BlurFade>
-    </section>
-  ),
 };
 
 export default function HomePage() {
   const [firstName, ...surname] = DATA.name.split(" ");
-  const orderedSections = (Object.keys(DATA.sections) as Section[])
+  const orderedSections = (Object.keys(sectionComponents) as Section[])
     .filter((key) => DATA.sections[key].enabled)
     .sort((a, b) => DATA.sections[a].order - DATA.sections[b].order);
 

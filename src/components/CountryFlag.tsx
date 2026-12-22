@@ -1,6 +1,7 @@
+// 4:3 SVGs from https://flagicons.lipis.dev/ (see public/flags/LICENSE).
 const flags = {
-  IN: "https://cdn-icons-png.flaticon.com/512/330/330439.png",
-  CH: "https://cdn-icons-png.flaticon.com/512/330/330480.png",
+  IN: "/flags/in.svg",
+  CH: "/flags/ch.svg",
 };
 
 // The adjacent location text already names the country.
@@ -15,7 +16,9 @@ export default function CountryFlag({
     <img
       src={flags[country]}
       alt=""
-      className={compact ? "size-4 shrink-0 object-contain" : "size-5 shrink-0 object-contain"}
+      width={compact ? 20 : 24}
+      height={compact ? 15 : 18}
+      className="shrink-0 rounded-[2px] ring-1 ring-foreground/10"
     />
   );
 }

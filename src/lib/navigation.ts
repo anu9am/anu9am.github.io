@@ -4,6 +4,34 @@ const scrollTopButton = document.querySelector<HTMLButtonElement>(".scroll-top")
 if (header) {
   const openBranch = () => header.querySelector<HTMLDetailsElement>(".nav-branch[open]");
 
+  // Only a mouse should open a menu before the user activates its summary.
+  for (const branch of header.querySelectorAll<HTMLDetailsElement>(".nav-branch")) {
+    let closeTimer: number | undefined;
+    let openedOnHover = false;
+
+    branch.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      window.clearTimeout(closeTimer);
+      if (branch.open || header.querySelector(".nav-links a:focus-visible")) return;
+      branch.open = true;
+      openedOnHover = true;
+    });
+
+    branch.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      // Allow diagonal movement from the label into the wider dropdown.
+      closeTimer = window.setTimeout(() => {
+        if (!branch.querySelector(":focus-visible")) branch.open = false;
+      }, 180);
+    });
+
+    branch.querySelector("summary")?.addEventListener("click", (event) => {
+      // A first mouse click after hovering should leave the menu open.
+      if (event.detail > 0 && openedOnHover && branch.open) event.preventDefault();
+      openedOnHover = false;
+    });
+  }
+
   const dismiss = (event: Event) => {
     const branch = openBranch();
     if (!branch || !(event.target instanceof Element)) return;

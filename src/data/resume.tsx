@@ -50,9 +50,7 @@ export const DATA = {
     education: { order: 7, enabled: true, heading: "Education" },
     skills: { order: 8, enabled: true, heading: "Skills" },
     contact: {
-      order: 9,
       enabled: true,
-      label: "Contact",
       heading: "Get in Touch",
     },
   },

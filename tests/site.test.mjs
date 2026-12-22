@@ -76,14 +76,28 @@ test("the expandable navigation includes every project and internship on the hom
   }
 });
 
+test("the site serves both rectangular flags locally", () => {
+  const images = [...pages.values()].flat().filter(({ tag }) => tag === "img");
+  for (const src of ["/flags/in.svg", "/flags/ch.svg"]) {
+    const flag = images.find(({ attrs }) => attrs.src === src);
+    assert.ok(flag, "Missing " + src);
+    assert.equal(Number(flag.attrs.width) / Number(flag.attrs.height), 4 / 3);
+  }
+});
+
 for (const [file, nodes] of pages) {
   const canonical = nodes.find(({ attrs }) => attrs.rel === "canonical")?.attrs.href;
   const path = "/" + file.replace(/index\.html$/, "");
 
-  test(file + " shares the navigation and email-only contact section", () => {
+  test(file + " shares the navigation and contact footer", () => {
     assert.equal(nodes.filter(({ attrs }) => "data-theme-toggle" in attrs).length, 1);
     const contact = nodes.find(({ attrs }) => attrs.id === "contact");
+    assert.equal(contact.tag, "footer");
     const footer = [...elements(contact.node)];
+    const profiles = footer
+      .filter(({ tag, attrs }) => tag === "a" && attrs.href.startsWith("https://"))
+      .map(({ attrs }) => new URL(attrs.href).hostname);
+    assert.deepEqual(profiles, ["orcid.org", "scholar.google.com", "linkedin.com", "github.com"]);
     const email = footer.find(({ attrs }) => attrs.href?.startsWith("mailto:"));
     const copy = footer.find(({ attrs }) => "data-copy-text" in attrs);
     assert.equal(email.attrs.href, "mailto:" + copy.attrs["data-copy-text"]);
