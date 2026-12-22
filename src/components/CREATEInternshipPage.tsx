@@ -22,9 +22,7 @@ export default function CREATEInternshipPage() {
   ];
 
   return (
-    <DetailPage type="INTERNSHIP">
-      <InternshipHero work={internships.CREATEInternship} />
-
+    <DetailPage hero={<InternshipHero work={internships.CREATEInternship} />}>
       <section id="about">
         <SectionBadge label="About the Internship" />
         <BlurFade>

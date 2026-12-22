@@ -16,14 +16,16 @@ export default function MazeSolverBotPage() {
   ];
 
   return (
-    <DetailPage type="PROJECT">
-      <EYantraHero
-        title={projects.MazeSolverBot.title}
-        image="/Photos/Projects/MazeSolver/DP_MazeSolverBot.png"
-        season="2025-2026"
-        result="Top 10 Rank among 680+ teams"
-      />
-
+    <DetailPage
+      hero={
+        <EYantraHero
+          title={projects.MazeSolverBot.title}
+          image="/Photos/Projects/MazeSolver/DP_MazeSolverBot.png"
+          season="2025-2026"
+          result="Top 10 Rank among 680+ teams"
+        />
+      }
+    >
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
         <BlurFade>

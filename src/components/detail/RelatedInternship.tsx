@@ -12,11 +12,7 @@ export default function RelatedInternship({ work, alt = "" }: { work: Internship
             href={work.href}
             className="group flex items-start md:items-center gap-4 w-full text-left py-4 hover:bg-muted/50 rounded-xl px-2 -mx-2 transition-colors cursor-pointer"
           >
-            <img
-              src={work.logoUrl}
-              alt={alt}
-              className="size-16 max-sm:size-18 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
-            />
+            <img src={work.logoUrl} alt={alt} className="institution-logo" />
             <div className="flex-1 min-w-0 gap-1 flex flex-col">
               <div className="font-semibold text-lg leading-none">
                 Research Internship at {work.company}

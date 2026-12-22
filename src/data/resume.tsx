@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { CircuitBoard, Cpu, House } from "lucide-react";
+import { CircuitBoard, Cpu } from "lucide-react";
 
 const email = "anupam.2327ec1095@kiet.edu";
 
@@ -64,10 +64,8 @@ export const DATA = {
     { name: "Git & GitHub", icon: Icons.github },
     { name: "Embedded Systems", icon: CircuitBoard },
   ],
-  navbar: [{ href: "/", icon: House, label: "Home" }],
   contact: {
     email,
-    tel: "+91-7366049437",
     social: {
       LinkedIn: {
         name: "LinkedIn",

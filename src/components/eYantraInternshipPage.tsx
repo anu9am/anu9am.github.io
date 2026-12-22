@@ -22,9 +22,7 @@ export default function eYantraInternshipPage() {
   ];
 
   return (
-    <DetailPage type="INTERNSHIP">
-      <InternshipHero work={internships.eYantraInternship} />
-
+    <DetailPage hero={<InternshipHero work={internships.eYantraInternship} />}>
       <section id="about">
         <SectionBadge label="About the Internship" />
         <BlurFade>

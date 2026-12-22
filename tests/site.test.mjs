@@ -31,9 +31,25 @@ test("the homepage and custom error page are built", () => {
   assert.ok(pages.has("404.html"));
 });
 
+test("the homepage offers a single CV download", () => {
+  const cv = pages.get("index.html").filter(({ attrs }) => attrs.href?.endsWith(".pdf"));
+  assert.equal(cv.length, 1);
+  assert.ok("download" in cv[0].attrs);
+});
+
 for (const [file, nodes] of pages) {
   const canonical = nodes.find(({ attrs }) => attrs.rel === "canonical")?.attrs.href;
   const path = "/" + file.replace(/index\.html$/, "");
+
+  test(file + " shares the navigation and email-only contact section", () => {
+    assert.equal(nodes.filter(({ attrs }) => "data-theme-toggle" in attrs).length, 1);
+    const contact = nodes.find(({ attrs }) => attrs.id === "contact");
+    const footer = [...elements(contact.node)];
+    const email = footer.find(({ attrs }) => attrs.href?.startsWith("mailto:"));
+    const copy = footer.find(({ attrs }) => "data-copy-email" in attrs);
+    assert.equal(email.attrs.href, "mailto:" + copy.attrs["data-copy-email"]);
+    assert.ok(!footer.some(({ attrs }) => /^(tel:|https:\/\/wa\.me\/)/.test(attrs.href)));
+  });
 
   test(file + " has page metadata and accessible markup", () => {
     assert.ok(canonical, "Missing canonical URL");

@@ -10,12 +10,14 @@ import BlurFade from "@/components/magicui/blur-fade";
 
 export default function HTICInternshipPage() {
   return (
-    <DetailPage type="INTERNSHIP">
-      <InternshipHero
-        work={internships.HTICInternship}
-        title="Advanced Cardiovascular Technology (ACT) Lab"
-      />
-
+    <DetailPage
+      hero={
+        <InternshipHero
+          work={internships.HTICInternship}
+          title="Advanced Cardiovascular Technology (ACT) Lab"
+        />
+      }
+    >
       <section id="about">
         <SectionBadge label="About the Internship" />
         <BlurFade>

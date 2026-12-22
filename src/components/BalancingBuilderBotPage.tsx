@@ -17,14 +17,16 @@ export default function BalancingBuilderBotPage() {
   ];
 
   return (
-    <DetailPage type="PROJECT">
-      <EYantraHero
-        title={projects.BalancingBuilderBot.title}
-        image="/Photos/Projects/BalancingBuilder/DP_BalancingBuilderBot.png"
-        season="2024-2025"
-        result="4th Place Internationally"
-      />
-
+    <DetailPage
+      hero={
+        <EYantraHero
+          title={projects.BalancingBuilderBot.title}
+          image="/Photos/Projects/BalancingBuilder/DP_BalancingBuilderBot.png"
+          season="2024-2025"
+          result="4th Place Internationally"
+        />
+      }
+    >
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
         <BlurFade>

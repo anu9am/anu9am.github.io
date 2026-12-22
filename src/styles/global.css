@@ -158,8 +158,9 @@
 }
 
 .homepage-logo {
-  width: 56px;
-  height: 56px;
+  width: clamp(68px, 18vw, 80px);
+  aspect-ratio: 1;
+  height: auto;
   flex: none;
   padding: 4px;
   border: 1px solid var(--border);
@@ -171,19 +172,18 @@
 
 @media (min-width: 48rem) {
   .homepage-logo {
-    width: 72px;
-    height: 72px;
+    width: 96px;
   }
 }
 
-/* Space for the floating dock, including when focus scrolls into view. */
-html {
-  --dock-clearance: calc(6rem + env(safe-area-inset-bottom));
-  scroll-padding-block: 1rem var(--dock-clearance);
+.institution-logo {
+  @apply size-20 md:size-24 p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none bg-muted;
 }
 
+html { scroll-padding-block: 1rem; }
+
 #main-content {
-  padding-bottom: var(--dock-clearance);
+  padding-bottom: 4rem;
   overflow-wrap: anywhere;
 }
 
@@ -231,61 +231,6 @@ html {
   outline-offset: 3px;
 }
 
-.portfolio-dock {
-  bottom: calc(.8rem + env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: clamp(4px, 1.8vw, 10px);
-  padding: 8px;
-}
-.portfolio-dock > :not([hidden]) {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  width: clamp(40px, 13vw, 44px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.portfolio-dock > :is(:hover, :focus-visible) { background: var(--muted); }
-.portfolio-dock svg { width: 21px; height: 21px; }
-
-.detail-watermark {
-  position: absolute;
-  white-space: nowrap;
-  z-index: -1;
-  top: clamp(-5rem, -8vw, -2rem);
-  left: 50%;
-  transform: translateX(-50%);
-  font: 600 clamp(2rem, 14vw, 6.5rem)/1.15 var(--font-mono);
-  letter-spacing: -.05em;
-  color: transparent;
-  background: linear-gradient(var(--primary), var(--background));
-  background-clip: text;
-  -webkit-text-stroke: 2px var(--primary);
-  opacity: .23;
-  mask-image: linear-gradient(black 20%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Cover intersecting glyph strokes with the gradient fill. */
-.detail-watermark[data-text] {
-  background: none;
-}
-
-.detail-watermark[data-text]::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--primary), var(--background));
-  background-clip: text;
-  -webkit-text-stroke: 0;
-}
-
 .flickering-grid {
   pointer-events: none;
   color: var(--foreground);
@@ -312,7 +257,6 @@ html {
   margin-inline: auto;
 }
 
-#main-content.home-content { padding-bottom: 4rem; }
 
 .profile-header {
   background: var(--background);
@@ -363,13 +307,13 @@ html {
   --grid-line: #1018280b;
   --signal: #97d3fa;
   --marker: #3686ac;
-  --carrier: #efd9c4;
+  --carrier: #d7cdf4;
   --hero-muted: #526075;
   @variant dark {
     --grid-line: #ffffff08;
     --signal: #1d3f4c;
     --marker: #a8d5eb;
-    --carrier: #3b301e;
+    --carrier: #383157;
     --hero-muted: #a3acba;
   }
   overflow: hidden;
@@ -382,9 +326,31 @@ html {
 
 .hero-kicker {
   font: 600 .65rem/1.5 var(--font-mono);
-  letter-spacing: .08em;
+  letter-spacing: .06em;
+  text-wrap: balance;
   text-transform: uppercase;
   color: var(--hero-muted);
+}
+
+.hero-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.hero-interests li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.hero-interests li::before {
+  content: "";
+  width: .3rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: var(--marker);
 }
 
 .hero-identity {
@@ -453,8 +419,8 @@ html {
   /* Leave space for descenders when clipping the gradient. */
   padding: 0 .08em .2em 0;
   margin-bottom: -.2em;
-  color: #7b4026;
-  @variant dark { color: #c6a77d; }
+  color: #314fc2;
+  @variant dark { color: #99baff; }
 }
 
 .hero-description {
@@ -466,7 +432,7 @@ html {
   text-wrap: pretty;
 }
 
-.hero-actions, .interest-row {
+.hero-actions {
   display: flex;
   align-items: center;
   gap: .5rem 1.4rem;
@@ -474,12 +440,22 @@ html {
 }
 
 .hero-actions { margin-top: 1.3rem; }
-.interest-row {
-  justify-content: space-between;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--border);
+
+.detail-hero { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.detail-hero .hero-identity { margin-bottom: 0; min-height: 7rem; }
+.detail-hero .hero-identity + * { margin-top: 1rem; }
+#main-content .detail-hero .signal-title {
+  font-size: clamp(1.8rem, 4.5vw, 4rem);
+  line-height: 1.08;
+  text-wrap: balance;
 }
-.interest-row > :first-child { flex: 1 1 34rem; }
+.detail-hero .hero-portrait { width: clamp(140px, 18vw, 240px); }
+
+@media (max-width: 42rem) {
+  .detail-hero .hero-identity { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
+  .detail-hero .signal-waves { height: 140px; }
+  .detail-hero .hero-portrait { width: 140px; }
+}
 
 @media (max-width: 64rem) {
   .profile-header nav { flex-wrap: wrap; gap: 0; padding-top: .5rem; }
@@ -498,7 +474,7 @@ html {
 }
 
 @media (max-width: 25rem) {
-  .profile-sections a[href="#education"] { display: none; }
+  .profile-sections a[href="/#education"] { display: none; }
 }
 
 @media (max-width: 23rem) {
@@ -509,15 +485,15 @@ html {
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   @media screen and (forced-colors: none) {
     .hero-greeting {
-      --greeting-base: #783b20;
-      --greeting-start: #633521;
-      --greeting-mid: #9b5025;
-      --greeting-end: #73322b;
+      --greeting-base: #3345bd;
+      --greeting-start: #006a9c;
+      --greeting-mid: #5340cf;
+      --greeting-end: #8124ba;
       @variant dark {
-        --greeting-base: #b49772;
-        --greeting-start: #e0c194;
-        --greeting-mid: #be996e;
-        --greeting-end: #ddac88;
+        --greeting-base: #96bfff;
+        --greeting-start: #5fe5fd;
+        --greeting-mid: #94a9ff;
+        --greeting-end: #d2a2ff;
       }
       background-color: var(--greeting-base);
       background-image:
@@ -550,14 +526,6 @@ html {
   #hero .blur-fade:nth-child(n + 2) { animation-delay: .06s; }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portfolio-dock > * { transition: transform .18s ease-out; }
-  .portfolio-dock > :hover { transform: translateY(-5px) scale(1.2); }
-  .portfolio-dock > :has(+ :hover), .portfolio-dock > :hover + * {
-    transform: translateY(-2px) scale(1.06);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -568,13 +536,8 @@ html {
 }
 
 @media (max-width: 40rem) {
-  #main-content .homepage-logo { width: 56px; height: 56px; }
   #main-content h1 { font-size: clamp(1.7rem, 8vw, 2rem); }
   #main-content h2.text-3xl { font-size: 1.55rem; line-height: 1.2; text-align: center; }
   #main-content :is(th, td) { padding: .75rem; }
   #main-content .leading-none { line-height: 1.18; }
-}
-
-@media (max-height: 460px) {
-  .portfolio-dock { bottom: calc(.25rem + env(safe-area-inset-bottom)); padding: 4px; }
 }

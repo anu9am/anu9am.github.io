@@ -1,20 +1,23 @@
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
-import ProjectHero from "@/components/detail/ProjectHero";
+import SignalHero from "@/components/SignalHero";
 import Certificates from "@/components/detail/Certificates";
 import SectionBadge from "@/components/SectionBadge";
 import BlurFade from "@/components/magicui/blur-fade";
 
 export default function DermaScanPage() {
   return (
-    <DetailPage type="PROJECT">
-      <ProjectHero
-        title={projects.DermaScan.title}
-        image="/Photos/Projects/DermaScan/DP_DermaScan.png"
-        alt="Derma Scan Profile"
-      />
-
+    <DetailPage
+      hero={
+        <SignalHero
+          label="Project"
+          title={projects.DermaScan.title}
+          image="/Photos/Projects/DermaScan/DP_DermaScan.png"
+          alt="Derma Scan Profile"
+        />
+      }
+    >
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
         <BlurFade>
@@ -86,7 +89,7 @@ export default function DermaScanPage() {
               <img
                 src="/Logos/BETIC.svg"
                 alt="Medical Device Hackathon"
-                className="size-16 max-sm:size-18 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
+                className="institution-logo"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">Medical Device Hackathon</div>

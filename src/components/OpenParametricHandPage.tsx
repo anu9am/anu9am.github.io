@@ -4,20 +4,23 @@ import { projects } from "@/data/projects";
 import { internships } from "@/data/internships";
 import TechStack from "@/components/detail/TechStack";
 import RelatedInternship from "@/components/detail/RelatedInternship";
-import ProjectHero from "@/components/detail/ProjectHero";
+import SignalHero from "@/components/SignalHero";
 import Certificates from "@/components/detail/Certificates";
 import SectionBadge from "@/components/SectionBadge";
 import BlurFade from "@/components/magicui/blur-fade";
 
 export default function OpenParametricHandPage() {
   return (
-    <DetailPage type="PROJECT">
-      <ProjectHero
-        title={projects.OpenParametricHand.title}
-        image="/Photos/CREATE_Lab/DP_OpenParametricHand.png"
-        alt="Open Parametric Hand Profile"
-      />
-
+    <DetailPage
+      hero={
+        <SignalHero
+          label="Project"
+          title={projects.OpenParametricHand.title}
+          image="/Photos/CREATE_Lab/DP_OpenParametricHand.png"
+          alt="Open Parametric Hand Profile"
+        />
+      }
+    >
       <section id="in-a-nutshell">
         <SectionBadge label="In a Nutshell" />
         <BlurFade>

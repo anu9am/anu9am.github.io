@@ -1,22 +1,10 @@
 import type { ReactNode } from "react";
 
-export default function DetailPage({
-  type,
-  children,
-}: {
-  type: "PROJECT" | "INTERNSHIP";
-  children: ReactNode;
-}) {
+export default function DetailPage({ hero, children }: { hero: ReactNode; children: ReactNode }) {
   return (
-    <div className="min-h-dvh flex flex-col gap-8 relative">
-      <div
-        aria-hidden="true"
-        className="detail-watermark"
-        data-text={type === "INTERNSHIP" ? type : undefined}
-      >
-        {type}
-      </div>
-      {children}
-    </div>
+    <>
+      {hero}
+      <div className="site-width flex flex-col gap-8 pt-6">{children}</div>
+    </>
   );
 }
