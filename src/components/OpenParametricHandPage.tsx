@@ -123,7 +123,7 @@ export default function OpenParametricHandPage() {
               <img
                 src="/Logos/EPFL.svg"
                 alt="CREATE Lab, EPFL"
-                className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
+                className="size-16 max-sm:size-18 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">

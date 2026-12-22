@@ -14,7 +14,7 @@ export default function eYantraInternshipPage() {
   return (
     <div className="min-h-dvh flex flex-col gap-8 relative">
 
-      <div aria-hidden="true" className="detail-watermark">INTERNSHIP</div>
+      <div aria-hidden="true" className="detail-watermark" data-text="INTERNSHIP">INTERNSHIP</div>
       
       {/* 1. HERO SECTION */}
       <section id="hero" className="mt-8 md:mt-10">
@@ -36,7 +36,7 @@ export default function eYantraInternshipPage() {
               </BlurFade>
             </div>
             <BlurFade className="order-1 md:order-2 shrink-0">
-              <div className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
+              <div className="size-24 max-sm:size-28 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
                 <img 
                   alt=""
                   src="/Logos/IIT_Bombay.svg" 

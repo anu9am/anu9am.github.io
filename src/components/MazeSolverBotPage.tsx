@@ -33,7 +33,7 @@ export default function MazeSolverBotPage() {
                   <img
                     src="/Logos/eYantra.svg"
                     alt=""
-                    className="size-14 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-muted"
+                    className="size-14 max-sm:size-16 md:size-16 p-1 border rounded-xl shadow ring-2 ring-border overflow-hidden object-contain flex-none bg-muted"
                   />
                   <div className="flex-1 min-w-0 gap-1 flex flex-col justify-center">
                     <div className="font-semibold text-base md:text-lg leading-none">
