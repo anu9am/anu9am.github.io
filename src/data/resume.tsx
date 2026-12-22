@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { CircuitBoard, Cpu } from "lucide-react";
+import { CircuitBoard } from "lucide-react";
 
 const email = "anupam.2327ec1095@kiet.edu";
 
@@ -53,16 +53,21 @@ export const DATA = {
     },
   },
   skills: [
-    { name: "ROS 2", icon: "/Icons/ros.png" },
-    { name: "C / C++", icon: "/Icons/cpp.png" },
-    { name: "Python", icon: "/Icons/python.png" },
-    { name: "MATLAB", icon: "/Icons/matlab.png" },
-    { name: "Verilog HDL", icon: Cpu },
-    { name: "TensorFlow", icon: "/Icons/tensorflow.svg" },
+    { name: "ROS 2", icon: "/Icons/ros.svg" },
+    { name: "C / C++", icon: "/Icons/cplusplus.svg" },
+    { name: "Python", icon: "/Icons/python.svg" },
+    { name: "MATLAB", icon: "/Icons/matlab.svg" },
+    { name: "Verilog HDL", icon: "/Icons/verilog.svg" },
     { name: "PyTorch", icon: "/Icons/pytorch.svg" },
-    { name: "OpenCV", icon: "/Icons/opencv.png" },
+    { name: "OpenCV", icon: "/Icons/opencv.svg" },
     { name: "Git & GitHub", icon: Icons.github },
     { name: "Embedded Systems", icon: CircuitBoard },
+    { name: "Autodesk Fusion", icon: "/Icons/fusion.svg" },
+    { name: "LaTeX", icon: "/Icons/latex.svg" },
+    { name: "Adobe Photoshop", icon: "/Icons/adobe-photoshop.svg" },
+    { name: "Adobe Illustrator", icon: "/Icons/adobe-illustrator.svg" },
+    { name: "Adobe Premiere Pro", icon: "/Icons/adobe-premiere.svg" },
+    { name: "CorelDRAW", icon: "/Icons/coreldraw.svg" },
   ],
   contact: {
     email,
@@ -156,7 +161,16 @@ export const DATA = {
       location: "Delhi-NCR, India",
       description:
         "Co-led the India Hub at KIET Deemed to be University. I coordinated speakers, presentations by early-career researchers and national outreach with hubs in Switzerland, the USA, Mexico, Australia and Nigeria.",
-      logoUrl: "",
+      logoUrl: "/Logos/IEEE.svg",
+    },
+    {
+      title: "e-Yantra Mentorship",
+      role: "Mentor",
+      date: "eYRC 2025–26",
+      location: "KIET Group of Institutions",
+      description:
+        "I organised several sessions at KIET for junior students and robotics enthusiasts interested in the e-Yantra Robotics Competition (eYRC). Drawing on our two entries, I walked them through the steps from simulation to a working robot. Both teams we mentored in 2025–26 shared their experiences. One placed second in the final, and the other finished in the top 10.",
+      logoUrl: "/Logos/eYantra.svg",
     },
   ],
 } as const;

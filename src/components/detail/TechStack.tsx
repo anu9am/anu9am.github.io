@@ -3,13 +3,13 @@ import SectionBadge from "@/components/SectionBadge";
 
 const technologyIcons = {
   "Analog Circuits": "/Icons/circuit.png",
-  "Autodesk Fusion": "/Icons/fusion.png",
+  "Autodesk Fusion": "/Icons/fusion.svg",
   "C++": "/Icons/cpp.png",
   "C/C++": "/Icons/cpp.png",
   CNN: "/Icons/signal.png",
   CoppeliaSim: null,
   "Embedded C": "/Icons/cpp.png",
-  "Fusion 360": "/Icons/fusion.png",
+  "Fusion 360": "/Icons/fusion.svg",
   "Intel Quartus Prime": "/Icons/control.png",
   KiCad: null,
   "LQR & PID": "/Icons/pid.png",

@@ -31,10 +31,32 @@ test("the homepage and custom error page are built", () => {
   assert.ok(pages.has("404.html"));
 });
 
-test("the homepage offers a single CV download", () => {
+test("the homepage opens the CV PDF in a new tab", () => {
   const cv = pages.get("index.html").filter(({ attrs }) => attrs.href?.endsWith(".pdf"));
   assert.equal(cv.length, 1);
-  assert.ok("download" in cv[0].attrs);
+  assert.equal(cv[0].attrs.target, "_blank");
+  assert.ok(!("download" in cv[0].attrs));
+});
+
+test("the homepage and both hand pages show the demo and link to the project", () => {
+  for (const file of [
+    "index.html",
+    "CREATEInternship/index.html",
+    "OpenParametricHand/index.html",
+  ]) {
+    const demo = pages.get(file).filter(({ attrs }) => "data-hand-demo" in attrs);
+    assert.equal(demo.length, 1, file);
+    const nodes = [...elements(demo[0].node)];
+    assert.ok(nodes.some(({ attrs }) => attrs.src === "/Photos/CREATE_Lab/Demonstration.gif"));
+    const target =
+      file === "index.html"
+        ? "/OpenParametricHand"
+        : "https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control";
+    assert.ok(
+      nodes.some(({ attrs }) => attrs.href === target),
+      file,
+    );
+  }
 });
 
 test("the homepage leads with ORCID in the academic profile links", () => {
@@ -169,6 +191,8 @@ test("BibTeX copy buttons match the citation files and research metadata", () =>
     assert.ok(citation, "Missing BibTeX for " + paper.name);
     assert.ok(citation.includes(paper.name));
     assert.ok(citation.includes(paper.author.map(({ name }) => name).join(" and ")));
-    assert.ok(home.some(({ attrs }) => attrs.href === paper.url));
+    const preprint = home.find(({ attrs }) => attrs.href === paper.url);
+    assert.ok(preprint);
+    assert.ok([...elements(preprint.node)].some(({ attrs }) => attrs.alt === "arXiv"));
   }
 });

@@ -1,9 +1,10 @@
+import HandDemonstration from "@/components/HandDemonstration";
 import PatentSection from "@/components/section/patent-section";
 import SkillsSection from "@/components/section/skills-section";
 import EducationSection from "@/components/section/education-section";
 import CountryFlag from "@/components/CountryFlag";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
@@ -53,10 +54,12 @@ export default function HomePage() {
         <div className="hero-actions">
           <a
             href={DATA.cvUrl}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open CV as a PDF in a new tab"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 gap-2 px-5 py-2 w-fit text-sm font-medium transition-colors shadow-sm"
           >
-            <Download aria-hidden="true" className="size-4" /> Download CV
+            View CV <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
           <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-3 sm:gap-x-5">
             {DATA.academicProfiles.map(({ name, url, icon: Icon }) => (
@@ -82,6 +85,7 @@ export default function HomePage() {
       </SignalHero>
 
       <div className="site-width flex flex-col gap-14 pt-12">
+        <HandDemonstration home />
         {orderedSections.map((key) => {
           const section = DATA.sections[key];
           return (

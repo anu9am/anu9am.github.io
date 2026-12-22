@@ -1,3 +1,4 @@
+import HandDemonstration from "@/components/HandDemonstration";
 import RelatedResearch from "@/components/detail/RelatedResearch";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
@@ -87,15 +88,7 @@ export default function OpenParametricHandPage() {
             </div>
           </BlurFade>
 
-          <BlurFade>
-            <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border">
-              <img
-                src="/Photos/CREATE_Lab/Demonstration.gif"
-                alt="OPH Actuator Demonstration"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
+          <HandDemonstration />
         </div>
       </section>
 

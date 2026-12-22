@@ -1,3 +1,4 @@
+import HandDemonstration from "@/components/HandDemonstration";
 import DetailPage from "@/components/detail/DetailPage";
 import { internships } from "@/data/internships";
 import TechStack from "@/components/detail/TechStack";
@@ -57,15 +58,7 @@ export default function CREATEInternshipPage() {
               </p>
             </div>
           </BlurFade>
-          <BlurFade>
-            <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border">
-              <img
-                src="/Photos/CREATE_Lab/Demonstration.gif"
-                alt="OPH Actuator Demonstration"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
+          <HandDemonstration />
         </div>
       </section>
 

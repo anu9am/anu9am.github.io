@@ -414,7 +414,7 @@ html {
   --carrier: #d7cdf4;
   --hero-muted: #526075;
   @variant dark {
-    --grid-line: #ffffff08;
+    --grid-line: #adcbff1a;
     --signal: #1d3f4c;
     --marker: #a8d5eb;
     --carrier: #383157;
