@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 
@@ -27,10 +28,17 @@ export default function PatentSection() {
                     <div className="font-medium text-sm text-foreground flex flex-wrap items-center gap-2 mt-1">
                       <span className="text-primary font-semibold">{item.status}</span>
                       <span className="text-muted-foreground hidden sm:inline">•</span>
-                      <span className="text-muted-foreground">
-                        App No: {item.applicationNumber}
-                      </span>
+                      <span className="text-muted-foreground">No. {item.applicationNumber}</span>
                     </div>
+                    <a
+                      href={item.searchUrl}
+                      className="research-link w-fit"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Search the Indian Patent Office
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
                   </div>
 
                   <div className="text-sm text-muted-foreground sm:text-right shrink-0 mt-1 sm:mt-0">

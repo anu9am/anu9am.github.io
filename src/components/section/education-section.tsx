@@ -23,6 +23,7 @@ export default function EducationSection() {
                     <h3 className="font-semibold text-base sm:text-lg leading-none">
                       {education.school}
                     </h3>
+                    <p className="text-sm text-muted-foreground">{education.college}</p>
                     <div className="font-medium text-sm text-foreground">{education.degree}</div>
                     {education.department && (
                       <div className="text-sm text-muted-foreground">{education.department}</div>

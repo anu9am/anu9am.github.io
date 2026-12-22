@@ -7,9 +7,19 @@ export const DATA = {
   name: "Anupam Chatterjee",
   location: "Delhi-NCR, India",
   description:
-    "Research Intern at EPFL's CREATE Lab. I write firmware and control loops for hardware that actually has to move.",
+    "I’m a Research Intern at EPFL’s CREATE Lab. I design feedback controllers for robots, from two-wheeled balancing platforms to a voice-controlled prosthetic hand.",
   summary:
     "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning. I also filed a patent application for a machine learning system that detects skin conditions.",
+  academicProfiles: [
+    { name: "Google Scholar", url: "https://scholar.google.com/citations?user=7ejnUhoAAAAJ&hl=en" },
+    { name: "ORCID", url: "https://orcid.org/0009-0005-5764-0505" },
+  ],
+  researchInterests: [
+    "Optimal and nonlinear control",
+    "State estimation and sensor fusion",
+    "Compliant robotics",
+    "Human–robot interaction",
+  ],
   cvUrl: "/Curriculum Vitae - Anupam Chatterjee.pdf",
   avatarUrl: "/me.png",
   ogImage: "/og_image.png",
@@ -29,7 +39,7 @@ export const DATA = {
       enabled: true,
       label: "Competitions",
       heading: "Hackathons & Achievements",
-      text: "I actively compete in national and international engineering challenges, building rapid prototypes that solve real-world problems.",
+      text: "I’ve competed in robotics, renewable energy and medical device challenges.",
     },
     patent: { order: 5, enabled: true, heading: "Patent & Intellectual Property" },
     leadership: { order: 6, enabled: true, heading: "Leadership & Mentorship" },
@@ -83,6 +93,7 @@ export const DATA = {
   education: [
     {
       school: "Dr. A. P. J. Abdul Kalam Technical University",
+      college: "KIET Group of Institutions",
       degree: "Bachelor of Technology",
       department: "Electronics and Communication Engineering",
       logoUrl: "/Logos/AKTU.svg",
@@ -96,18 +107,18 @@ export const DATA = {
       dates: "2024-2025 and 2025-2026",
       location: "IIT Bombay",
       description:
-        "Participated twice: In 2024-2025, built the Balancing Builder Bot and secured 4th place internationally. In 2025-2026, built the Maze Solver Bot and achieved a top 10 rank among over 680 teams.",
+        "Our Balancing Builder Bot placed fourth among 1,008 teams in 2024–25. Our FPGA-based Maze Solver Bot finished in the top 10 among more than 680 teams in 2025–26.",
       image: "/Logos/eYantra.svg",
-      win: "Multiple International & National Ranks",
+      win: "4th internationally · Top 10",
     },
     {
       title: "QUEST 2025 Innovation Challenge",
       dates: "Sep 2025 - Nov 2025",
       location: "HMEL",
       description:
-        "Proposed a systems-level concept integrating offshore renewables, desalination, and hydrogen production as Dynamic Floating Hydrogen Islands.",
+        "I proposed Dynamic Floating Hydrogen Islands, an offshore system that uses marine renewable energy to desalinate water and produce green hydrogen.",
       image: "/Logos/HMEL.svg",
-      win: "2nd Position Nationally",
+      win: "2nd nationally · ₹1,00,000 prize",
     },
     {
       title: "Technoxian World Robotics Championship",
@@ -125,62 +136,18 @@ export const DATA = {
       description:
         "Designed and built the 'Derma Scan', a portable CNN-based dermatological screening device with optimized on-device inference.",
       image: "/Logos/BETIC.svg",
-      win: "Best Prototype",
+      win: "Best Prototype · MEDIC selection",
     },
   ],
   patent: [
     {
       title: "A Dual-Module System for Skin Condition Detection Using Machine Learning",
-      status: "Published",
+      status: "Published application",
+      searchUrl:
+        "https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationStatus",
       applicationNumber: "202511061177",
       date: "Filed in Jun 2025",
       logoUrl: "/Logos/Patent.svg",
-    },
-  ],
-  publications: [
-    {
-      category: "Accepted & Presented Conference Papers",
-      items: [
-        {
-          title:
-            "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots",
-          conference:
-            "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
-          authors: [
-            { text: "A. Kumari, " },
-            { text: "A. Chatterjee", bold: true },
-            { text: ", & R. Srivastava" },
-          ],
-          preprint: "10.48550/arXiv.2609.36091",
-          preprintUrl: "https://doi.org/10.48550/arXiv.2609.36091",
-          logoUrl: "/Logos/INSPECT26.svg",
-        },
-        {
-          title:
-            "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots",
-          conference:
-            "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
-          authors: [{ text: "A. Chatterjee", bold: true }, { text: " & A. Kumari" }],
-          preprint: "10.48550/arXiv.2609.35700",
-          preprintUrl: "https://doi.org/10.48550/arXiv.2609.35700",
-          logoUrl: "/Logos/CINS26.svg",
-        },
-      ],
-    },
-    {
-      category: "Manuscripts Under Review",
-      items: [
-        {
-          title: "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control",
-          conference:
-            "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft)",
-          authors: [
-            { text: "A. Chatterjee*", bold: true },
-            { text: ", A. Kumari*, K. Gilday, & J. Hughes (*Equal contribution)" },
-          ],
-          logoUrl: "/Logos/RoboSoft27.svg",
-        },
-      ],
     },
   ],
   leadership: [

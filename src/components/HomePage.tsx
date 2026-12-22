@@ -3,7 +3,7 @@ import SkillsSection from "@/components/section/skills-section";
 import EducationSection from "@/components/section/education-section";
 import CountryFlag from "@/components/CountryFlag";
 import React from "react";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { DATA } from "@/data/resume";
@@ -95,13 +95,37 @@ export default function HomePage() {
                 </div>
               </BlurFade>
               <BlurFade>
-                <a
-                  href={DATA.cvUrl}
-                  download
-                  className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 mt-2 w-fit text-sm font-medium transition-colors shadow-sm"
-                >
-                  Download CV
-                </a>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">
+                  <a
+                    href={DATA.cvUrl}
+                    download
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 gap-2 px-5 py-2 w-fit text-sm font-medium transition-colors shadow-sm"
+                  >
+                    <Download aria-hidden="true" className="size-4" /> Download CV
+                  </a>
+                  <a
+                    href={DATA.cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="research-link"
+                  >
+                    View CV <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                  </a>
+                </div>
+                <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-5 mt-1">
+                  {DATA.academicProfiles.map(({ name, url }) => (
+                    <a
+                      key={url}
+                      href={url}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="research-link"
+                    >
+                      {name}
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                    </a>
+                  ))}
+                </nav>
               </BlurFade>
             </div>
             <BlurFade className="order-1 md:order-2 shrink-0">
@@ -112,6 +136,12 @@ export default function HomePage() {
               />
             </BlurFade>
           </div>
+        </div>
+        <div className="mt-6 border-s-2 border-border ps-4">
+          <h2 className="text-sm font-semibold">Research interests</h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground text-pretty">
+            {DATA.researchInterests.join(" · ")}
+          </p>
         </div>
       </section>
 

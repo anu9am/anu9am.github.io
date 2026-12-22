@@ -14,7 +14,7 @@ const files = new Set(
 function* elements(node) {
   if (node.tagName) {
     const attrs = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
-    yield { tag: node.tagName, attrs };
+    yield { tag: node.tagName, attrs, node };
   }
   for (const child of node.childNodes ?? []) yield* elements(child);
 }
@@ -75,3 +75,24 @@ for (const [file, nodes] of pages) {
     }
   });
 }
+
+test("preprint downloads match the homepage research metadata", () => {
+  const home = pages.get("index.html");
+  const metadata = home.find(({ attrs }) => attrs.type === "application/ld+json");
+  const profile = JSON.parse(metadata.node.childNodes[0].value);
+  assert.equal(profile["@type"], "ProfilePage");
+  const links = home.filter(({ attrs }) => attrs.href?.endsWith(".bib"));
+  assert.equal(links.length, profile.mentions.length);
+  assert.ok(links.length > 0);
+  const citations = links.map(({ attrs }) => {
+    assert.ok("download" in attrs);
+    return readFileSync("dist" + attrs.href, "utf8");
+  });
+  for (const paper of profile.mentions) {
+    const citation = citations.find((text) => text.includes("doi = {" + paper.identifier + "}"));
+    assert.ok(citation, "Missing BibTeX for " + paper.name);
+    assert.ok(citation.includes(paper.name));
+    assert.ok(citation.includes(paper.author.map(({ name }) => name).join(" and ")));
+    assert.ok(home.some(({ attrs }) => attrs.href === paper.url));
+  }
+});

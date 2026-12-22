@@ -1,7 +1,7 @@
 export const internships = {
   CREATEInternship: {
     description:
-      "I developed the control and actuation system for the Open Parametric Hand. The hardware build concluded in July 2026, and our collaboration continues on the RoboSoft 2027 manuscript.",
+      "I built the tendon control system for a voice-controlled prosthetic hand. We finished the hardware in July 2026 and continue to collaborate on the RoboSoft 2027 manuscript.",
     company: "CREATE Lab",
     href: "/CREATEInternship",
     location: "EPFL, Switzerland",
@@ -14,7 +14,7 @@ export const internships = {
   },
   HTICInternship: {
     description:
-      "Configured and characterized the MAX30009 Bioimpedance (BioZ) analog front-end. Tuned analog and digital signal-conditioning stages including high-pass/low-pass filters and baseline drift removal to improve signal integrity.",
+      "I tuned the MAX30009 sensor and filtered bioimpedance signals to isolate changes caused by the heartbeat.",
     company: "ACT Lab",
     href: "/HTICInternship",
     location: "IIT Madras, India",
@@ -27,7 +27,7 @@ export const internships = {
   },
   eYantraInternship: {
     description:
-      "Developed vision-based and line-based navigation for a two-wheeled self-balancing robot. Integrated PID control for path tracking and LQR control for balance using differential motor actuation.",
+      "I developed vision-based and line-based navigation for a two-wheeled robot, using LQR to keep it upright and PID to follow the track.",
     company: "e-Yantra Lab",
     href: "/eYantraInternship",
     location: "IIT Bombay, India",

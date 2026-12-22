@@ -1,81 +1,69 @@
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Download } from "lucide-react";
 import { DATA } from "@/data/resume";
+import { projects } from "@/data/projects";
+import {
+  publicationGroups,
+  preprintDoi,
+  type Publication,
+  type Preprint,
+} from "@/data/publications";
 import BlurFade from "@/components/magicui/blur-fade";
 
-interface AuthorSegment {
-  readonly text: string;
-  readonly bold?: boolean;
-}
-
-export interface PublicationItem {
-  readonly title: string;
-  readonly conference: string;
-  readonly authors: readonly AuthorSegment[];
-  readonly preprint?: string;
-  readonly preprintUrl?: string;
-  readonly logoUrl?: string;
-}
-
-function ConferenceLogo({ src }: { src?: string }) {
-  if (!src) {
-    return (
-      <div
-        aria-hidden="true"
-        className="homepage-logo flex items-center justify-center text-muted-foreground"
-      >
-        <FileText className="size-5 md:size-6 opacity-60" aria-hidden="true" />
-      </div>
-    );
-  }
-
-  return <img src={src} alt="" className="homepage-logo" />;
-}
-
-function PublicationCard({ paper }: { paper: PublicationItem }) {
+function PublicationCard({ paper }: { paper: Publication | Preprint }) {
+  const project = projects[paper.relatedProject];
   return (
     <BlurFade>
-      <div className="flex items-start gap-x-4 w-full">
-        <ConferenceLogo src={paper.logoUrl} />
-
+      <article id={paper.id} className="flex items-start gap-x-3 sm:gap-x-4 w-full">
+        <img src={paper.logoUrl} alt="" className="homepage-logo" />
         <div className="flex-1 min-w-0 flex flex-col gap-1">
-          <h4 className="font-semibold text-base sm:text-lg leading-snug text-foreground">
-            {paper.title}
-          </h4>
-
-          <div className="font-sans text-sm font-medium text-foreground/90">{paper.conference}</div>
-
-          <div className="font-sans text-sm text-muted-foreground">
-            {paper.authors.map((segment, idx) =>
-              segment.bold ? (
-                <strong key={idx} className="font-semibold text-foreground">
-                  {segment.text}
-                </strong>
-              ) : (
-                <span key={idx}>{segment.text}</span>
-              ),
-            )}
-          </div>
-
-          {paper.preprint && (
-            <div className="font-sans text-xs sm:text-sm text-muted-foreground mt-0.5">
-              <span>Preprint: </span>
-              {paper.preprintUrl ? (
-                <a
-                  href={paper.preprintUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-1 text-primary underline underline-offset-2 font-medium"
-                >
-                  <span>{paper.preprint}</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <span>{paper.preprint}</span>
-              )}
+          <h4 className="font-semibold text-base sm:text-lg leading-snug">{paper.title}</h4>
+          <p className="text-sm text-muted-foreground">
+            {paper.authors.map((name, index) => (
+              <span key={name}>
+                {index > 0 && (index === paper.authors.length - 1 ? " & " : ", ")}
+                {name === "A. Chatterjee" ? (
+                  <strong className="font-semibold text-foreground">{name}</strong>
+                ) : (
+                  name
+                )}
+                {paper.equalContributors?.includes(name) && "*"}
+              </span>
+            ))}
+            {paper.equalContributors && <span className="block text-xs">* Equal contribution</span>}
+          </p>
+          <p className="text-sm font-medium text-foreground/90">{paper.conference}</p>
+          {"arxiv" in paper && (
+            <div className="flex flex-wrap items-center gap-x-4">
+              <a
+                href={"https://doi.org/" + preprintDoi(paper)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="research-link"
+              >
+                <span className="sm:hidden">arXiv preprint</span>
+                <span className="hidden sm:inline">Preprint · {preprintDoi(paper)}</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={"/citations/" + paper.id + ".bib"}
+                download
+                aria-label={"Download BibTeX for " + paper.title}
+                className="research-link"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                BibTeX
+              </a>
             </div>
           )}
+          <a href={project.href} className="research-link w-fit">
+            <span>
+              Related project<span className="hidden sm:inline"> · {project.title}</span>
+              <span className="sr-only sm:hidden"> {project.title}</span>
+            </span>
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </a>
         </div>
-      </div>
+      </article>
     </BlurFade>
   );
 }
@@ -88,7 +76,7 @@ export default function PublicationsSection() {
       </BlurFade>
 
       <div className="flex flex-col gap-8">
-        {DATA.publications.map((group) => (
+        {publicationGroups.map((group) => (
           <div key={group.category} className="flex flex-col gap-5">
             <BlurFade>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground border-b border-border pb-1.5">

@@ -1,3 +1,4 @@
+import RelatedResearch from "@/components/detail/RelatedResearch";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
 import { internships } from "@/data/internships";
@@ -142,6 +143,8 @@ export default function AutonomousSBRPage() {
       </section>
 
       <TechStack technologies={["Python", "C++", "OpenCV", "LQR & PID", "MPU6050"]} />
+
+      <RelatedResearch project="AutonomousSBR" />
 
       <RelatedInternship work={internships.eYantraInternship} />
 

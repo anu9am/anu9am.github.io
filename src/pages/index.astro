@@ -1,10 +1,39 @@
 ---
 export const prerender = true;
 import Layout from "../layouts/Layout.astro";
+import { DATA } from "@/data/resume";
+import { preprintDoi, preprints } from "@/data/publications";
 import HomePage from "@/components/HomePage";
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: Astro.site,
+  mainEntity: {
+    "@type": "Person",
+    name: DATA.name,
+    url: Astro.site,
+    image: new URL(DATA.avatarUrl, Astro.site),
+    description: DATA.description,
+    knowsAbout: DATA.researchInterests,
+    sameAs: [
+      ...DATA.academicProfiles.map(({url}) => url),
+      DATA.contact.social.LinkedIn.url,
+      DATA.contact.social.GitHub.url,
+    ],
+  },
+  mentions: preprints.map((paper) => ({
+    "@type": "ScholarlyArticle",
+    name: paper.title,
+    author: paper.authors.map((name) => ({ "@type": "Person", name })),
+    identifier: preprintDoi(paper),
+    url: "https://doi.org/" + preprintDoi(paper),
+  })),
+};
 ---
 
 <Layout>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(profile).replaceAll("<", "\\u003c")} />
   <HomePage />
 </Layout>
 

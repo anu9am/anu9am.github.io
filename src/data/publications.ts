@@ -1,0 +1,64 @@
+import { projects } from "./projects";
+
+export interface Publication {
+  id: string;
+  title: string;
+  conference: string;
+  authors: string[];
+  equalContributors?: string[];
+  logoUrl: string;
+  relatedProject: keyof typeof projects;
+}
+
+export interface Preprint extends Publication {
+  arxiv: string;
+  year: number;
+}
+
+export const preprints: Preprint[] = [
+  {
+    id: "magnav",
+    title:
+      "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots",
+    conference:
+      "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
+    authors: ["A. Kumari", "A. Chatterjee", "R. Srivastava"],
+    arxiv: "2609.36091",
+    year: 2026,
+    logoUrl: "/Logos/INSPECT26.svg",
+    relatedProject: "AutonomousSBR",
+  },
+  {
+    id: "lqr-aruco",
+    title:
+      "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots",
+    conference:
+      "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
+    authors: ["A. Chatterjee", "A. Kumari"],
+    arxiv: "2609.35700",
+    year: 2026,
+    logoUrl: "/Logos/CINS26.svg",
+    relatedProject: "AutonomousSBR",
+  },
+];
+
+const underReview: Publication[] = [
+  {
+    id: "accessible-prosthetics",
+    title: "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control",
+    conference: "Submitted to the 2027 IEEE International Conference on Soft Robotics (RoboSoft)",
+    authors: ["A. Chatterjee", "A. Kumari", "K. Gilday", "J. Hughes"],
+    equalContributors: ["A. Chatterjee", "A. Kumari"],
+    logoUrl: "/Logos/RoboSoft27.svg",
+    relatedProject: "OpenParametricHand",
+  },
+];
+
+export const publicationGroups = [
+  { category: "Accepted & Presented Conference Papers", items: preprints },
+  { category: "Manuscripts Under Review", items: underReview },
+];
+
+export function preprintDoi(paper: Preprint) {
+  return `10.48550/arXiv.${paper.arxiv}`;
+}

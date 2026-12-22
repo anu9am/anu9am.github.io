@@ -97,6 +97,8 @@ const { baseFontSize } = CONFIG.typography;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
+    <slot name="head" />
+
     <!-- Robots -->
     <meta name="robots" content={robots} />
     <meta

@@ -33,6 +33,9 @@ export default function HackathonsSection() {
                 {hackathon.location && (
                   <p className="text-sm text-muted-foreground">{hackathon.location}</p>
                 )}
+                {hackathon.win && (
+                  <p className="text-sm font-semibold text-foreground">{hackathon.win}</p>
+                )}
                 {hackathon.description && (
                   <p className="text-sm text-muted-foreground leading-relaxed wrap-break-word">
                     {hackathon.description}
