@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import SignalWaves from "@/components/SignalWaves";
 
 interface Props {
   label: string | readonly string[];
@@ -20,6 +19,7 @@ export default function SignalHero({
 }: Props) {
   return (
     <section id="hero" className={profile ? "signal-hero" : "signal-hero detail-hero"}>
+      <canvas className="signal-waves" aria-hidden="true" />
       <div className="site-width">
         {typeof label === "string" ? (
           <p className="hero-kicker">{label}</p>
@@ -31,7 +31,6 @@ export default function SignalHero({
           </ul>
         )}
         <div className="hero-identity">
-          <SignalWaves />
           <h1 className="signal-title">{title}</h1>
           {image && (
             <img className="hero-portrait" src={image} width="400" height="400" alt={alt} />
