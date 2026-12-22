@@ -1,3 +1,4 @@
+import { achievementHref } from "@/data/achievements";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
@@ -92,7 +93,14 @@ export default function DermaScanPage() {
                 className="institution-logo"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
-                <div className="font-semibold text-lg leading-none">Medical Device Hackathon</div>
+                <div className="font-semibold text-lg leading-none">
+                  <a
+                    className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+                    href={achievementHref("medha-2024")}
+                  >
+                    Medical Device Hackathon
+                  </a>
+                </div>
                 <div className="font-sans text-sm font-medium text-foreground">
                   BETIC Lab, IIT Bombay, India
                 </div>

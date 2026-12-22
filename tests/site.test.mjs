@@ -48,6 +48,11 @@ test("the homepage and both hand pages show the demo and link to the project", (
     assert.equal(demo.length, 1, file);
     const nodes = [...elements(demo[0].node)];
     assert.ok(nodes.some(({ attrs }) => attrs.src === "/Photos/CREATE_Lab/Demonstration.gif"));
+    if (file === "index.html") {
+      assert.ok(
+        nodes.some(({ attrs }) => attrs.src === "/Logos/EPFL-wordmark.svg" && attrs.alt === "EPFL"),
+      );
+    }
     const target =
       file === "index.html"
         ? "/OpenParametricHand"
@@ -69,7 +74,7 @@ test("the homepage leads with ORCID in the academic profile links", () => {
   assert.deepEqual(hosts, ["orcid.org", "scholar.google.com"]);
 });
 
-test("the expandable navigation includes every project and internship on the homepage", () => {
+test("the expandable navigation includes every project, internship and achievement on the homepage", () => {
   const home = pages.get("index.html");
   const menus = home.filter(({ tag, attrs }) => tag === "details" && attrs.name === "navigation");
   const destinations = new Set();
@@ -88,7 +93,7 @@ test("the expandable navigation includes every project and internship on the hom
     "/#education",
     "#contact",
   ]);
-  for (const id of ["work", "projects"]) {
+  for (const id of ["work", "projects", "hackathons"]) {
     const section = home.find(({ attrs }) => attrs.id === id);
     for (const { tag, attrs } of elements(section.node)) {
       if (tag === "a" && attrs.href.startsWith("/")) {
@@ -96,6 +101,27 @@ test("the expandable navigation includes every project and internship on the hom
       }
     }
   }
+});
+
+test("each achievement links to its own detail page and gallery", () => {
+  const section = pages.get("index.html").find(({ attrs }) => attrs.id === "hackathons");
+  const rows = [...elements(section.node)].filter(({ tag }) => tag === "li");
+  assert.ok(rows.length >= 4);
+  const destinations = new Set();
+  for (const row of rows) {
+    const links = [...elements(row.node)].filter(({ tag }) => tag === "a");
+    assert.equal(links.length, 1);
+    const href = links[0].attrs.href;
+    assert.match(href, /^\/achievements\/[a-z0-9-]+$/);
+    destinations.add(href);
+    const detail = pages.get(href.slice(1) + "/index.html");
+    const gallery = detail.find(({ attrs }) => "data-gallery" in attrs);
+    assert.ok(gallery, href);
+    assert.ok(
+      [...elements(gallery.node)].some(({ tag, attrs }) => tag === "img" && attrs.alt.trim()),
+    );
+  }
+  assert.equal(destinations.size, rows.length);
 });
 
 test("the site serves both rectangular flags locally", () => {

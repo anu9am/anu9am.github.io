@@ -1,12 +1,13 @@
-import { DATA } from "@/data/resume";
+import { achievements, achievementHref } from "@/data/achievements";
 import PortfolioEntry from "./PortfolioEntry";
 
 export default function HackathonsSection() {
   return (
     <ul className="mt-5 divide-y border-t">
-      {DATA.hackathons.map((event) => (
+      {Object.entries(achievements).map(([slug, event]) => (
         <PortfolioEntry
-          key={event.title}
+          key={slug}
+          href={achievementHref(slug)}
           logo={event.image}
           title={event.title}
           context={event.location}

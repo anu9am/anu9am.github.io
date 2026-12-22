@@ -31,6 +31,7 @@ Pull requests run the same checks without deploying. Pushes to `main` or `master
 | Profile, CV path, contact details, section order and visibility | `src/data/resume.tsx` |
 | Academic profiles and research interests | `src/data/resume.tsx` |
 | Paper titles, author order, related projects and arXiv IDs | `src/data/publications.ts` |
+| Competition summaries, stories, photos and related projects | `src/data/achievements.ts` |
 | Project cards and titles | `src/data/projects.ts` |
 | Internship names, dates, supervisors and logos | `src/data/internships.ts` |
 | Site URL, theme and blog settings | `src/data/config.ts` |

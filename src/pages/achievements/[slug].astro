@@ -1,0 +1,26 @@
+---
+import AchievementPage from "@/components/AchievementPage";
+import GalleryDialog from "@/components/GalleryDialog.astro";
+import { achievements, type Achievement } from "@/data/achievements";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return Object.entries(achievements).map(([slug, event]) => ({
+    params: { slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: Achievement;
+}
+
+const { event } = Astro.props;
+---
+
+<Layout title={event.title} description={event.description} image={event.stories[0].photo}>
+  <AchievementPage event={event} />
+  <GalleryDialog />
+</Layout>

@@ -56,14 +56,15 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
   // Keep direct links to full-size images until the modal can take over.
   if (typeof dialog.showModal === "function") {
     for (const gallery of document.querySelectorAll("[data-gallery]")) {
-      const slides = Array.from(gallery.querySelectorAll("img"));
-      gallery.querySelectorAll("a").forEach((link, index) => {
+      const slides = Array.from(gallery.querySelectorAll<HTMLImageElement>("a > img"));
+      slides.forEach((slide, index) => {
+        const link = slide.parentElement!;
         const button = document.createElement("button");
         button.type = "button";
         button.className = link.className;
-        button.setAttribute("aria-label", "Enlarge " + slides[index].alt);
+        button.setAttribute("aria-label", "Enlarge " + slide.alt);
         button.setAttribute("aria-haspopup", "dialog");
-        button.append(slides[index]);
+        button.append(slide);
         button.addEventListener("click", () => {
           opener = button;
           photos = slides;

@@ -104,44 +104,6 @@ export const DATA = {
       end: "Aug 2027",
     },
   ],
-  hackathons: [
-    {
-      title: "e-Yantra Robotics Competition",
-      dates: "2024-2025 and 2025-2026",
-      location: "IIT Bombay",
-      description:
-        "Our Balancing Builder Bot placed fourth among 1,008 teams in 2024–25. Our FPGA-based Maze Solver Bot finished in the top 10 among more than 680 teams in 2025–26.",
-      image: "/Logos/eYantra.svg",
-      win: "4th internationally · Top 10",
-    },
-    {
-      title: "QUEST 2025 Innovation Challenge",
-      dates: "Sep 2025 - Nov 2025",
-      location: "HMEL",
-      description:
-        "I proposed Dynamic Floating Hydrogen Islands, an offshore system that uses marine renewable energy to desalinate water and produce green hydrogen.",
-      image: "/Logos/HMEL.svg",
-      win: "2nd nationally · ₹1,00,000 prize",
-    },
-    {
-      title: "Technoxian World Robotics Championship",
-      dates: "Aug 2025 - Sep 2025",
-      location: "AICRA",
-      description:
-        "Competed in the high-speed autonomous navigation challenge by building and programming a custom STM32-based Fast Line Follower robot with yaw stabilization.",
-      image: "/Logos/Technoxian.svg",
-      win: "",
-    },
-    {
-      title: "Medical Device Hackathon",
-      dates: "Sep 2024 - Oct 2024",
-      location: "BETIC Lab, IIT Bombay",
-      description:
-        "Designed and built the 'Derma Scan', a portable CNN-based dermatological screening device with optimized on-device inference.",
-      image: "/Logos/BETIC.svg",
-      win: "Best Prototype · MEDIC selection",
-    },
-  ],
   patent: [
     {
       title: "A Dual-Module System for Skin Condition Detection Using Machine Learning",

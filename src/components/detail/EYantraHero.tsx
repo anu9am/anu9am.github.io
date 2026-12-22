@@ -1,3 +1,4 @@
+import { achievementHref } from "@/data/achievements";
 import SignalHero from "@/components/SignalHero";
 import CountryFlag from "@/components/CountryFlag";
 
@@ -19,7 +20,12 @@ export default function EYantraHero({
         <img src="/Logos/eYantra.svg" alt="" className="institution-logo" />
         <div className="flex-1 min-w-0 gap-1 flex flex-col justify-center">
           <div className="font-semibold text-base md:text-lg leading-none">
-            e-Yantra Robotics Competition
+            <a
+              className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+              href={achievementHref("e-yantra")}
+            >
+              e-Yantra Robotics Competition
+            </a>
           </div>
           <div className="font-sans text-sm font-medium text-foreground flex items-center gap-1.5">
             IIT Bombay, India

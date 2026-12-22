@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
+import { achievements, achievementHref } from "@/data/achievements";
 import { internships } from "@/data/internships";
 import { projects } from "@/data/projects";
 import { publicationGroups } from "@/data/publications";
@@ -58,6 +59,12 @@ const branches: Branch[] = [
       { label: "All projects", href: "/#projects" },
       ...Object.values(projects).map((project) => ({ label: project.title, href: project.href })),
       ...sectionLinks("hackathons"),
+      ...(DATA.sections.hackathons.enabled
+        ? Object.entries(achievements).map(([slug, event]) => ({
+            label: event.menuTitle,
+            href: achievementHref(slug),
+          }))
+        : []),
     ],
   },
   {

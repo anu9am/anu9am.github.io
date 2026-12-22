@@ -1,3 +1,4 @@
+import { achievementHref } from "@/data/achievements";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
@@ -90,7 +91,12 @@ export default function FastLFRPage() {
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">
-                  Technoxian World Robotics Championship
+                  <a
+                    className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+                    href={achievementHref("technoxian")}
+                  >
+                    Technoxian World Robotics Championship
+                  </a>
                 </div>
                 <div className="font-sans text-sm font-medium text-foreground">AICRA, India</div>
                 <div className="portfolio-date mt-1">{projects.FastLFR.dates}</div>

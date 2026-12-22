@@ -37,11 +37,13 @@ export default function HandDemonstration({ home = false }: { home?: boolean }) 
         </button>
       </div>
       {home ? (
-        <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
+        <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
           <a className="research-link" href={hand.href}>
             {hand.title} <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
-          <span className="text-sm text-muted-foreground">CREATE Lab, EPFL</span>
+          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
+            CREATE Lab, <img src="/Logos/EPFL-wordmark.svg" alt="EPFL" width="47" height="14" />
+          </span>
         </figcaption>
       ) : (
         <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
