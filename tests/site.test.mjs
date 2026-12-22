@@ -37,6 +37,45 @@ test("the homepage offers a single CV download", () => {
   assert.ok("download" in cv[0].attrs);
 });
 
+test("the homepage leads with ORCID in the academic profile links", () => {
+  const profiles = pages
+    .get("index.html")
+    .find(({ attrs }) => attrs["aria-label"] === "Academic profiles");
+  const hosts = [...elements(profiles.node)]
+    .filter(({ tag }) => tag === "a")
+    .map(({ attrs }) => new URL(attrs.href).hostname);
+  assert.deepEqual(hosts, ["orcid.org", "scholar.google.com"]);
+});
+
+test("the expandable navigation includes every project and internship on the homepage", () => {
+  const home = pages.get("index.html");
+  const menus = home.filter(({ tag, attrs }) => tag === "details" && attrs.name === "navigation");
+  const destinations = new Set();
+  const overviews = menus.map(({ node }) => {
+    const items = [...elements(node)];
+    assert.equal(items.filter(({ tag }) => tag === "summary").length, 1);
+    const links = items.filter(({ tag }) => tag === "a");
+    assert.ok(links.length >= 2);
+    for (const { attrs } of links) destinations.add(attrs.href);
+    return links[0].attrs.href;
+  });
+  assert.deepEqual(overviews, [
+    "/#work",
+    "/#publications",
+    "/#projects",
+    "/#education",
+    "#contact",
+  ]);
+  for (const id of ["work", "projects"]) {
+    const section = home.find(({ attrs }) => attrs.id === id);
+    for (const { tag, attrs } of elements(section.node)) {
+      if (tag === "a" && attrs.href.startsWith("/")) {
+        assert.ok(destinations.has(attrs.href), "Missing navigation link for " + attrs.href);
+      }
+    }
+  }
+});
+
 for (const [file, nodes] of pages) {
   const canonical = nodes.find(({ attrs }) => attrs.rel === "canonical")?.attrs.href;
   const path = "/" + file.replace(/index\.html$/, "");

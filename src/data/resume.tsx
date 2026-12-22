@@ -11,12 +11,12 @@ export const DATA = {
   summary:
     "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning. I also filed a patent application for a machine learning system that detects skin conditions.",
   academicProfiles: [
+    { name: "ORCID", url: "https://orcid.org/0009-0005-5764-0505", icon: Icons.orcid },
     {
       name: "Google Scholar",
       url: "https://scholar.google.com/citations?user=7ejnUhoAAAAJ&hl=en",
       icon: Icons.scholar,
     },
-    { name: "ORCID", url: "https://orcid.org/0009-0005-5764-0505", icon: Icons.orcid },
   ],
   researchInterests: [
     "Optimal and nonlinear control",
