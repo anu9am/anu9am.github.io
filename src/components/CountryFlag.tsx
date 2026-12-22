@@ -4,7 +4,10 @@ const flags = {
 };
 
 // The adjacent location text already names the country.
-export default function CountryFlag({ country, compact = false }: {
+export default function CountryFlag({
+  country,
+  compact = false,
+}: {
   country: keyof typeof flags;
   compact?: boolean;
 }) {

@@ -14,13 +14,7 @@ function LeadershipLogo({ src }: { src?: string }) {
     );
   }
 
-  return (
-    <img
-      src={src}
-      alt=""
-      className="homepage-logo"
-    />
-  );
+  return <img src={src} alt="" className="homepage-logo" />;
 }
 
 export default function LeadershipSection() {
@@ -42,12 +36,8 @@ export default function LeadershipSection() {
                     <h3 className="font-semibold text-base sm:text-lg leading-snug text-foreground">
                       {item.title}
                     </h3>
-                    <div className="font-sans text-sm font-medium text-foreground">
-                      {item.role}
-                    </div>
-                    <div className="font-sans text-sm text-muted-foreground">
-                      {item.location}
-                    </div>
+                    <div className="font-sans text-sm font-medium text-foreground">{item.role}</div>
+                    <div className="font-sans text-sm text-muted-foreground">{item.location}</div>
                   </div>
 
                   <div className="text-xs sm:text-sm text-muted-foreground sm:text-right shrink-0 mt-0.5 sm:mt-0 tabular-nums">

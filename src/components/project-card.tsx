@@ -32,11 +32,17 @@ export function ProjectCard({
     <article
       className={cn(
         "relative flex flex-col h-full border rounded-xl transition-shadow hover:ring-2 hover:ring-muted",
-        className
+        className,
       )}
     >
       {video ? (
-        <video src={video} aria-label={title} controls playsInline className="relative z-10 h-48 w-full rounded-t-xl object-cover" />
+        <video
+          src={video}
+          aria-label={title}
+          controls
+          playsInline
+          className="relative z-10 h-48 w-full rounded-t-xl object-cover"
+        />
       ) : image ? (
         <img src={image} alt="" className="w-full h-48 object-cover rounded-t-xl" />
       ) : null}
@@ -52,8 +58,13 @@ export function ProjectCard({
         {links && links.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
-                className="relative z-10 inline-flex items-center gap-1 underline">
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex items-center gap-1 underline"
+              >
                 {link.icon}
                 {link.type}
               </a>

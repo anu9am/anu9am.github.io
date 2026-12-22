@@ -1,11 +1,12 @@
 ---
 export const prerender = true;
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { projects } from "@/data/projects";
 import AutonomousSBRPage from "@/components/AutonomousSBRPage";
 ---
 
 <Layout
-  title="Autonomous Self-Balancing Robot"
+  title={projects.AutonomousSBR.title}
   description="A two-wheeled robot combines ArUco vision, optical and magnetic line tracking, and LQR and PID control to navigate while balancing."
 >
   <AutonomousSBRPage />

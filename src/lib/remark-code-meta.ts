@@ -1,29 +1,17 @@
+import type { Root } from "mdast";
+import { visit } from "unist-util-visit";
+
 export function remarkCodeMeta() {
-  return (tree: any) => {
-    const walk = (node: any) => {
-      if (!node || typeof node !== "object") return;
+  return (tree: Root) => {
+    visit(tree, "code", (node) => {
+      const meta = node.meta;
+      if (!meta) return;
 
-      if (node.type === "code") {
-        const meta: string | undefined = node.meta;
-        if (meta) {
-          node.data ||= {};
-          node.data.hProperties ||= {};
-
-          node.data.hProperties["data-meta"] = meta;
-
-          const titleMatch = meta.match(/title="([^"]+)"/);
-          if (titleMatch?.[1]) {
-            node.data.hProperties["data-title"] = titleMatch[1];
-          }
-        }
-      }
-
-      const children = node.children;
-      if (Array.isArray(children)) {
-        for (const child of children) walk(child);
-      }
-    };
-
-    walk(tree);
+      const title = meta.match(/title="([^"]+)"/)?.[1];
+      const data = (node.data ??= {});
+      const properties = (data.hProperties ??= {});
+      properties["data-meta"] = meta;
+      if (title) properties["data-title"] = title;
+    });
   };
 }

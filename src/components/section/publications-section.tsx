@@ -28,20 +28,10 @@ function ConferenceLogo({ src }: { src?: string }) {
     );
   }
 
-  return (
-    <img
-      src={src}
-      alt=""
-      className="homepage-logo"
-    />
-  );
+  return <img src={src} alt="" className="homepage-logo" />;
 }
 
-function PublicationCard({
-  paper,
-}: {
-  paper: PublicationItem;
-}) {
+function PublicationCard({ paper }: { paper: PublicationItem }) {
   return (
     <BlurFade>
       <div className="flex items-start gap-x-4 w-full">
@@ -52,9 +42,7 @@ function PublicationCard({
             {paper.title}
           </h4>
 
-          <div className="font-sans text-sm font-medium text-foreground/90">
-            {paper.conference}
-          </div>
+          <div className="font-sans text-sm font-medium text-foreground/90">{paper.conference}</div>
 
           <div className="font-sans text-sm text-muted-foreground">
             {paper.authors.map((segment, idx) =>
@@ -64,7 +52,7 @@ function PublicationCard({
                 </strong>
               ) : (
                 <span key={idx}>{segment.text}</span>
-              )
+              ),
             )}
           </div>
 
@@ -110,10 +98,7 @@ export default function PublicationsSection() {
 
             <div className="flex flex-col gap-6">
               {group.items.map((paper) => (
-                <PublicationCard
-                  key={paper.title}
-                  paper={paper}
-                />
+                <PublicationCard key={paper.title} paper={paper} />
               ))}
             </div>
           </div>

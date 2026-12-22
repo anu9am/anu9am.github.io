@@ -61,9 +61,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
                             />
                           </span>
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          {post.publishedAt}
-                        </p>
+                        <p className="text-xs text-muted-foreground">{post.publishedAt}</p>
                       </div>
                     </a>
                   </BlurFade>
@@ -111,9 +109,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
       ) : (
         <BlurFade>
           <div className="flex flex-col items-center justify-center py-12 px-4 border border-border rounded-xl">
-            <p className="text-muted-foreground text-center">
-              No blog posts yet. Check back soon!
-            </p>
+            <p className="text-muted-foreground text-center">No blog posts yet. Check back soon!</p>
           </div>
         </BlurFade>
       )}

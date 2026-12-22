@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { test } from "node:test";
+import { parse } from "parse5";
+
+// Use the actual filenames so a Windows checkout catches case mismatches on GitHub Pages.
+const files = new Set(
+  readdirSync("dist", { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative("dist", join(entry.parentPath, entry.name)).split(sep).join("/")),
+);
+
+function* elements(node) {
+  if (node.tagName) {
+    const attrs = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
+    yield { tag: node.tagName, attrs };
+  }
+  for (const child of node.childNodes ?? []) yield* elements(child);
+}
+
+const pages = new Map();
+for (const file of files) {
+  if (!file.endsWith(".html")) continue;
+  const document = parse(readFileSync("dist/" + file, "utf8"));
+  pages.set(file, [...elements(document)]);
+}
+
+test("the homepage and custom error page are built", () => {
+  assert.ok(pages.has("index.html"));
+  assert.ok(pages.has("404.html"));
+});
+
+for (const [file, nodes] of pages) {
+  const canonical = nodes.find(({ attrs }) => attrs.rel === "canonical")?.attrs.href;
+  const path = "/" + file.replace(/index\.html$/, "");
+
+  test(file + " has page metadata and accessible markup", () => {
+    assert.ok(canonical, "Missing canonical URL");
+    assert.equal(new URL(canonical).pathname, path);
+    assert.ok(nodes.some(({ attrs }) => attrs.name === "description" && attrs.content?.trim()));
+    assert.equal(nodes.filter(({ tag }) => tag === "h1").length, 1, "Expected one h1");
+    const ids = new Set();
+    for (const { tag, attrs } of nodes) {
+      if (tag === "img") assert.ok("alt" in attrs, "Missing alt on " + attrs.src);
+      if (!attrs.id) continue;
+      assert.ok(!ids.has(attrs.id), "Duplicate ID " + attrs.id);
+      ids.add(attrs.id);
+    }
+    if (nodes.some(({ attrs }) => "data-gallery" in attrs)) {
+      assert.ok(ids.has("gallery-viewer"), "Missing gallery dialog");
+    }
+  });
+
+  test(file + " links to existing local pages and assets", () => {
+    const base = new URL(path, canonical);
+    for (const { attrs } of nodes) {
+      for (const value of [attrs.href, attrs.src, attrs.poster]) {
+        if (value === undefined) continue;
+        assert.ok(value.trim(), "Empty URL");
+        const url = new URL(value, base);
+        if (url.origin !== base.origin) continue;
+        const target = decodeURIComponent(url.pathname.slice(1));
+        const index = target.replace(/\/?$/, "/") + "index.html";
+        const destination = target === "" ? "index.html" : pages.has(index) ? index : target;
+        assert.ok(files.has(destination), "Missing target " + value);
+        if (url.hash && pages.has(destination)) {
+          const id = decodeURIComponent(url.hash.slice(1));
+          assert.ok(
+            pages.get(destination).some(({ attrs }) => attrs.id === id),
+            "Missing anchor " + value,
+          );
+        }
+      }
+    }
+  });
+}

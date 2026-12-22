@@ -1,11 +1,12 @@
 ---
 export const prerender = true;
-import Layout from '../layouts/Layout.astro';
-import HTICInternshipPage from '../components/HTICInternshipPage.tsx';
+import Layout from "@/layouts/Layout.astro";
+import { internships } from "@/data/internships";
+import HTICInternshipPage from "@/components/HTICInternshipPage";
 ---
 
 <Layout
-  title="ACT Lab Internship"
+  title={internships.HTICInternship.company + " Internship"}
   description="At IIT Madras’s ACT Lab, I characterized the MAX30009 bioimpedance front end and tuned filters to measure cardiac signals."
 >
   <HTICInternshipPage />

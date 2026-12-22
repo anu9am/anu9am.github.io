@@ -81,5 +81,4 @@ export const CONFIG = {
       ring: "oklch(0.49 0 0)",
     },
   },
-
 } as const;

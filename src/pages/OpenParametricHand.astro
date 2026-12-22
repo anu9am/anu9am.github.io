@@ -1,11 +1,12 @@
 ---
 export const prerender = true;
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { projects } from "@/data/projects";
 import OpenParametricHandPage from "@/components/OpenParametricHandPage";
 ---
 
 <Layout
-  title="Open Parametric Hand"
+  title={projects.OpenParametricHand.title}
   description="A voice-controlled prosthetic hand with five motors, tendon-driven fingers and closed-loop control, developed with EPFL’s CREATE Lab."
 >
   <OpenParametricHandPage />

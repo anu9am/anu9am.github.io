@@ -1,12 +1,13 @@
 ---
 export const prerender = true;
 import GalleryDialog from "@/components/GalleryDialog.astro";
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { internships } from "@/data/internships";
 import CREATEInternshipPage from "@/components/CREATEInternshipPage";
 ---
 
 <Layout
-  title="CREATE Lab Internship"
+  title={internships.CREATEInternship.company + " Internship"}
   description="Research Intern at EPFL’s CREATE Lab, working on tendon actuation and voice control for the Open Parametric Hand with Prof. Josie Hughes."
 >
   <CREATEInternshipPage />

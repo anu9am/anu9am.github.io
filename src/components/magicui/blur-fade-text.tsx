@@ -7,9 +7,5 @@ interface BlurFadeTextProps {
 }
 
 export default function BlurFadeText({ as: Tag = "h1", text, className }: BlurFadeTextProps) {
-  return (
-    <Tag className={cn("blur-fade", className)}>
-      {text}
-    </Tag>
-  );
+  return <Tag className={cn("blur-fade", className)}>{text}</Tag>;
 }

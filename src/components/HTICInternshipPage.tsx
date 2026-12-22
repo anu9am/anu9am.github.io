@@ -1,68 +1,53 @@
-import CountryFlag from "@/components/CountryFlag";
+import DetailPage from "@/components/detail/DetailPage";
+import { internships } from "@/data/internships";
+import TechStack from "@/components/detail/TechStack";
+import References from "@/components/detail/References";
+import InternshipHero from "@/components/detail/InternshipHero";
+import Certificates from "@/components/detail/Certificates";
 import SectionBadge from "@/components/SectionBadge";
 import { Images, Presentation } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 
 export default function HTICInternshipPage() {
   return (
-    <div className="min-h-dvh flex flex-col gap-8 relative">
+    <DetailPage type="INTERNSHIP">
+      <InternshipHero
+        work={internships.HTICInternship}
+        title="Advanced Cardiovascular Technology (ACT) Lab"
+      />
 
-      <div aria-hidden="true" className="detail-watermark" data-text="INTERNSHIP">INTERNSHIP</div>
-      
-      {/* 1. HERO SECTION */}
-      <section id="hero" className="mt-8 md:mt-10">
-        <div className="mx-auto w-full space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                text="Advanced Cardiovascular Technology (ACT) Lab"
-              />
-              <BlurFade>
-                <p className="text-xl font-bold mt-2 flex items-center gap-2">
-                  IIT Madras, India 
-                  <CountryFlag country="IN" />
-                </p>
-                {/* Internship Duration */}
-                <p className="text-lg font-medium text-muted-foreground italic mt-1">
-                  Sep 2025 - Nov 2025
-                </p>
-              </BlurFade>
-            </div>
-            <BlurFade className="order-1 md:order-2 shrink-0">
-              <div className="size-24 max-sm:size-28 md:size-32 border rounded-full shadow-lg ring-4 ring-muted flex items-center justify-center overflow-hidden">
-                <img 
-                  alt=""
-                  src="/Logos/IIT_Madras.svg" 
-                  className="w-full h-full object-cover" 
-                />
-              </div>
-            </BlurFade>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. ABOUT THE INTERNSHIP */}
       <section id="about">
         <SectionBadge label="About the Internship" />
         <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I worked as a Research Intern at the Advanced Cardiovascular Technology (ACT) Lab at IIT Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My research was deeply focused on biomedical instrumentation, specifically configuring and characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship required a strong intersection of analog circuit design, signal processing, and physiological analysis to improve the capture and integrity of cardiac-induced biosignals.
+              I worked as a Research Intern at the Advanced Cardiovascular Technology (ACT) Lab at
+              IIT Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My
+              research was deeply focused on biomedical instrumentation, specifically configuring
+              and characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship
+              required a strong intersection of analog circuit design, signal processing, and
+              physiological analysis to improve the capture and integrity of cardiac-induced
+              biosignals.
             </p>
           </div>
         </BlurFade>
       </section>
 
-      {/* 3. THE PROJECT */}
       <section id="project">
         <SectionBadge label="The Project" />
         <div className="flex flex-col gap-6">
           <BlurFade>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
               <p>
-                The primary objective of the project was to optimize the acquisition parameters and signal conditioning for physiological waveform capture. I developed and tuned analog and digital signal-conditioning stages—including high-pass and low-pass filter design, programmable gain configurations, baseline drift removal, and offset calibration. Beyond the hardware setup, I analyzed complex Bioimpedance waveforms to study cardiac-induced impedance variations. This involved rigorous testing to evaluate noise under varying electrode placements and assessing how hardware artifacts impacted overall signal quality, ultimately enhancing the reliability of the diagnostic data.
+                The primary objective of the project was to optimize the acquisition parameters and
+                signal conditioning for physiological waveform capture. I developed and tuned analog
+                and digital signal-conditioning stages—including high-pass and low-pass filter
+                design, programmable gain configurations, baseline drift removal, and offset
+                calibration. Beyond the hardware setup, I analyzed complex Bioimpedance waveforms to
+                study cardiac-induced impedance variations. This involved rigorous testing to
+                evaluate noise under varying electrode placements and assessing how hardware
+                artifacts impacted overall signal quality, ultimately enhancing the reliability of
+                the diagnostic data.
               </p>
             </div>
           </BlurFade>
@@ -85,100 +70,42 @@ export default function HTICInternshipPage() {
         </BlurFade>
       </section>
 
-      {/* TECH STACK SECTION */}
-      <section id="tech-stack">
-        <SectionBadge label="Tech Stack" />
-        <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-          {[
-            { name: "MAX30009 AFE", icon: "/Icons/hardware.png" },
-            { name: "Analog Circuits", icon: "/Icons/circuit.png" },
-            { name: "Signal Processing", icon: "/Icons/signal.png" },
-            { name: "MATLAB", icon: "/Icons/matlab.png" },
-            { name: "Python", icon: "/Icons/python.png" },
-            { name: "C/C++", icon: "/Icons/cpp.png" },
-          ].map((tech) => (
-            <BlurFade key={tech.name}>
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 hover:bg-muted transition-colors border border-border rounded-lg text-sm font-medium text-foreground">
-                <img 
-                  src={tech.icon} 
-                  alt=""
-                  className="size-5 object-contain" 
-                />
-                <span>{tech.name}</span>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-      </section>
+      <TechStack
+        technologies={[
+          "MAX30009 AFE",
+          "Analog Circuits",
+          "Signal Processing",
+          "MATLAB",
+          "Python",
+          "C/C++",
+        ]}
+      />
 
-      {/* 5. CERTIFICATE */}
-      <section id="certificate">
-        <SectionBadge label="Certificate" />
-        <div className="flex flex-col items-center gap-6">
-          <BlurFade>
-            <div className="w-full max-w-[500px] rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              <img 
-                src="/Photos/IIT_Madras/Internship_Certificate_HTIC.png" 
-                alt="IIT Madras Internship Certificate" 
-                className="w-full h-auto object-contain" 
-              />
-            </div>
-          </BlurFade>
-        </div>
-      </section>
+      <Certificates
+        pages={[
+          {
+            src: "/Photos/IIT_Madras/Internship_Certificate_HTIC.png",
+            alt: "IIT Madras Internship Certificate",
+          },
+        ]}
+      />
 
-      {/* 6. REFERENCE */}
-      <section id="reference">
-        <SectionBadge label="References" />
-        <div className="flex flex-col gap-2">
-          
-          {/* Reference 1: Prof. Jayaraj Joseph */}
-          <BlurFade>
-            <div className="flex items-start md:items-center gap-4 w-full text-left py-4">
-              <img
-                src="/Photos/IIT_Madras/Prof_Jayaraj.png"
-                alt=""
-                className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
-              />
-              <div className="flex-1 min-w-0 gap-1 flex flex-col">
-                <div className="font-semibold text-lg leading-none">
-                  Prof. Jayaraj Joseph
-                </div>
-                <div className="font-sans text-sm font-medium text-foreground">
-                  Associate Professor, IIT Madras
-                </div>
-                <a href="mailto:jayaraj@ee.iitm.ac.in" className="font-sans text-sm italic text-primary hover:underline mt-1 break-all w-fit">
-                  jayaraj@ee.iitm.ac.in
-                </a>
-              </div>
-            </div>
-          </BlurFade>
-
-          {/* Reference 2: Dr. Raj Kiran V */}
-          <BlurFade>
-            <div className="flex items-start md:items-center gap-4 w-full text-left py-4">
-              <img
-                src="/Photos/IIT_Madras/Dr_Raj.png"
-                alt=""
-                className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
-              />
-              <div className="flex-1 min-w-0 gap-1 flex flex-col">
-                <div className="font-semibold text-lg leading-none">
-                  Dr. Raj Kiran V
-                </div>
-                <div className="font-sans text-sm font-medium text-foreground">
-                  Principal Project Scientist, HTIC, IIT Madras
-                </div>
-                <a href="mailto:rajkiran.v@htic.iitm.ac.in" className="font-sans text-sm italic text-primary hover:underline mt-1 break-all w-fit">
-                  rajkiran.v@htic.iitm.ac.in
-                </a>
-              </div>
-            </div>
-          </BlurFade>
-
-        </div>
-      </section>
-
-    </div>
+      <References
+        people={[
+          {
+            name: "Prof. Jayaraj Joseph",
+            role: "Associate Professor, IIT Madras",
+            email: "jayaraj@ee.iitm.ac.in",
+            photo: "/Photos/IIT_Madras/Prof_Jayaraj.png",
+          },
+          {
+            name: "Dr. Raj Kiran V",
+            role: "Principal Project Scientist, HTIC, IIT Madras",
+            email: "rajkiran.v@htic.iitm.ac.in",
+            photo: "/Photos/IIT_Madras/Dr_Raj.png",
+          },
+        ]}
+      />
+    </DetailPage>
   );
 }

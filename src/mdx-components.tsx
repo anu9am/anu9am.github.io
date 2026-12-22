@@ -14,10 +14,8 @@ export const mdxComponents = {
       <div
         className="flex-1 h-px bg-border"
         style={{
-          maskImage:
-            "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+          maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
         }}
       />
     </div>
@@ -25,10 +23,7 @@ export const mdxComponents = {
   table: (props: ComponentProps<"table">) => (
     <div className="my-6 border border-border rounded-xl overflow-hidden">
       <div className="w-full overflow-x-auto">
-        <table
-          className="m-0! w-full min-w-full border-separate border-spacing-0"
-          {...props}
-        />
+        <table className="m-0! w-full min-w-full border-separate border-spacing-0" {...props} />
       </div>
     </div>
   ),

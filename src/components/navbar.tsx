@@ -7,7 +7,10 @@ export default function Navbar() {
     .map(({ name, url, icon }) => ({ label: name, href: url, icon }));
 
   return (
-    <nav aria-label="Main" className="portfolio-dock fixed z-30 rounded-full border bg-card/95 shadow-lg backdrop-blur-lg">
+    <nav
+      aria-label="Main"
+      className="portfolio-dock fixed z-30 rounded-full border bg-card/95 shadow-lg backdrop-blur-lg"
+    >
       {[...DATA.navbar, ...social].map(({ href, icon: Icon, label }) => {
         const external = href.startsWith("https://");
         return (
@@ -23,7 +26,13 @@ export default function Navbar() {
           </a>
         );
       })}
-      <button type="button" data-theme-toggle="" hidden aria-label="Dark mode" title="Toggle dark mode">
+      <button
+        type="button"
+        data-theme-toggle=""
+        hidden
+        aria-label="Dark mode"
+        title="Toggle dark mode"
+      >
         <Moon aria-hidden="true" className="size-5 dark:hidden" />
         <Sun aria-hidden="true" className="hidden size-5 dark:block" />
       </button>

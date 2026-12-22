@@ -42,7 +42,7 @@ function attachGrid(grid: HTMLElement) {
 
     // Update only the dots that twinkle, preserving the rest of the canvas.
     timer = window.setInterval(() => {
-      const updates = Math.round(count * changesPerSecond * intervalMs / 1000);
+      const updates = Math.round((count * changesPerSecond * intervalMs) / 1000);
       for (let i = 0; i < updates; i++) paintDot(Math.floor(Math.random() * count));
     }, intervalMs);
   }

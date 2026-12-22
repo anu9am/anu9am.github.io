@@ -1,11 +1,12 @@
 ---
 export const prerender = true;
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { projects } from "@/data/projects";
 import DermaScanPage from "@/components/DermaScanPage";
 ---
 
 <Layout
-  title="Derma Scan"
+  title={projects.DermaScan.title}
   description="A portable Raspberry Pi prototype captures skin images and runs a convolutional neural network locally for the MEDHA hackathon at IIT Bombay."
 >
   <DermaScanPage />

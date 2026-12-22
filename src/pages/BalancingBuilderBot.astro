@@ -1,12 +1,13 @@
 ---
 export const prerender = true;
 import GalleryDialog from "@/components/GalleryDialog.astro";
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { projects } from "@/data/projects";
 import BalancingBuilderBotPage from "@/components/BalancingBuilderBotPage";
 ---
 
 <Layout
-  title="Balancing Builder Bot"
+  title={projects.BalancingBuilderBot.title}
   description="A two-wheeled robot uses PID and LQR control to stay upright as its servo-driven arm picks up and moves construction blocks."
 >
   <BalancingBuilderBotPage />

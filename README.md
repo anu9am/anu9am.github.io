@@ -11,6 +11,35 @@ This repository hosts the source code for my portfolio, where I document my engi
 * **Hardware & Software Projects:** Systems I have built from scratch.
 * **Competitions:** Rapid prototypes and solutions built for national and international engineering challenges.
 
+## Local development
+
+Use Node.js 22.12 or newer and pnpm. The GitHub Pages workflow uses Node 22 and pnpm 9.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Run `pnpm verify` before pushing. It checks TypeScript and TSX formatting, runs Astro diagnostics, builds the static site, and tests the generated HTML. Use `pnpm format` to apply formatting and `pnpm preview` to inspect a successful build.
+
+Pull requests run the same checks without deploying. Pushes to `main` or `master` and manual workflow runs publish the verified `dist/` directory to GitHub Pages.
+
+## Updating the portfolio
+
+| Change | Where to edit |
+| --- | --- |
+| Profile, CV path, contact details, section order and visibility | `src/data/resume.tsx` |
+| Project cards and titles | `src/data/projects.ts` |
+| Internship names, dates, supervisors and logos | `src/data/internships.ts` |
+| Site URL, theme and blog settings | `src/data/config.ts` |
+| Detail page content | `src/components/*Page.tsx` |
+| Reusable headers, certificates, references and technology icons | `src/components/detail/` |
+| Route metadata and gallery dialog | `src/pages/*.astro` |
+
+To add a project or internship, create a data entry, a page component, and a matching Astro route. Keep the route and asset filenames case-sensitive. Use paths relative to the site root for files in `public/`. Include `GalleryDialog` once on routes with a `PhotoGallery`.
+
+`pnpm test` checks the existing build for broken local links, missing assets, duplicate IDs, missing image alt attributes, heading and metadata issues, and galleries without a dialog. It does not contact external sites. Rebuild after edits or use `pnpm verify` to run everything.
+
 ## Let's Connect
 * **LinkedIn:** [linkedin.com/in/anu9am](https://linkedin.com/in/anu9am)
 * **Email:** anupam.2327ec1095@kiet.edu

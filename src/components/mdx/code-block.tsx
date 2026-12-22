@@ -24,7 +24,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
         size="icon"
         className={cn(
           "group/copy absolute size-8 text-primary cursor-pointer right-3 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity rounded-md border border-border shadow-none",
-          title ? "top-13" : "top-3"
+          title ? "top-13" : "top-3",
         )}
         aria-label="Copy code"
       >
