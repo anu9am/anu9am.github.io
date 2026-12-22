@@ -319,7 +319,7 @@ html {
   border-bottom: 1px solid var(--border);
 }
 
-.profile-header nav, .profile-brand, .profile-sections, .profile-tools {
+.profile-header nav, .profile-sections, .profile-tools {
   display: flex;
   align-items: center;
 }
@@ -333,15 +333,9 @@ html {
 }
 
 .profile-brand {
-  gap: .65rem;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -.035em;
-}
-
-.profile-brand img {
-  border-radius: 50%;
-  border: 1px solid var(--border);
 }
 
 .profile-sections {
@@ -393,18 +387,37 @@ html {
   color: var(--hero-muted);
 }
 
+.hero-identity {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3%;
+  margin-block: 1.1rem 1.4rem;
+}
+
+.hero-portrait {
+  position: relative;
+  flex: none;
+  width: min(26%, clamp(7rem, 15vw, 12rem));
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--background);
+  box-shadow: 0 0 0 1px var(--border), 0 8px 24px #0002;
+}
+
 #main-content .signal-title {
   position: relative;
-  margin-block: 1.1rem 1.4rem;
-  font-size: clamp(3.15rem, 5.75vw, 5.25rem);
-  line-height: .94;
+  font-size: min(11.5vw, clamp(3.15rem, 5.75vw, 5.25rem));
+  line-height: 1;
   font-weight: 850;
   letter-spacing: -.022em;
 }
 
 .signal-waves {
   position: absolute;
-  top: 9%;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: max(100vw, 740px);
@@ -437,7 +450,7 @@ html {
   display: block;
   width: fit-content;
   position: relative;
-  /* Allow room for the descender in Anupam when clipping the gradient. */
+  /* Leave space for descenders when clipping the gradient. */
   padding: 0 .08em .2em 0;
   margin-bottom: -.2em;
   color: #7b4026;
@@ -476,8 +489,8 @@ html {
 @media (max-width: 36rem) {
   .profile-tools > :not([hidden]) { width: 36px; }
   .profile-tools button { margin-left: 0; }
-  .profile-brand { font-size: .83rem; gap: .4rem; }
-  .profile-brand img { width: 34px; }
+  .profile-brand { font-size: .83rem; }
+  .hero-portrait { border-width: 2px; }
   .profile-sections { font-size: .78rem; }
   .hero-kicker { font-size: .58rem; }
   .signal-hero { background-size: 30px 30px; }
@@ -490,7 +503,6 @@ html {
 
 @media (max-width: 23rem) {
   .profile-brand { max-width: 8rem; line-height: 1.1; }
-  .profile-brand img { flex-shrink: 0; }
   .profile-sections { font-size: .72rem; }
 }
 

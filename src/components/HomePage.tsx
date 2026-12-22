@@ -69,6 +69,7 @@ const sectionComponents: Record<Section, React.ReactNode> = {
 };
 
 export default function HomePage() {
+  const [firstName, ...surname] = DATA.name.split(" ");
   const orderedSections = (Object.keys(DATA.sections) as Section[])
     .filter((key) => DATA.sections[key].enabled)
     .sort((a, b) => DATA.sections[a].order - DATA.sections[b].order);
@@ -78,11 +79,13 @@ export default function HomePage() {
       <section id="hero" className="signal-hero">
         <div className="site-width">
           <p className="hero-kicker">Electronics &amp; Communication Engineering</p>
-          <h1 className="signal-title">
+          <div className="hero-identity">
             <SignalWaves />
-            <span className="relative">Hi, I'm</span>{" "}
-            <span className="hero-greeting">{DATA.name.split(" ")[0]}</span>
-          </h1>
+            <h1 className="signal-title">
+              {firstName} <span className="hero-greeting">{surname.join(" ")}</span>
+            </h1>
+            <img className="hero-portrait" src={DATA.avatarUrl} width="400" height="400" alt="" />
+          </div>
           <p className="hero-description">{DATA.description}</p>
           <div className="hero-actions">
             <div className="flex flex-wrap gap-x-4 items-center">

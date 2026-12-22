@@ -59,7 +59,6 @@ export default function Navbar({ home = false }: { home?: boolean }) {
     <header className="profile-header">
       <nav aria-label="Main">
         <a href="/" className="profile-brand">
-          <img src={DATA.avatarUrl} width="42" height="42" alt="" />
           {DATA.name}
         </a>
         <div className="profile-sections">
