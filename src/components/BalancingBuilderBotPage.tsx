@@ -5,229 +5,121 @@ import HardwareStack from "@/components/detail/HardwareStack";
 import EYantraTeam from "@/components/detail/EYantraTeam";
 import EYantraHero from "@/components/detail/EYantraHero";
 import Certificates from "@/components/detail/Certificates";
-import SectionBadge from "@/components/SectionBadge";
-import PhotoGallery from "@/components/PhotoGallery";
-import BlurFade from "@/components/magicui/blur-fade";
+import RobotFigures from "@/components/detail/RobotFigures";
+import RobotRun from "@/components/detail/RobotRun";
+
+const folder = "/Photos/Projects/BalancingBuilder/";
 
 export default function BalancingBuilderBotPage() {
-  const stabilizationPhotos = [
-    { src: "/Photos/Projects/BalancingBuilder/InvertedPendulum.png", alt: "Inverted Pendulum" },
-    { src: "/Photos/Projects/BalancingBuilder/PIDControl.png", alt: "PID Control" },
-    { src: "/Photos/Projects/BalancingBuilder/LQRControl.png", alt: "LQR Control" },
-  ];
-
   return (
     <DetailPage
       hero={
         <EYantraHero
           title={projects.BalancingBuilderBot.title}
-          image="/Photos/Projects/BalancingBuilder/DP_BalancingBuilderBot.png"
+          image={folder + "DP_BalancingBuilderBot.png"}
           season="2024-25"
-          result="4th Place Internationally"
         />
       }
     >
       <section id="in-a-nutshell">
-        <SectionBadge label="In a Nutshell" />
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-            <p>
-              The Balancing Builder Bot is a two-wheeled self-balancing mobile manipulator developed
-              for the e-Yantra Robotics Competition. The robot combines inverted-pendulum
-              stabilization with a servo-actuated pick-and-place mechanism, enabling an operator to
-              transport and manipulate construction blocks while maintaining dynamic balance. The
-              complete system was designed, simulated, and validated through both virtual and
-              hardware implementations.
-            </p>
-          </div>
-        </BlurFade>
+        <h2 className="text-2xl font-semibold">Keeping the wheels under a moving load</h2>
+        <p className="mt-3 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground">
+          When the gripper reaches out, the robot starts to tip forward. Closing the jaws around a
+          block shifts its centre of mass again. We gave the operator control over steering and the
+          arm, while an Arduino Nano continuously adjusted the wheels to keep the robot upright.
+        </p>
       </section>
-
+      <RobotRun run="builder" />
       <section id="importance">
-        <SectionBadge label="Why this Project is Important" />
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+        <h2 className="text-2xl font-semibold">From a pendulum to a feedback controller</h2>
+        <div className="mt-3 grid gap-5 text-pretty leading-relaxed text-muted-foreground md:grid-cols-2">
+          <p>
+            We modelled the chassis as an inverted pendulum. The axle is the moving pivot. When the
+            body leans forward, the motors roll the pivot forward to catch it. Stopping the wheels
+            too soon lets the body fall, while driving too far makes it swing back.
+          </p>
+          <p>
+            We explored two ways to make that correction. Cascaded PID loops use position and
+            velocity errors to set a target lean, then correct the tilt. A linear quadratic
+            regulator (LQR) combines position, speed, tilt and angular rate in one feedback
+            calculation.
+          </p>
+        </div>
+        <RobotFigures
+          figures={[
+            {
+              src: folder + "InvertedPendulum.png",
+              alt: "Inverted pendulum model with a moving pivot and body angle",
+            },
+            {
+              src: folder + "PIDControl.png",
+              alt: "Cascaded PID loops for position, velocity and tilt",
+            },
+            {
+              src: folder + "LQRControl.png",
+              alt: "LQR state feedback with a limit on the control input",
+            },
+          ]}
+        />
+      </section>
+      <section id="project-details" className="border-t pt-7">
+        <h2 className="text-2xl font-semibold">Estimating tilt on the Arduino Nano</h2>
+        <div className="mt-4 grid items-center gap-6 md:grid-cols-2">
+          <div className="space-y-3 text-pretty leading-relaxed text-muted-foreground">
             <p>
-              Operating a manipulator on a dynamically unstable two-wheeled platform is a
-              challenging control problem. Every arm movement and payload transfer shifts the
-              robot's center of mass, introducing disturbances that can destabilize the balancing
-              controller. This project demonstrates the integration of real-time control, embedded
-              systems, and mechanical design to achieve stable teleoperated manipulation while
-              continuously maintaining balance.
+              The MPU-6050 gyroscope tracks a sudden lean, but integrating its rate accumulates
+              drift. The accelerometer supplies a gravity reference, which gets less reliable when
+              the wheels accelerate.
+            </p>
+            <p>
+              Our complementary filter predicts the next angle from the last estimate and the gyro
+              rate. It then pulls that prediction slightly towards the accelerometer estimate on
+              every update.
             </p>
           </div>
-        </BlurFade>
-      </section>
-
-      <section id="project-details">
-        <SectionBadge label="Project Details" />
-        <div className="flex flex-col gap-8">
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">Dynamic Stabilization</h3>
-              <p>
-                Designed and tuned PID and LQR controllers to stabilize the inverted-pendulum
-                platform. The controller continuously compensates for disturbances caused by
-                manipulator motion, payload transfer, and external perturbations.
-              </p>
-            </div>
-            <PhotoGallery photos={stabilizationPhotos} layout="diagrams" />
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">State Estimation</h3>
-              <p>
-                Implemented IMU-based attitude estimation by fusing accelerometer and gyroscope
-                measurements to obtain accurate, low-latency tilt estimation for closed-loop
-                balancing.
-              </p>
-              <p className="mt-2">
-                The MPU6050 complementary filter leverages the strengths of both sensors:
-              </p>
-              <ul className="list-disc pl-6 space-y-1 mt-1">
-                <li>
-                  <strong>Accelerometers</strong> are stable but noisy.
-                </li>
-                <li>
-                  <strong>Gyroscopes</strong> are precise but drift over time.
-                </li>
-              </ul>
-              <p className="mt-4 font-semibold text-foreground">
-                Arduino Code for Complementary Filter:
-              </p>
-              <pre
-                tabIndex={0}
-                className="p-4 rounded-lg bg-muted text-xs overflow-x-auto border border-border my-2 font-mono leading-relaxed"
-              >
-                <span className="text-blue-800 dark:text-sky-400">float</span>{" "}
-                <span className="text-emerald-800 dark:text-emerald-400">complementaryFilter</span>(
-                <span className="text-blue-800 dark:text-sky-400">float</span> gyroAngle,{" "}
-                <span className="text-blue-800 dark:text-sky-400">float</span> accelAngle) {"{"}
-                <br />
-                &nbsp;&nbsp;<span className="text-purple-800 dark:text-purple-400">
-                  return
-                </span>{" "}
-                (gyroAngle * <span className="text-amber-800 dark:text-amber-400">0.98</span>) +
-                (accelAngle * <span className="text-amber-800 dark:text-amber-400">0.02</span>);
-                <br />
-                {"}"}
-              </pre>
-              <p className="mt-2">
-                This method is computationally efficient and suitable for real-time angle
-                measurement applications.
-              </p>
-            </div>
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">Custom PCB Design</h3>
-              <p>
-                Designed a custom PCB in <strong>KiCad</strong> that integrates the robot's core
-                electronics into a compact control board, reducing wiring complexity and improving
-                system reliability. The board incorporates an Arduino Nano carrier, an integrated
-                dual-channel motor driver, configurable jumper-based routing, onboard 5 V and 7.4 V
-                power distribution, an HC-05 Bluetooth interface, and extended GPIO headers. The PCB
-                was optimized for thermal performance and compact chassis integration, enabling a
-                robust and modular embedded control system.
-              </p>
-            </div>
-            <div className="w-full max-w-md md:max-w-xs mx-auto rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              <img
-                src="/Photos/Projects/BalancingBuilder/CustomPCB.png"
-                alt="Custom PCB Layout"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">Mobile Manipulation</h3>
-              <p>
-                Designed a lightweight 3D-printed robotic arm and servo-driven gripper capable of
-                picking, transporting, and placing construction blocks while minimizing the impact
-                on the robot's stability.
-              </p>
-            </div>
-            <div className="w-full max-w-md mx-auto rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              <img
-                src="/Photos/Projects/BalancingBuilder/Manipulator.png"
-                alt="Manipulator"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">Wireless Teleoperation</h3>
-              <p>
-                Developed a custom Android application using MIT App Inventor to wirelessly control
-                both the robot's locomotion and manipulator via Bluetooth UART communication. The
-                interface enabled intuitive real-time operation while the balancing controller
-                maintained platform stability.
-              </p>
-            </div>
-            <div className="w-full max-w-md md:max-w-xs mx-auto rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              <img
-                src="/Photos/Projects/BalancingBuilder/ControllerApp.png"
-                alt="Controller App"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert mb-4">
-              <h3 className="text-foreground font-semibold mb-2">
-                Simulation & Hardware Validation
-              </h3>
-              <p>
-                Developed and validated the robot in CoppeliaSim before deploying the control
-                algorithms to the physical platform, allowing efficient controller tuning and system
-                verification prior to hardware implementation.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video
-                  src="/Photos/Projects/BalancingBuilder/SimulationDemo.mp4"
-                  aria-label="Balancing Builder Bot simulation in CoppeliaSim"
-                  controls
-                  muted
-                  playsInline
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-              <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video
-                  src="/Photos/Projects/BalancingBuilder/HardwareDemo.mp4"
-                  aria-label="Balancing Builder Bot performing a hardware trial"
-                  controls
-                  muted
-                  playsInline
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </BlurFade>
-
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <h3 className="text-foreground font-semibold mb-2">Implementation</h3>
-              <ul className="list-disc pl-6 space-y-1">
-                <li>Physics-based simulation in CoppeliaSim</li>
-                <li>Hardware implementation on a custom-built two-wheeled balancing robot</li>
-                <li>Bluetooth UART-based teleoperation through a custom Android application</li>
-                <li>Real-time embedded control on Arduino</li>
-              </ul>
-            </div>
-          </BlurFade>
+          <div className="rounded-xl border bg-muted/40 p-5">
+            <p className="portfolio-date">Complementary filter · one update</p>
+            <code className="my-4 block text-sm leading-loose">
+              prediction = tilt + gyroRate × Δt
+              <br />
+              tilt = 0.98 × prediction + 0.02 × accelTilt
+            </code>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Δt is the time between samples. The 2% correction limits long-term drift without
+              passing every acceleration spike into the motor command.
+            </p>
+          </div>
         </div>
       </section>
-
+      <RobotRun run="simulation" />
+      <p className="-mt-5 text-sm text-muted-foreground">
+        Simulation scene from e-Yantra’s Balancing Builder Task 2A, IIT Bombay.
+      </p>
+      <section id="integration">
+        <h2 className="text-2xl font-semibold">Driving and gripping over Bluetooth</h2>
+        <p className="mt-3 max-w-[78ch] text-pretty leading-relaxed text-muted-foreground">
+          We built an Android controller in MIT App Inventor. It sends steering and gripper commands
+          over the HC-05 serial link. The Nano reads the IMU locally and drives both wheels through
+          the L298N, so it can correct the robot’s lean between operator commands. A servo moves the
+          lightweight 3D-printed gripper.
+        </p>
+        <RobotFigures
+          figures={[
+            {
+              src: folder + "ControllerApp.png",
+              alt: "Android controls for driving, picking up and releasing a block",
+            },
+            {
+              src: folder + "CustomPCB.png",
+              alt: "e-Yantra carrier board with the Arduino Nano and L298N motor driver",
+            },
+            {
+              src: folder + "Manipulator.png",
+              alt: "Geared jaws and servo on the printed gripper",
+            },
+          ]}
+        />
+      </section>
       <TechStack
         technologies={[
           "PID & LQR Control",
@@ -243,56 +135,44 @@ export default function BalancingBuilderBotPage() {
       <HardwareStack
         rows={[
           {
-            component: "Arduino Nano (ATmega328P)",
-            purpose:
-              "Primary embedded controller executing the balancing, manipulator, and communication algorithms.",
+            component: "Arduino Nano · ATmega328P",
+            purpose: "Runs the balance loop and handles steering and arm commands.",
           },
           {
             component: "MPU-6050 IMU",
+            purpose: "Measures acceleration and angular rate for the tilt estimate.",
+          },
+          {
+            component: "Two 300 RPM N20 motors with encoders",
+            purpose: "Drive the two wheels and provide motion feedback.",
+          },
+          {
+            component: "L298N dual H-bridge",
+            purpose: "Controls the direction and drive of each motor.",
+          },
+          { component: "MG90S servo", purpose: "Opens and closes the gripper." },
+          {
+            component: "HC-05 Bluetooth module",
+            purpose: "Receives commands from the Android app over UART.",
+          },
+          {
+            component: "e-Yantra controller board · 7805 regulator",
             purpose:
-              "6-axis inertial measurement unit providing accelerometer and gyroscope data for real-time tilt estimation and closed-loop balancing.",
-          },
-          {
-            component: "300 RPM N20 Geared Motors with Encoders (×2)",
-            purpose:
-              "Differential drive actuators providing propulsion and encoder feedback for precise motor control.",
-          },
-          {
-            component: "L298N Dual H-Bridge Motor Driver",
-            purpose: "Drives and controls the bidirectional motion of both DC motors.",
-          },
-          {
-            component: "MG90S Servo Motor",
-            purpose: "Actuates the robotic manipulator for pick-and-place operations.",
-          },
-          {
-            component: "HC-05 Bluetooth Module",
-            purpose:
-              "Enables wireless UART communication with the custom Android controller application.",
-          },
-          {
-            component: "Custom PCB",
-            purpose:
-              "Integrates the power distribution, motor driver, voltage regulation, and interface circuitry into a compact embedded control board.",
-          },
-          {
-            component: "7805 Voltage Regulator",
-            purpose:
-              "Provides a regulated 5 V supply for the controller and peripheral electronics.",
+              "Connects the Nano, motor driver and peripherals and provides a regulated 5 V rail.",
           },
         ]}
       />
-
       <Certificates
         layout="compact"
+        zoomable
         pages={[
           {
             src: "/Photos/Projects/BalancingBuilder/eYRC24_Certificate_1.png",
-            alt: "eYRC Certificate Page 1",
+            alt: "e-Yantra 2024-25 certificate for Anupam Chatterjee",
           },
           {
             src: "/Photos/Projects/BalancingBuilder/eYRC24_Certificate_2.png",
-            alt: "eYRC Certificate Page 2",
+            alt: "Theme description and certificate level",
           },
         ]}
       />

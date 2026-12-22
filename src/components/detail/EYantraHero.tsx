@@ -1,4 +1,4 @@
-import { seasonHref, type SeasonId } from "@/data/achievements";
+import { seasons, seasonHref, type SeasonId } from "@/data/achievements";
 import SignalHero from "@/components/SignalHero";
 import CountryFlag from "@/components/CountryFlag";
 
@@ -6,12 +6,10 @@ export default function EYantraHero({
   title,
   image,
   season,
-  result,
 }: {
   title: string;
   image: string;
   season: SeasonId;
-  result: string;
 }) {
   return (
     <SignalHero label="Project" title={title} image={image} alt={title + " Profile"}>
@@ -33,7 +31,7 @@ export default function EYantraHero({
           </div>
           <div className="text-sm text-muted-foreground mt-1">
             <span className="portfolio-date">{season.replace("-", "–")} Season</span>{" "}
-            <span className="block sm:inline">({result})</span>
+            <span className="block sm:inline">({seasons[season].win})</span>
           </div>
         </div>
       </div>

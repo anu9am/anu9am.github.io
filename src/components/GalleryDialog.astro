@@ -32,6 +32,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
     background: #333;
     outline-color: white;
   }
+  button[hidden] { display: none; }
   button:hover { background: #555; }
   :global(html:has(#gallery-viewer[open])) { overflow: hidden; }
 </style>
@@ -68,6 +69,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
         button.addEventListener("click", () => {
           opener = button;
           photos = slides;
+          previous.hidden = next.hidden = slides.length < 2;
           show(index);
           dialog.showModal();
         });

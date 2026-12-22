@@ -46,18 +46,35 @@ export const seasons = {
     description:
       "A two-wheeled robot that had to stay upright while lifting, carrying and placing construction blocks.",
     project: "BalancingBuilderBot",
+    arena: {
+      src: "/Photos/Competitions/Builder-Arena.png",
+      alt: "Example city map with start points S1 and S2, pickup zones, six delivery zones and a ramp",
+      caption:
+        "Sample run configuration from the Balancing Builder rulebook, e-Yantra, IIT Bombay.",
+    },
+    official: { label: "Official finalist list", href: "https://eyrc24.e-yantra.org/finale#bb" },
+    theme: { label: "Theme film", href: "https://youtu.be/KNQ8Og9buvI" },
+    facts: [
+      ["Arena", "8 × 8 ft"],
+      ["Run limit", "10 minutes"],
+      ["Control", "Bluetooth operator"],
+    ],
+    brief:
+      "On a miniature city map, one driver had to steer the robot to a pickup zone, lift a 5 cm foam cube and deliver it to the assigned construction site. Only the wheels could touch the road, even as the arm reached down.",
+    rules:
+      "A valid run required at least one correct pickup and delivery. Teams could earn extra points by crossing obstacles or a ramp, but dropping a block or leaving the road cost points. The better of two runs counted.",
     stories: [
       {
-        heading: "Balancing a moving load",
-        text: "The Balancing Builder arena was a miniature city under construction. Arpita Kumari and I had to move blocks between sites on just two wheels. Each time the arm reached forward or released a block, the robot’s centre of mass shifted.",
+        heading: "Qualifying in simulation",
+        text: "Arpita Kumari and I entered as team BB #2976 from KIET. We first had to keep a virtual robot upright, then drive it through checkpoints and move a block with the arm in CoppeliaSim.",
       },
       {
-        heading: "From simulation to hardware",
-        text: "We modelled the robot as an inverted pendulum and tested our balance controller in CoppeliaSim. Qualifying for the hardware round brought us an IIT Bombay kit. On the physical robot, we tuned the motor response as the arm moved and the payload changed.",
+        heading: "Delivering on the track",
+        text: "The hardware round combined driving and manipulation. In Task 5 the brief paired block B12 with delivery zone D3 and B5 with D1. We had to plan the route, make both deliveries and return to a start point.",
       },
       {
-        heading: "The final at IIT Bombay",
-        text: "Five teams made the final in our theme. We ran the robot on the competition arena and explained the design to the judges. We finished fourth internationally among 1,008 teams.",
+        heading: "The IIT Bombay final",
+        text: "Five teams reached the Balancing Builder final on 28–29 March 2025. We demonstrated the robot on the competition track and explained our design to the judges. We placed fourth and received a Level 1 Certificate of Merit.",
       },
     ],
     photos: [
@@ -89,18 +106,37 @@ export const seasons = {
     description:
       "An FPGA-controlled robot that navigated a warehouse maze and collected environmental readings at marked stops.",
     project: "MazeSolverBot",
+    arena: {
+      src: "/Photos/Competitions/Maze-Arena.png",
+      alt: "Warehouse maze showing the entry and exit and nine numbered measuring positions at dead ends",
+      caption: "Measuring point layout from the MazeSolver Bot rulebook, e-Yantra, IIT Bombay.",
+    },
+    official: {
+      label: "Official competition themes",
+      href: "https://eyrc25.e-yantra.org/eyrc-themes",
+    },
+    theme: { label: "2025–26 season", href: "https://eyrc25.e-yantra.org/" },
+    facts: [
+      ["Arena", "2.3 × 2.3 m"],
+      ["Run limit", "7 minutes"],
+      ["Control", "Autonomous FPGA"],
+    ],
+    brief:
+      "The maze represented a warehouse for harvested produce. A laptop sent the number of stations to visit. The robot had to find the flags at dead ends, check the soil at each one, report the local temperature and humidity, then find the exit.",
+    rules:
+      "The course had nine possible measuring points. The active locations depended on the configuration, so teams had to detect them during the run. The clock stopped when the robot exited and sent its end message.",
     stories: [
       {
-        heading: "A warehouse with changing routes",
-        text: "In our second season, Arpita Kumari and I built a robot for a simulated agricultural warehouse. It had to navigate around blocked paths and stop at designated points to measure temperature, humidity and soil moisture.",
+        heading: "Qualifying with digital logic",
+        text: "Arpita Kumari and I started with simulation tasks in Verilog. The tests covered motor control, ultrasonic ranging, sensor timing and serial communication. Qualifying for the next stage gave us a DE0-Nano FPGA kit.",
       },
       {
-        heading: "A controller built in hardware",
-        text: "After the simulation round, we received a DE0-Nano FPGA kit. We wrote parallel modules in Verilog so the robot could read sensors while driving the wheels. A custom KiCad board connected the FPGA to the motors, sensors and Bluetooth module.",
+        heading: "Building the test arena",
+        text: "We printed the floor plan and built 10 cm walls around 25 cm corridors. We tested wall following and flag detection first, then added containers of moist and dry soil for the sensing trials.",
       },
       {
-        heading: "Testing in the maze",
-        text: "We built a full maze to test turns, blocked routes and the servo that lowered the sensor at each stop. The robot sent its readings back to a central controller. Our entry finished in the international top 10 among 682 teams.",
+        heading: "The integrated run",
+        text: "Task 6 brought navigation, sampling and reporting together. Our recording shows five stations reporting to the laptop. We completed all assigned tasks, received a Level 2 Certificate of Completion and finished in the top 10 of 682 teams.",
       },
     ],
     photos: [
@@ -120,7 +156,17 @@ export const seasons = {
     ],
     source: "https://okayarpita.github.io/achievements/e-yantra/2025-26/",
   },
-} satisfies Record<string, Achievement>;
+} satisfies Record<string, Season>;
+
+interface Season extends Achievement {
+  project: keyof typeof projects;
+  arena: Photo & { caption: string };
+  official: { label: string; href: string };
+  theme: { label: string; href: string };
+  facts: [string, string][];
+  brief: string;
+  rules: string;
+}
 
 export type SeasonId = keyof typeof seasons;
 

@@ -8,8 +8,13 @@ import BalancingBuilderBotPage from "@/components/BalancingBuilderBotPage";
 
 <Layout
   title={projects.BalancingBuilderBot.title}
+  image={projects.BalancingBuilderBot.image}
   description="A two-wheeled robot uses PID and LQR control to stay upright as its servo-driven arm picks up and moves construction blocks."
 >
   <BalancingBuilderBotPage />
   <GalleryDialog />
 </Layout>
+
+<script>
+  import "@/lib/robot-runs";
+</script>

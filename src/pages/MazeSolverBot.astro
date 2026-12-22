@@ -8,8 +8,13 @@ import MazeSolverBotPage from "@/components/MazeSolverBotPage";
 
 <Layout
   title={projects.MazeSolverBot.title}
+  image={projects.MazeSolverBot.image}
   description="A Verilog controller on a DE0-Nano FPGA runs maze navigation, motor control and environmental sensing for a warehouse robot."
 >
   <MazeSolverBotPage />
   <GalleryDialog />
 </Layout>
+
+<script>
+  import "@/lib/robot-runs";
+</script>

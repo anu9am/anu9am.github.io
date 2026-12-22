@@ -148,6 +148,44 @@ test("the two e-Yantra cards lead to the correct seasons and project certificate
   }
 });
 
+test("e-Yantra seasons show the arena, official source and matching project run", () => {
+  for (const [year, project] of [
+    ["2024-25", "BalancingBuilderBot"],
+    ["2025-26", "MazeSolverBot"],
+  ]) {
+    const season = pages.get("achievements/e-yantra/" + year + "/index.html");
+    const build = pages.get(project + "/index.html");
+    assert.ok(season.some(({ attrs }) => attrs.src?.endsWith("-Arena.png")));
+    assert.ok(
+      season.some(({ attrs }) =>
+        attrs.href?.startsWith("https://eyrc" + year.slice(2, 4) + ".e-yantra.org/"),
+      ),
+    );
+    const film = season.find(({ tag }) => tag === "video");
+    assert.ok(build.some(({ tag, attrs }) => tag === "video" && attrs.src === film.attrs.src));
+    assert.ok(!season.some(({ attrs }) => attrs.id === "hardware-stack"));
+    assert.ok(build.some(({ attrs }) => attrs.id === "hardware-stack"));
+    const certificate = build.find(({ attrs }) => attrs.id === "certificate");
+    assert.ok("data-gallery" in certificate.attrs);
+    assert.equal([...elements(certificate.node)].filter(({ tag }) => tag === "a").length, 2);
+    for (const { node } of [...season, ...build].filter(({ attrs }) => "data-robot-run" in attrs)) {
+      const items = [...elements(node)];
+      const video = items.find(({ tag }) => tag === "video").attrs;
+      assert.ok("controls" in video && "playsinline" in video && !("autoplay" in video));
+      assert.equal(video.preload, "none");
+      assert.ok(video.poster && video["aria-label"]);
+      let last = -1;
+      const chapters = items.filter(({ attrs }) => "data-seek" in attrs);
+      assert.ok(chapters.length >= 3);
+      for (const { attrs } of chapters) {
+        assert.ok(Number(attrs["data-seek"]) > last);
+        last = Number(attrs["data-seek"]);
+        assert.equal(attrs.href, video.src + "#t=" + last);
+      }
+    }
+  }
+});
+
 test("technology labels have a vector icon or the original OpenSCAD image", () => {
   for (const [file, nodes] of pages) {
     const stack = nodes.find(({ attrs }) => attrs.id === "tech-stack");

@@ -5,12 +5,14 @@ import { cn } from "@/lib/utils";
 export default function Certificates({
   pages,
   layout = "standard",
+  zoomable = false,
 }: {
   pages: readonly { src: string; alt: string }[];
+  zoomable?: boolean;
   layout?: "standard" | "compact" | "wide" | "full";
 }) {
   return (
-    <section id="certificate">
+    <section id="certificate" data-gallery={zoomable ? "" : undefined}>
       <SectionBadge label="Certificate" />
       <div
         className={cn(
@@ -36,7 +38,18 @@ export default function Certificates({
                 layout === "compact" && pages.length === 1 && "max-w-[400px]",
               )}
             >
-              <img src={src} alt={alt} className="w-full h-auto object-contain" />
+              {zoomable ? (
+                <a href={src} className="block w-full cursor-zoom-in">
+                  <img
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    className="w-full h-auto object-contain"
+                  />
+                </a>
+              ) : (
+                <img src={src} alt={alt} className="w-full h-auto object-contain" />
+              )}
             </div>
           </BlurFade>
         ))}

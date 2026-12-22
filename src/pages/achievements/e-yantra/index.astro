@@ -16,6 +16,11 @@ const heading = DATA.sections.hackathons.heading;
     <p class="portfolio-date mt-2">{eYantra.dates}</p>
   </SignalHero>
   <div class="site-width pt-8">
+    <h2 class="text-2xl font-semibold">Two seasons with Arpita Kumari</h2>
+    <p class="mt-2 mb-6 max-w-[72ch] text-pretty leading-relaxed text-muted-foreground">
+      We represented KIET in two e-Yantra themes. In our first season, one of us steered
+      while the robot kept its balance. In our second, the robot had to find its own way through a warehouse.
+    </p>
     <div class="grid gap-6 md:grid-cols-2" data-seasons>
       {years.map((year) => {
         const season = seasons[year];
@@ -30,10 +35,10 @@ const heading = DATA.sections.hackathons.heading;
                 <span class="portfolio-date">{year.replace("-", "–")}</span>
                 <span class="text-sm font-medium">{season.win}</span>
               </div>
-              <h2 class="mt-3 flex items-center justify-between gap-3 text-xl font-semibold leading-tight sm:text-2xl">
+              <h3 class="mt-3 flex items-center justify-between gap-3 text-xl font-semibold leading-tight sm:text-2xl">
                 {season.title}
                 <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
-              </h2>
+              </h3>
               <p class="mt-2 text-pretty text-muted-foreground">{season.description}</p>
             </div>
           </a>

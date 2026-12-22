@@ -22,7 +22,7 @@ export const projects = {
     href: "/MazeSolverBot",
     dates: "Aug 2025 - Mar 2026",
     description:
-      "Developed an FPGA-based autonomous maze-solving robot using Verilog HDL for post-harvest agricultural optimization. Implemented full hardware pipeline for real-time navigation and microclimate monitoring.",
+      "Built an autonomous warehouse robot on a DE0-Nano FPGA. Verilog modules handle wall following, soil sampling and wireless reporting of temperature and humidity.",
     tags: ["FPGA", "Verilog HDL", "Motor Control"],
     image: "/Photos/Projects/MazeSolver/MazeSolverBot.png",
   },
@@ -31,7 +31,7 @@ export const projects = {
     href: "/BalancingBuilderBot",
     dates: "Aug 2024 - Mar 2025",
     description:
-      "Developed a two-wheeled self-balancing robot integrating inverted-pendulum dynamics, IMU-based state estimation, and an autonomous pick-and-place mechanism themed for smart-city infrastructure.",
+      "Built a two-wheeled robot that balances while a Bluetooth operator steers and moves blocks. The onboard controller uses inertial feedback to compensate as the arm extends.",
     tags: ["PID Control", "LQR Control", "IMU Sensor"],
     image: "/Photos/Projects/BalancingBuilder/BalancingBuilderBot.png",
   },
