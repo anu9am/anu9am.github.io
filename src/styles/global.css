@@ -282,10 +282,7 @@ html {
 
 .flickering-grid {
   pointer-events: none;
-  color: #1764d8;
-  @variant dark {
-    color: #ff9b42;
-  }
+  color: var(--foreground);
   background: radial-gradient(circle, currentColor 1px, transparent 1.3px) 0 0 / 4px 4px;
   mask-image: linear-gradient(black, transparent);
   opacity: .16;

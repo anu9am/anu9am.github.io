@@ -28,7 +28,7 @@ import HomePage from "@/components/HomePage";
       const destination = Array.from({ length: 3 }, randomPosition).join(", ");
       const animation = greeting.animate(
         [{ backgroundPosition: start }, { backgroundPosition: destination }],
-        { duration: 9000 + Math.random() * 5000, easing: "ease-in-out", fill: "forwards" },
+        { duration: 4000 + Math.random() * 2000, easing: "ease-in-out", fill: "forwards" },
       );
       drift = animation;
 

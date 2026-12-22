@@ -19,7 +19,7 @@ function attachGrid(grid: HTMLElement) {
     const x = (index % columns) * spacing;
     const y = Math.floor(index / columns) * spacing;
     context.clearRect(x, y, size, size);
-    context.globalAlpha = Math.random() * 0.4;
+    context.globalAlpha = Math.random() * 0.3;
     context.fillRect(x, y, size, size);
   };
 
