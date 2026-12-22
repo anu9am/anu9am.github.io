@@ -9,7 +9,7 @@ export default function ProjectsSection() {
     <section id="projects">
       <div className="flex min-h-0 flex-col gap-y-8">
         <SectionIntro {...DATA.sections.projects} centerTitle />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Object.values(projects).map((project) => (
             <BlurFade key={project.title} className="h-full">
               <ProjectCard {...project} />

@@ -306,24 +306,212 @@ html {
   border-radius: inherit;
 }
 
+/* At 1366px, leave roughly 124px on each side. Keep small screens usable. */
+.site-width {
+  width: min(1200px, clamp(82%, 58% + 328px, 90%));
+  margin-inline: auto;
+}
+
+#main-content.home-content { padding-bottom: 4rem; }
+
+.profile-header {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-header nav, .profile-brand, .profile-sections, .profile-tools {
+  display: flex;
+  align-items: center;
+}
+
+.profile-header nav {
+  width: min(1340px, 91%);
+  margin: auto;
+  min-height: 66px;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-brand {
+  gap: .65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.profile-brand img {
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.profile-sections {
+  font-size: .875rem;
+  font-weight: 600;
+  gap: clamp(1rem, 2.5vw, 2.3rem);
+}
+
+.profile-sections a { padding-block: .6rem; }
+.profile-sections a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.profile-tools > :not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 42px;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.profile-tools > :hover { background: var(--muted); }
+.profile-tools svg { width: 19px; height: 19px; }
+.profile-tools button { margin-left: .5rem; }
+
+.signal-hero {
+  --grid-line: #1018280b;
+  --signal: #97d3fa;
+  --marker: #3686ac;
+  --carrier: #efd9c4;
+  --hero-muted: #526075;
+  @variant dark {
+    --grid-line: #ffffff08;
+    --signal: #1d3f4c;
+    --marker: #a8d5eb;
+    --carrier: #3b301e;
+    --hero-muted: #a3acba;
+  }
+  overflow: hidden;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(2.5rem, 5.6vw, 5rem) clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.hero-kicker {
+  font: 600 .65rem/1.5 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--hero-muted);
+}
+
+#main-content .signal-title {
+  position: relative;
+  margin-block: 1.1rem 1.4rem;
+  font-size: clamp(3.15rem, 5.75vw, 5.25rem);
+  line-height: .94;
+  font-weight: 850;
+  letter-spacing: -.022em;
+}
+
+.signal-waves {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, 740px);
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.signal { stroke: var(--signal); stroke-width: 1.65; }
+.carrier { stroke: var(--carrier); stroke-width: 1; }
+.signal-marker { stroke: var(--marker); stroke-width: 7; stroke-dashoffset: -510; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal { animation: signal-drift 13s ease-in-out infinite alternate; }
+  .carrier { animation: signal-drift 19s ease-in-out infinite alternate-reverse; }
+  .signal-marker { animation: signal-sweep 19s linear infinite; }
+}
+
+@keyframes signal-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+
+@keyframes signal-sweep {
+  from { stroke-dashoffset: -510; }
+  to { stroke-dashoffset: -1510.01; }
+}
+
+.hero-greeting {
+  display: block;
+  width: fit-content;
+  position: relative;
+  /* Allow room for the descender in Anupam when clipping the gradient. */
+  padding: 0 .08em .2em 0;
+  margin-bottom: -.2em;
+  color: #7b4026;
+  @variant dark { color: #c6a77d; }
+}
+
+.hero-description {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 350;
+  line-height: 1.45;
+  max-width: 61ch;
+  color: var(--hero-muted);
+  text-wrap: pretty;
+}
+
+.hero-actions, .interest-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1.4rem;
+  flex-wrap: wrap;
+}
+
+.hero-actions { margin-top: 1.3rem; }
+.interest-row {
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.interest-row > :first-child { flex: 1 1 34rem; }
+
+@media (max-width: 64rem) {
+  .profile-header nav { flex-wrap: wrap; gap: 0; padding-top: .5rem; }
+  .profile-sections { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+}
+
+@media (max-width: 36rem) {
+  .profile-tools > :not([hidden]) { width: 36px; }
+  .profile-tools button { margin-left: 0; }
+  .profile-brand { font-size: .83rem; gap: .4rem; }
+  .profile-brand img { width: 34px; }
+  .profile-sections { font-size: .78rem; }
+  .hero-kicker { font-size: .58rem; }
+  .signal-hero { background-size: 30px 30px; }
+  .signal-waves { opacity: .72; }
+}
+
+@media (max-width: 25rem) {
+  .profile-sections a[href="#education"] { display: none; }
+}
+
+@media (max-width: 23rem) {
+  .profile-brand { max-width: 8rem; line-height: 1.1; }
+  .profile-brand img { flex-shrink: 0; }
+  .profile-sections { font-size: .72rem; }
+}
+
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   @media screen and (forced-colors: none) {
     .hero-greeting {
-      --greeting-base: #2847bc;
-      --greeting-teal: #075875;
-      --greeting-violet: #7227ab;
-      --greeting-pink: #a12466;
+      --greeting-base: #783b20;
+      --greeting-start: #633521;
+      --greeting-mid: #9b5025;
+      --greeting-end: #73322b;
       @variant dark {
-        --greeting-base: #83caff;
-        --greeting-teal: #62efd8;
-        --greeting-violet: #c5a5ff;
-        --greeting-pink: #ff9acb;
+        --greeting-base: #b49772;
+        --greeting-start: #e0c194;
+        --greeting-mid: #be996e;
+        --greeting-end: #ddac88;
       }
       background-color: var(--greeting-base);
       background-image:
-        radial-gradient(circle closest-side, var(--greeting-teal), transparent),
-        radial-gradient(circle closest-side, var(--greeting-violet), transparent),
-        radial-gradient(circle closest-side, var(--greeting-pink), transparent);
+        radial-gradient(circle closest-side, var(--greeting-start), transparent),
+        radial-gradient(circle closest-side, var(--greeting-mid), transparent),
+        radial-gradient(circle closest-side, var(--greeting-end), transparent);
       background-size: 170% 350%, 180% 360%, 170% 340%;
       background-position: 95% 50%, 45% 30%, 5% 65%;
       background-repeat: no-repeat;

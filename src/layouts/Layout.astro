@@ -20,6 +20,7 @@ const {
   noindex = false,
 } = Astro.props;
 
+const home = Astro.url.pathname === "/";
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.name)
   : DATA.name;
@@ -123,11 +124,11 @@ const { baseFontSize } = CONFIG.typography;
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div aria-hidden="true" class="flickering-grid absolute inset-x-0 top-0 h-25"></div>
-    <main id="main-content" tabindex="-1" class="relative z-10 max-w-2xl mx-auto pt-12 sm:pt-24 px-4 sm:px-6">
+    {home ? <Navbar home /> : <div aria-hidden="true" class="flickering-grid absolute inset-x-0 top-0 h-25"></div>}
+    <main id="main-content" tabindex="-1" class:list={["relative z-10", home ? "home-content" : "site-width pt-12 sm:pt-24"]}>
       <slot />
     </main>
-    <Navbar />
+    {!home && <Navbar />}
     <script>
       import "../lib/flickering-grid";
     </script>
