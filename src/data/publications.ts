@@ -62,3 +62,16 @@ export const publicationGroups = [
 export function preprintDoi(paper: Preprint) {
   return `10.48550/arXiv.${paper.arxiv}`;
 }
+
+// These identifiers refer to the arXiv versions, not conference proceedings.
+export function formatBibTeX(paper: Preprint) {
+  return `@misc{${paper.id}${paper.year},
+  title = {{${paper.title}}},
+  author = {${paper.authors.join(" and ")}},
+  year = {${paper.year}},
+  archivePrefix = {arXiv},
+  eprint = {${paper.arxiv}},
+  doi = {${preprintDoi(paper)}}
+}
+`;
+}

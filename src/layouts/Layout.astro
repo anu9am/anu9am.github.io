@@ -4,6 +4,7 @@ import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
 import ContactSection from "@/components/section/contact-section";
 import Navbar from "@/components/navbar";
+import { ArrowUp } from "lucide-react";
 
 interface Props {
   title?: string;
@@ -132,10 +133,14 @@ const { baseFontSize } = CONFIG.typography;
     {!home && DATA.sections.contact.enabled && (
       <footer id="contact" class="site-width pb-12"><ContactSection /></footer>
     )}
+    <button class="scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top" hidden>
+      <ArrowUp className="size-5" aria-hidden="true" />
+    </button>
     <script>
+      import "../lib/navigation";
       import "../lib/signal-waves";
       import "../lib/flickering-grid";
-      import "../lib/copy-email";
+      import "../lib/clipboard";
     </script>
   </body>
 </html>

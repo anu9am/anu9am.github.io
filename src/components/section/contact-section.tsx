@@ -1,4 +1,5 @@
-import { Check, Copy, Mail } from "lucide-react";
+import CopyButton from "@/components/CopyButton";
+import { Mail } from "lucide-react";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
@@ -24,22 +25,8 @@ export default function ContactSection() {
             <Mail aria-hidden="true" className="size-5 shrink-0 max-sm:hidden" />
             <span className="select-all">{DATA.contact.email}</span>
           </a>
-          <button
-            type="button"
-            data-copy-email={DATA.contact.email}
-            hidden
-            aria-label="Copy email address"
-            title="Copy email address"
-            className="group size-10 rounded-full border bg-background cursor-pointer hover:bg-muted"
-          >
-            <Copy aria-hidden="true" className="size-4 mx-auto group-data-[copied]:hidden" />
-            <Check
-              aria-hidden="true"
-              className="size-5 mx-auto hidden group-data-[copied]:block text-emerald-700 dark:text-emerald-400"
-            />
-          </button>
+          <CopyButton text={DATA.contact.email} kind="Email" label="Copy email address" />
         </div>
-        <p role="status" className="sr-only" data-copy-status="" />
       </div>
     </div>
   );

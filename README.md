@@ -38,7 +38,7 @@ Pull requests run the same checks without deploying. Pushes to `main` or `master
 | Reusable headers, certificates, references and technology icons | `src/components/detail/` |
 | Route metadata and gallery dialog | `src/pages/*.astro` |
 
-Each preprint generates a BibTeX download at `/citations/<id>.bib`. Use a stable, unique ID so links to the paper and citation keep working. The citations describe the arXiv versions. Submissions listed under review have no citation download.
+Each preprint has a copy button and a matching BibTeX file at `/citations/<id>.bib`. Use a stable, unique ID so links to the paper and citation keep working. The citations describe the arXiv versions. Submissions listed under review have no citation download.
 
 To add a project or internship, create a data entry, a page component, and a matching Astro route. Keep the route and asset filenames case-sensitive. Use paths relative to the site root for files in `public/`. Include `GalleryDialog` once on routes with a `PhotoGallery`.
 

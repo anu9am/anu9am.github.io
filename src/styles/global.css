@@ -180,7 +180,10 @@
   @apply size-20 md:size-24 p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none bg-muted;
 }
 
-html { scroll-padding-block: 1rem; }
+html {
+  scroll-padding-top: calc(var(--header-height, 67px) + 1rem);
+  scroll-padding-bottom: 4rem;
+}
 
 #main-content {
   padding-bottom: 4rem;
@@ -259,8 +262,39 @@ html { scroll-padding-block: 1rem; }
 
 
 .profile-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   background: var(--background);
   border-bottom: 1px solid var(--border);
+  transition: box-shadow .3s ease;
+}
+
+.profile-header[data-scrolled] {
+  box-shadow: 0 4px 18px #00000012;
+  @variant dark { box-shadow: 0 4px 18px #0004; }
+}
+
+.scroll-top {
+  position: fixed;
+  z-index: 30;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  box-shadow: 0 4px 14px #0002;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+
+.scroll-top svg { margin-inline: auto; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .scroll-top:hover { transform: translateY(-3px); }
 }
 
 .profile-header nav, .profile-sections, .profile-tools {

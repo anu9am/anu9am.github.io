@@ -3,6 +3,25 @@ import { MailIcon } from "lucide-react";
 export type IconProps = React.HTMLAttributes<SVGElement>;
 
 export const Icons = {
+  scholar: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path fill="#4285f4" d="M12 1 0 10.5 12 20z" />
+      <path fill="#356ac3" d="M12 1 24 10.5 12 20z" />
+      <circle cx="12" cy="16.75" r="7.25" fill="#a0c3ff" />
+      <path fill="#76a7fa" d="M4.75 16.75a7.25 7.25 0 0 0 14.5 0z" />
+    </svg>
+  ),
+  orcid: (props: IconProps) => (
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <circle cx="12" cy="12" r="12" fill="#a6ce39" />
+      <circle cx="6.9" cy="5.6" r="1.05" fill="white" />
+      <path
+        fill="white"
+        fillRule="evenodd"
+        d="M6.1 8h1.6v10H6.1zM10 8h4a5 5 0 0 1 0 10h-4zm1.6 1.45v7.1H14a3.55 3.55 0 0 0 0-7.1z"
+      />
+    </svg>
+  ),
   email: (props: IconProps) => <MailIcon {...props} />,
   linkedin: (props: IconProps) => (
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>

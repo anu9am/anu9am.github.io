@@ -95,8 +95,8 @@ export default function HomePage() {
           >
             <Download aria-hidden="true" className="size-4" /> Download CV
           </a>
-          <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-5">
-            {DATA.academicProfiles.map(({ name, url }) => (
+          <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-3 sm:gap-x-5">
+            {DATA.academicProfiles.map(({ name, url, icon: Icon }) => (
               <a
                 key={url}
                 href={url}
@@ -104,6 +104,7 @@ export default function HomePage() {
                 rel="me noopener noreferrer"
                 className="research-link"
               >
+                <Icon aria-hidden="true" className="size-5 mr-0.5" />
                 {name}
                 <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </a>

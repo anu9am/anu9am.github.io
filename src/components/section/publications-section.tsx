@@ -1,8 +1,10 @@
-import { ArrowUpRight, ArrowRight, Download } from "lucide-react";
+import CopyButton from "@/components/CopyButton";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { projects } from "@/data/projects";
 import {
   publicationGroups,
+  formatBibTeX,
   preprintDoi,
   type Publication,
   type Preprint,
@@ -44,15 +46,11 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
                 <span className="hidden sm:inline">Preprint · {preprintDoi(paper)}</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
-              <a
-                href={"/citations/" + paper.id + ".bib"}
-                download
-                aria-label={"Download BibTeX for " + paper.title}
-                className="research-link"
-              >
-                <Download className="size-3.5" aria-hidden="true" />
-                BibTeX
-              </a>
+              <CopyButton
+                text={formatBibTeX(paper)}
+                label={"Copy BibTeX for " + paper.title}
+                kind="BibTeX"
+              />
             </div>
           )}
           <a href={project.href} className="research-link w-fit">

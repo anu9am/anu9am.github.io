@@ -46,8 +46,8 @@ for (const [file, nodes] of pages) {
     const contact = nodes.find(({ attrs }) => attrs.id === "contact");
     const footer = [...elements(contact.node)];
     const email = footer.find(({ attrs }) => attrs.href?.startsWith("mailto:"));
-    const copy = footer.find(({ attrs }) => "data-copy-email" in attrs);
-    assert.equal(email.attrs.href, "mailto:" + copy.attrs["data-copy-email"]);
+    const copy = footer.find(({ attrs }) => "data-copy-text" in attrs);
+    assert.equal(email.attrs.href, "mailto:" + copy.attrs["data-copy-text"]);
     assert.ok(!footer.some(({ attrs }) => /^(tel:|https:\/\/wa\.me\/)/.test(attrs.href)));
   });
 
@@ -92,17 +92,24 @@ for (const [file, nodes] of pages) {
   });
 }
 
-test("preprint downloads match the homepage research metadata", () => {
+test("BibTeX copy buttons match the citation files and research metadata", () => {
   const home = pages.get("index.html");
   const metadata = home.find(({ attrs }) => attrs.type === "application/ld+json");
   const profile = JSON.parse(metadata.node.childNodes[0].value);
   assert.equal(profile["@type"], "ProfilePage");
-  const links = home.filter(({ attrs }) => attrs.href?.endsWith(".bib"));
-  assert.equal(links.length, profile.mentions.length);
-  assert.ok(links.length > 0);
-  const citations = links.map(({ attrs }) => {
-    assert.ok("download" in attrs);
-    return readFileSync("dist" + attrs.href, "utf8");
+  const buttons = home.filter(
+    ({ tag, attrs }) => tag === "button" && attrs["aria-label"]?.startsWith("Copy BibTeX"),
+  );
+  assert.equal(buttons.length, profile.mentions.length);
+  assert.ok(buttons.length > 0);
+  assert.ok(!home.some(({ attrs }) => attrs.href?.endsWith(".bib")));
+  const citations = buttons.map(({ attrs, node }) => {
+    let article = node.parentNode;
+    while (article && article.tagName !== "article") article = article.parentNode;
+    const id = article.attrs.find(({ name }) => name === "id").value;
+    const text = readFileSync("dist/citations/" + id + ".bib", "utf8");
+    assert.equal(attrs["data-copy-text"], text);
+    return text;
   });
   for (const paper of profile.mentions) {
     const citation = citations.find((text) => text.includes("doi = {" + paper.identifier + "}"));
