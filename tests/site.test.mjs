@@ -83,13 +83,18 @@ test("the expandable navigation includes every project, internship and achieveme
     assert.equal(items.filter(({ tag }) => tag === "summary").length, 1);
     const links = items.filter(({ tag }) => tag === "a");
     assert.ok(links.length >= 2);
-    for (const { attrs } of links) destinations.add(attrs.href);
+    for (const { attrs } of links) {
+      if (attrs.href.startsWith("/achievements/"))
+        assert.equal(links[0].attrs.href, "/#hackathons");
+      destinations.add(attrs.href);
+    }
     return links[0].attrs.href;
   });
   assert.deepEqual(overviews, [
     "/#work",
     "/#publications",
     "/#projects",
+    "/#hackathons",
     "/#education",
     "#contact",
   ]);
@@ -103,7 +108,7 @@ test("the expandable navigation includes every project, internship and achieveme
   }
 });
 
-test("each achievement links to its own detail page and gallery", () => {
+test("each achievement links to its own gallery or season selection", () => {
   const section = pages.get("index.html").find(({ attrs }) => attrs.id === "hackathons");
   const rows = [...elements(section.node)].filter(({ tag }) => tag === "li");
   assert.ok(rows.length >= 4);
@@ -115,6 +120,10 @@ test("each achievement links to its own detail page and gallery", () => {
     assert.match(href, /^\/achievements\/[a-z0-9-]+$/);
     destinations.add(href);
     const detail = pages.get(href.slice(1) + "/index.html");
+    if (href === "/achievements/e-yantra") {
+      assert.ok(detail.some(({ attrs }) => "data-seasons" in attrs));
+      continue;
+    }
     const gallery = detail.find(({ attrs }) => "data-gallery" in attrs);
     assert.ok(gallery, href);
     assert.ok(
@@ -122,6 +131,35 @@ test("each achievement links to its own detail page and gallery", () => {
     );
   }
   assert.equal(destinations.size, rows.length);
+});
+
+test("the two e-Yantra cards lead to the correct seasons and project certificates", () => {
+  const base = "achievements/e-yantra/";
+  const cards = pages.get(base + "index.html").find(({ attrs }) => "data-seasons" in attrs);
+  const links = [...elements(cards.node)]
+    .filter(({ tag }) => tag === "a")
+    .map(({ attrs }) => attrs.href);
+  assert.deepEqual(links, ["/achievements/e-yantra/2024-25", "/achievements/e-yantra/2025-26"]);
+  for (const [i, project] of ["BalancingBuilderBot", "MazeSolverBot"].entries()) {
+    const season = pages.get(links[i].slice(1) + "/index.html");
+    assert.ok(season.some(({ attrs }) => attrs.href === "/" + project + "#certificate"));
+    assert.ok(season.some(({ attrs }) => "data-gallery" in attrs));
+    assert.ok(pages.get(project + "/index.html").some(({ attrs }) => attrs.href === links[i]));
+  }
+});
+
+test("technology labels have a vector icon or the original OpenSCAD image", () => {
+  for (const [file, nodes] of pages) {
+    const stack = nodes.find(({ attrs }) => attrs.id === "tech-stack");
+    if (!stack) continue;
+    const icons = [...elements(stack.node)].filter(({ tag }) => tag === "img" || tag === "svg");
+    assert.ok(icons.length > 0, file);
+    for (const { tag, attrs } of icons) {
+      if (tag === "img")
+        assert.ok(attrs.src.endsWith(".svg") || attrs.src === "/Icons/openscad.png", attrs.src);
+    }
+    assert.ok(![...elements(stack.node)].some(({ attrs }) => attrs.title === "Icon coming soon"));
+  }
 });
 
 test("the site serves both rectangular flags locally", () => {

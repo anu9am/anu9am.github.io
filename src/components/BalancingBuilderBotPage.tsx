@@ -22,7 +22,7 @@ export default function BalancingBuilderBotPage() {
         <EYantraHero
           title={projects.BalancingBuilderBot.title}
           image="/Photos/Projects/BalancingBuilder/DP_BalancingBuilderBot.png"
-          season="2024-2025"
+          season="2024-25"
           result="4th Place Internationally"
         />
       }

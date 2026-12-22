@@ -1,4 +1,4 @@
-import { achievementHref } from "@/data/achievements";
+import { seasonHref, type SeasonId } from "@/data/achievements";
 import SignalHero from "@/components/SignalHero";
 import CountryFlag from "@/components/CountryFlag";
 
@@ -10,7 +10,7 @@ export default function EYantraHero({
 }: {
   title: string;
   image: string;
-  season: string;
+  season: SeasonId;
   result: string;
 }) {
   return (
@@ -22,7 +22,7 @@ export default function EYantraHero({
           <div className="font-semibold text-base md:text-lg leading-none">
             <a
               className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
-              href={achievementHref("e-yantra")}
+              href={seasonHref(season)}
             >
               e-Yantra Robotics Competition
             </a>
@@ -32,7 +32,7 @@ export default function EYantraHero({
             <CountryFlag country="IN" compact />
           </div>
           <div className="text-sm text-muted-foreground mt-1">
-            <span className="portfolio-date">{season} Season</span>{" "}
+            <span className="portfolio-date">{season.replace("-", "–")} Season</span>{" "}
             <span className="block sm:inline">({result})</span>
           </div>
         </div>

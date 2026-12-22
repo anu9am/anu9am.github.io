@@ -86,7 +86,7 @@ export default function FastLFRPage() {
             <div className="institution-row">
               <img
                 src="/Logos/Technoxian.svg"
-                alt="Technoxian World Robotics Championship"
+                alt="TechnoXian World Robotics Championship"
                 className="institution-logo"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
@@ -95,7 +95,7 @@ export default function FastLFRPage() {
                     className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
                     href={achievementHref("technoxian")}
                   >
-                    Technoxian World Robotics Championship
+                    TechnoXian World Robotics Championship
                   </a>
                 </div>
                 <div className="font-sans text-sm font-medium text-foreground">AICRA, India</div>

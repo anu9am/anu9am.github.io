@@ -1,0 +1,50 @@
+---
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import SignalHero from "@/components/SignalHero";
+import { eYantra, seasons, seasonHref, type SeasonId } from "@/data/achievements";
+import { DATA } from "@/data/resume";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+const years = Object.keys(seasons) as SeasonId[];
+const heading = DATA.sections.hackathons.heading;
+---
+
+<Layout title={eYantra.title} description={eYantra.description} image={seasons[years[0]].photos[0].src}>
+  <SignalHero label={heading} title={eYantra.title} image={eYantra.image} institution>
+    <p class="text-xl font-bold">{eYantra.location}</p>
+    <p class="portfolio-date mt-2">{eYantra.dates}</p>
+  </SignalHero>
+  <div class="site-width pt-8">
+    <div class="grid gap-6 md:grid-cols-2" data-seasons>
+      {years.map((year) => {
+        const season = seasons[year];
+        const photo = season.photos[0];
+        return (
+          <a href={seasonHref(year)} class="group overflow-hidden rounded-2xl border bg-card text-card-foreground transition-colors hover:border-muted-foreground">
+            <div class="overflow-hidden">
+              <img src={photo.src} alt="" class="aspect-[16/9] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]" />
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <span class="portfolio-date">{year.replace("-", "–")}</span>
+                <span class="text-sm font-medium">{season.win}</span>
+              </div>
+              <h2 class="mt-3 flex items-center justify-between gap-3 text-xl font-semibold leading-tight sm:text-2xl">
+                {season.title}
+                <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
+              </h2>
+              <p class="mt-2 text-pretty text-muted-foreground">{season.description}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+    <p class="mt-4 text-sm text-muted-foreground">
+      Photos from <a class="underline underline-offset-4 hover:text-foreground" href="https://okayarpita.github.io/achievements/e-yantra/">Arpita Kumari’s e-Yantra coverage</a>.
+    </p>
+    <a class="research-link mt-6" href="/#hackathons">
+      <ArrowLeft aria-hidden="true" className="size-4" /> All {heading}
+    </a>
+  </div>
+</Layout>

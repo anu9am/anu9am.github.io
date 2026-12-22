@@ -21,8 +21,8 @@ export default function MazeSolverBotPage() {
         <EYantraHero
           title={projects.MazeSolverBot.title}
           image="/Photos/Projects/MazeSolver/DP_MazeSolverBot.png"
-          season="2025-2026"
-          result="Top 10 Rank among 680+ teams"
+          season="2025-26"
+          result="Top 10 among 682 teams"
         />
       }
     >

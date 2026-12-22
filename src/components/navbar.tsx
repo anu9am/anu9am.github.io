@@ -58,13 +58,18 @@ const branches: Branch[] = [
     links: [
       { label: "All projects", href: "/#projects" },
       ...Object.values(projects).map((project) => ({ label: project.title, href: project.href })),
+    ],
+  },
+  {
+    key: "hackathons",
+    label: DATA.sections.hackathons.heading,
+    compact: "Awards",
+    links: [
       ...sectionLinks("hackathons"),
-      ...(DATA.sections.hackathons.enabled
-        ? Object.entries(achievements).map(([slug, event]) => ({
-            label: event.menuTitle,
-            href: achievementHref(slug),
-          }))
-        : []),
+      ...Object.entries(achievements).map(([slug, event]) => ({
+        label: event.menuTitle,
+        href: achievementHref(slug),
+      })),
     ],
   },
   {

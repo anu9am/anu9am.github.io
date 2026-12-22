@@ -332,13 +332,18 @@ html {
 .profile-sections {
   font-size: .875rem;
   font-weight: 600;
-  gap: clamp(.8rem, 1.8vw, 1.75rem);
+  gap: clamp(.7rem, 1.3vw, 1.4rem);
+}
+
+#tech-stack img:is([src$="/kicad.svg"], [src$="/verilog.svg"], [src$="/intel.svg"]) {
+  @variant dark { filter: brightness(1.55); }
 }
 
 .nav-branch { position: relative; }
 .nav-compact { display: none; }
 
 .nav-branch summary {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: .25rem;
@@ -390,14 +395,7 @@ html {
   font-weight: 450;
   line-height: 1.35;
 }
-.nav-links li:first-child a,
-.nav-links a[href="/#hackathons"] { font-weight: 650; }
-
-.nav-links li:has(> a[href="/#hackathons"]) {
-  border-top: 1px solid var(--border);
-  margin-top: .25rem;
-  padding-top: .25rem;
-}
+.nav-links li:first-child a { font-weight: 650; }
 .nav-links a:is(:hover, :focus-visible) { background: var(--muted); outline-offset: -2px; }
 
 .profile-tools > :not([hidden]) {
@@ -601,14 +599,14 @@ html {
   .detail-hero .hero-institution { width: 164px; }
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 78rem) {
   .profile-header nav { flex-wrap: wrap; gap: 0; padding-top: .5rem; }
   .nav-branch:first-child .nav-links { left: 0; transform: none; }
   .nav-branch:last-child .nav-links { right: 0; left: auto; transform: none; }
   .profile-sections { order: 3; width: 100%; justify-content: space-between; gap: 0; }
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 52rem) {
   .nav-branch { position: static; }
   .profile-header .nav-branch .nav-links { inset-inline: 0; margin: auto; transform: none; width: 92%; }
   .nav-compact { display: inline; }
@@ -617,12 +615,17 @@ html {
   .nav-branch summary svg { width: .75rem; }
 }
 
+@media (max-width: 27rem) {
+  .nav-branch summary { flex-direction: column; justify-content: center; gap: 0; }
+  .nav-branch summary:focus-visible { outline-offset: 0; border-radius: .25rem; }
+}
+
 @media (max-width: 36rem) {
   .profile-tools > :not([hidden]) { width: 36px; }
   .profile-tools button { margin-left: 0; }
   .profile-brand { font-size: .83rem; }
   .hero-portrait { border-width: 2px; }
-  .profile-sections { font-size: .78rem; }
+  .profile-sections { font-size: clamp(.7rem, 3.6vw, .8rem); }
   .hero-kicker { font-size: .58rem; }
   .signal-hero { background-size: 30px 30px; }
   .signal-waves { opacity: .72; }

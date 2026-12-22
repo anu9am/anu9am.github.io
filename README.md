@@ -31,13 +31,13 @@ Pull requests run the same checks without deploying. Pushes to `main` or `master
 | Profile, CV path, contact details, section order and visibility | `src/data/resume.tsx` |
 | Academic profiles and research interests | `src/data/resume.tsx` |
 | Paper titles, author order, related projects and arXiv IDs | `src/data/publications.ts` |
-| Competition summaries, stories, photos and related projects | `src/data/achievements.ts` |
+| Competition summaries, e-Yantra seasons, stories, photos and related projects | `src/data/achievements.ts` |
 | Project cards and titles | `src/data/projects.ts` |
 | Internship names, dates, supervisors and logos | `src/data/internships.ts` |
 | Site URL, theme and blog settings | `src/data/config.ts` |
 | Detail page content | `src/components/*Page.tsx` |
 | Reusable headers, certificates, references and technology icons | `src/components/detail/` |
-| Route metadata and gallery dialog | `src/pages/*.astro` |
+| Route metadata and gallery dialog | `src/pages/**/*.astro` |
 
 Each preprint has a copy button and a matching BibTeX file at `/citations/<id>.bib`. Use a stable, unique ID so links to the paper and citation keep working. The citations describe the arXiv versions. Submissions listed under review have no citation download.
 
@@ -48,3 +48,9 @@ To add a project or internship, create a data entry, a page component, and a mat
 ## Let's Connect
 * **LinkedIn:** [linkedin.com/in/anu9am](https://linkedin.com/in/anu9am)
 * **Email:** anupam.2327ec1095@kiet.edu
+
+## Competition media and technology marks
+
+The season pages and the TechnoXian and HMEL galleries use selected photos from Arpita Kumari’s [Balancing Builder](https://okayarpita.github.io/achievements/e-yantra/2024-25/), [Maze Solver](https://okayarpita.github.io/achievements/e-yantra/2025-26/), [TechnoXian](https://okayarpita.github.io/achievements/technoxian/) and [HMEL](https://okayarpita.github.io/achievements/hmel/) reports. The photos are served locally from `public/Photos/Competitions/`.
+
+The C and Raspberry Pi marks come from [Devicon](https://github.com/devicons/devicon) under the [MIT license](public/Icons/DEVICON-LICENSE.txt). The Intel, ST and KiCad marks use [Simple Icons](https://simpleicons.org/) paths with local fills. The [MIT App Inventor bee](https://appinventor.mit.edu/landing_page_assets/logos/ai2-bee.svg) and [CoppeliaSim emblem](https://www.coppeliarobotics.com/assets/img/coppeliaSim.svg) come from their respective product sites. The CoppeliaSim icon uses only the circular emblem. OpenSCAD uses its existing PNG. Technical concepts and components without a distinct mark use inline Lucide SVGs.
