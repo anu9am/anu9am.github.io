@@ -24,9 +24,7 @@ export default function HackathonsSection() {
                 )}
               </TimelineConnectItem>
               <div className="flex flex-1 flex-col justify-start gap-2 min-w-0">
-                {hackathon.dates && (
-                  <time className="text-xs text-muted-foreground">{hackathon.dates}</time>
-                )}
+                {hackathon.dates && <span className="portfolio-date">{hackathon.dates}</span>}
                 {hackathon.title && (
                   <h3 className="font-semibold leading-none">{hackathon.title}</h3>
                 )}

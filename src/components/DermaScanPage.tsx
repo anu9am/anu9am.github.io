@@ -96,8 +96,9 @@ export default function DermaScanPage() {
                 <div className="font-sans text-sm font-medium text-foreground">
                   BETIC Lab, IIT Bombay, India
                 </div>
-                <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                  Sep 2024 - Oct 2024 (Best Prototype Award)
+                <div className="text-sm text-muted-foreground mt-1">
+                  <span className="portfolio-date">{projects.DermaScan.dates}</span>{" "}
+                  <span className="block sm:inline">(Best Prototype Award)</span>
                 </div>
               </div>
             </div>

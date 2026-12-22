@@ -3,45 +3,40 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function WorkSection() {
   return (
-    <div className="w-full grid grid-cols-1 gap-6">
+    <ul className="mt-5 divide-y border-t">
       {Object.values(internships).map((work) => (
-        <a
-          key={work.company}
-          href={work.href}
-          className="flex items-start md:items-center gap-x-3 justify-between w-full text-left py-2 group hover:no-underline transition-colors"
-        >
-          <img src={work.logoUrl} alt="" className="homepage-logo self-start" />
-          <div className="flex flex-col gap-2 w-full min-w-0">
-            <div className="flex flex-col md:flex-row justify-between w-full min-w-0 gap-2 md:gap-4">
-              <div className="flex-1 min-w-0 gap-1 flex flex-col">
-                <div className="font-semibold leading-none flex items-center gap-2">
+        <li key={work.href}>
+          <a href={work.href} className="research-entry group">
+            <img src={work.logoUrl} alt="" className="homepage-logo" />
+            <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-4">
+              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-3">
+                <h3 className="flex items-center gap-1 text-lg font-semibold leading-tight group-hover:underline underline-offset-4 md:text-xl">
                   {work.company}
-
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-muted-foreground transition-all duration-300 group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden
+                    aria-hidden="true"
+                    className="size-4 text-muted-foreground group-hover:text-foreground"
                   />
-                </div>
-                <div className="font-sans text-sm font-medium text-foreground">{work.location}</div>
-                <div className="font-sans text-sm text-muted-foreground">{work.title}</div>
+                </h3>
+                <p className="text-sm text-muted-foreground">{work.location}</p>
               </div>
-
-              <div className="flex flex-col md:items-end text-left md:text-right gap-1 flex-none mt-1 md:mt-0">
-                <div className="order-2 md:order-1 text-xs tabular-nums text-muted-foreground">
-                  {internshipDates(work)}
-                </div>
-
-                {work.supervisor && (
-                  <div className="order-1 md:order-2 font-sans text-sm italic text-muted-foreground">
-                    Supervisor: {work.supervisor}
-                  </div>
-                )}
-              </div>
+              <p className="portfolio-date md:shrink-0">{internshipDates(work)}</p>
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">{work.description}</p>
-          </div>
-        </a>
+            <div className="entry-body">
+              <p className="flex flex-col gap-x-3 gap-y-1 text-sm sm:flex-row sm:flex-wrap sm:items-baseline">
+                <span className="font-medium">{work.title}</span>
+                {work.supervisor && (
+                  <span className="text-muted-foreground sm:border-l sm:pl-3">
+                    Supervised by {work.supervisor}
+                  </span>
+                )}
+              </p>
+              <p className="mt-2 max-w-[80ch] text-pretty text-sm leading-relaxed text-muted-foreground">
+                {work.description}
+              </p>
+            </div>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

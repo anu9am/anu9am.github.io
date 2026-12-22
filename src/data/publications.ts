@@ -4,6 +4,7 @@ export interface Publication {
   id: string;
   title: string;
   conference: string;
+  year: number;
   authors: string[];
   equalContributors?: string[];
   logoUrl: string;
@@ -12,7 +13,6 @@ export interface Publication {
 
 export interface Preprint extends Publication {
   arxiv: string;
-  year: number;
 }
 
 export const preprints: Preprint[] = [
@@ -21,7 +21,7 @@ export const preprints: Preprint[] = [
     title:
       "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots",
     conference:
-      "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
+      "IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
     authors: ["A. Kumari", "A. Chatterjee", "R. Srivastava"],
     arxiv: "2609.36091",
     year: 2026,
@@ -33,7 +33,7 @@ export const preprints: Preprint[] = [
     title:
       "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots",
     conference:
-      "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
+      "IEEE International Conference on Computational Intelligence and Network Systems (CINS)",
     authors: ["A. Chatterjee", "A. Kumari"],
     arxiv: "2609.35700",
     year: 2026,
@@ -46,7 +46,8 @@ const underReview: Publication[] = [
   {
     id: "accessible-prosthetics",
     title: "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control",
-    conference: "Submitted to the 2027 IEEE International Conference on Soft Robotics (RoboSoft)",
+    conference: "Submitted to the IEEE International Conference on Soft Robotics (RoboSoft)",
+    year: 2027,
     authors: ["A. Chatterjee", "A. Kumari", "K. Gilday", "J. Hughes"],
     equalContributors: ["A. Chatterjee", "A. Kumari"],
     logoUrl: "/Logos/RoboSoft27.svg",

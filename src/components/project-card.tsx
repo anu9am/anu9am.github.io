@@ -53,7 +53,7 @@ export function ProjectCard({
             <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </a>
         </h3>
-        <p className="text-xs text-muted-foreground">{dates}</p>
+        <p className="portfolio-date">{dates}</p>
         <p className="text-sm flex-1 leading-relaxed text-muted-foreground">{description}</p>
         {links && links.length > 0 && (
           <div className="flex flex-wrap gap-2">

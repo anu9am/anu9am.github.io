@@ -415,12 +415,54 @@ html {
   padding-block: clamp(2.5rem, 5.6vw, 5rem) clamp(2.5rem, 4.5vw, 4rem);
 }
 
-.hero-kicker {
+.hero-kicker, .portfolio-date {
   font: 600 .65rem/1.5 var(--font-mono);
   letter-spacing: .06em;
   text-wrap: balance;
   text-transform: uppercase;
-  color: var(--hero-muted);
+}
+
+.hero-kicker { color: var(--hero-muted); }
+
+.portfolio-date {
+  color: #1556ae;
+  @variant dark { color: #83caff; }
+}
+
+.research-heading {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.research-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem 1rem;
+  padding-block: 1.6rem;
+}
+
+.research-entry .entry-body { grid-column: 1 / -1; }
+
+@media (min-width: 48rem) {
+  .research-entry {
+    align-items: start;
+    gap: .45rem 1.5rem;
+  }
+  .research-entry .homepage-logo { grid-row: span 2; }
+  .research-entry .entry-body { grid-column: 2; }
+}
+
+.paper-actions .research-link {
+  text-decoration: none;
+  font-size: .8rem;
+}
+.paper-actions .research-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .hero-interests {

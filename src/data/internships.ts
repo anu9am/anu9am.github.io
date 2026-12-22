@@ -16,6 +16,7 @@ export const internships = {
     description:
       "I tuned the MAX30009 sensor and filtered bioimpedance signals to isolate changes caused by the heartbeat.",
     company: "ACT Lab",
+    fullName: "Advanced Cardiovascular Technologies (ACT) Lab",
     href: "/HTICInternship",
     location: "IIT Madras, India",
     title: "Research Intern",

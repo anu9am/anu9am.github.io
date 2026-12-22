@@ -25,8 +25,9 @@ export default function EYantraHero({
             IIT Bombay, India
             <CountryFlag country="IN" compact />
           </div>
-          <div className="font-sans text-sm italic text-muted-foreground mt-1">
-            {season} Season <span className="block sm:inline">({result})</span>
+          <div className="text-sm text-muted-foreground mt-1">
+            <span className="portfolio-date">{season} Season</span>{" "}
+            <span className="block sm:inline">({result})</span>
           </div>
         </div>
       </div>

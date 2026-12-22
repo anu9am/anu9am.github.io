@@ -33,14 +33,8 @@ const sectionComponents: Record<Section, React.ReactNode> = {
   ),
   work: (
     <section id="work">
-      <div className="flex min-h-0 flex-col gap-y-6">
-        <BlurFade>
-          <h2 className="text-xl font-bold">{DATA.sections.work.heading}</h2>
-        </BlurFade>
-        <BlurFade>
-          <WorkSection />
-        </BlurFade>
-      </div>
+      <h2 className="research-heading">{DATA.sections.work.heading}</h2>
+      <WorkSection />
     </section>
   ),
   publications: (

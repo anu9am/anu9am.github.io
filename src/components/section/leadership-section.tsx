@@ -40,7 +40,7 @@ export default function LeadershipSection() {
                     <div className="font-sans text-sm text-muted-foreground">{item.location}</div>
                   </div>
 
-                  <div className="text-xs sm:text-sm text-muted-foreground sm:text-right shrink-0 mt-0.5 sm:mt-0 tabular-nums">
+                  <div className="portfolio-date sm:text-right shrink-0 mt-0.5 sm:mt-0">
                     {item.date}
                   </div>
                 </div>

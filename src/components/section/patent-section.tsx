@@ -41,7 +41,7 @@ export default function PatentSection() {
                     </a>
                   </div>
 
-                  <div className="text-sm text-muted-foreground sm:text-right shrink-0 mt-1 sm:mt-0">
+                  <div className="portfolio-date sm:text-right shrink-0 mt-1 sm:mt-0">
                     {item.date}
                   </div>
                 </div>

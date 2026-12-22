@@ -93,9 +93,7 @@ export default function FastLFRPage() {
                   Technoxian World Robotics Championship
                 </div>
                 <div className="font-sans text-sm font-medium text-foreground">AICRA, India</div>
-                <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                  Aug 2025 - Sep 2025
-                </div>
+                <div className="portfolio-date mt-1">{projects.FastLFR.dates}</div>
               </div>
             </div>
           </BlurFade>

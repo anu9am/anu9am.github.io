@@ -18,9 +18,7 @@ export default function RelatedInternship({ work, alt = "" }: { work: Internship
                 Research Internship at {work.company}
               </div>
               <div className="font-sans text-sm font-medium text-foreground">{work.location}</div>
-              <div className="font-sans text-sm italic text-muted-foreground mt-1">
-                {internshipDates(work)}
-              </div>
+              <div className="portfolio-date mt-1">{internshipDates(work)}</div>
             </div>
             <div className="shrink-0 text-muted-foreground group-hover:text-primary transform transition-transform duration-300 group-hover:translate-x-1 pr-2">
               <svg

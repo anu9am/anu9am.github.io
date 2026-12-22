@@ -15,9 +15,7 @@ export default function InternshipHero({
         {work.location}
         <CountryFlag country={work.country} />
       </p>
-      <p className="text-lg font-medium text-muted-foreground italic mt-1">
-        {internshipDates(work)}
-      </p>
+      <p className="portfolio-date mt-2">{internshipDates(work)}</p>
     </SignalHero>
   );
 }

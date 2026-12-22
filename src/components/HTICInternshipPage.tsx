@@ -14,7 +14,7 @@ export default function HTICInternshipPage() {
       hero={
         <InternshipHero
           work={internships.HTICInternship}
-          title="Advanced Cardiovascular Technology (ACT) Lab"
+          title={internships.HTICInternship.fullName}
         />
       }
     >
@@ -23,10 +23,10 @@ export default function HTICInternshipPage() {
         <BlurFade>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
             <p>
-              I worked as a Research Intern at the Advanced Cardiovascular Technology (ACT) Lab at
-              IIT Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My
-              research was deeply focused on biomedical instrumentation, specifically configuring
-              and characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship
+              I worked as a Research Intern at the {internships.HTICInternship.fullName} at IIT
+              Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My research
+              was deeply focused on biomedical instrumentation, specifically configuring and
+              characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship
               required a strong intersection of analog circuit design, signal processing, and
               physiological analysis to improve the capture and integrity of cardiac-induced
               biosignals.
