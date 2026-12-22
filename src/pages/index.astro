@@ -7,3 +7,44 @@ import HomePage from "@/components/HomePage";
 <Layout>
   <HomePage />
 </Layout>
+
+<script>
+  const greeting = document.querySelector<HTMLElement>(".hero-greeting");
+
+  if (greeting) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let drift: Animation | undefined;
+
+    function randomPosition() {
+      const x = Math.round(Math.random() * 100);
+      const y = Math.round(25 + Math.random() * 50);
+      return `${x}% ${y}%`;
+    }
+
+    const movePatches = () => {
+      if (reducedMotion.matches) return;
+
+      const start = getComputedStyle(greeting).backgroundPosition;
+      const destination = Array.from({ length: 3 }, randomPosition).join(", ");
+      const animation = greeting.animate(
+        [{ backgroundPosition: start }, { backgroundPosition: destination }],
+        { duration: 9000 + Math.random() * 5000, easing: "ease-in-out", fill: "forwards" },
+      );
+      drift = animation;
+
+      animation.onfinish = () => {
+        greeting.style.backgroundPosition = destination;
+        animation.cancel();
+        movePatches();
+      };
+    };
+
+    reducedMotion.addEventListener("change", () => {
+      drift?.cancel();
+      greeting.style.removeProperty("background-position");
+      movePatches();
+    });
+
+    movePatches();
+  }
+</script>
