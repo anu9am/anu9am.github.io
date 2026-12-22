@@ -1,49 +1,21 @@
-import SectionIntro from "@/components/section/SectionIntro";
 import { DATA } from "@/data/resume";
-import { Timeline, TimelineItem, TimelineConnectItem } from "@/components/timeline";
+import PortfolioEntry from "./PortfolioEntry";
 
 export default function HackathonsSection() {
   return (
-    <section id="hackathons" className="overflow-hidden">
-      <div className="flex min-h-0 flex-col gap-y-8 w-full">
-        <SectionIntro
-          {...DATA.sections.hackathons}
-          text={DATA.sections.hackathons.text.replace("{count}", String(DATA.hackathons.length))}
-        />
-        <Timeline className="px-0 sm:px-4">
-          {DATA.hackathons.map((hackathon) => (
-            <TimelineItem
-              key={hackathon.title + hackathon.dates}
-              className="w-full flex items-start justify-between gap-3 sm:gap-6"
-            >
-              <TimelineConnectItem className="flex items-start justify-center">
-                {hackathon.image ? (
-                  <img src={hackathon.image} alt="" className="homepage-logo" />
-                ) : (
-                  <div className="homepage-logo" />
-                )}
-              </TimelineConnectItem>
-              <div className="flex flex-1 flex-col justify-start gap-2 min-w-0">
-                {hackathon.dates && <span className="portfolio-date">{hackathon.dates}</span>}
-                {hackathon.title && (
-                  <h3 className="font-semibold leading-none">{hackathon.title}</h3>
-                )}
-                {hackathon.location && (
-                  <p className="text-sm text-muted-foreground">{hackathon.location}</p>
-                )}
-                {hackathon.win && (
-                  <p className="text-sm font-semibold text-foreground">{hackathon.win}</p>
-                )}
-                {hackathon.description && (
-                  <p className="text-sm text-muted-foreground leading-relaxed wrap-break-word">
-                    {hackathon.description}
-                  </p>
-                )}
-              </div>
-            </TimelineItem>
-          ))}
-        </Timeline>
-      </div>
-    </section>
+    <ul className="mt-5 divide-y border-t">
+      {DATA.hackathons.map((event) => (
+        <PortfolioEntry
+          key={event.title}
+          logo={event.image}
+          title={event.title}
+          context={event.location}
+          date={event.dates}
+        >
+          {event.win && <p className="mt-1 text-sm font-medium">{event.win}</p>}
+          <p className="entry-description mt-2">{event.description}</p>
+        </PortfolioEntry>
+      ))}
+    </ul>
   );
 }

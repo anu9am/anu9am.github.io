@@ -34,14 +34,12 @@ export const DATA = {
     projects: {
       order: 3,
       enabled: true,
-      label: "My Projects",
       heading: "Featured Robotics & Edge AI Projects",
       text: "From self-balancing robots to FPGA-based maze solvers, here are some of the hardware and software systems I have built.",
     },
     hackathons: {
       order: 4,
       enabled: true,
-      label: "Competitions",
       heading: "Hackathons & Achievements",
       text: "I’ve competed in robotics, renewable energy and medical device challenges.",
     },

@@ -6,6 +6,7 @@ interface Props {
   image?: string;
   alt?: string;
   profile?: boolean;
+  institution?: boolean;
   children?: ReactNode;
 }
 
@@ -15,6 +16,7 @@ export default function SignalHero({
   image,
   alt = "",
   profile = false,
+  institution = false,
   children,
 }: Props) {
   return (
@@ -33,7 +35,13 @@ export default function SignalHero({
         <div className="hero-identity">
           <h1 className="signal-title">{title}</h1>
           {image && (
-            <img className="hero-portrait" src={image} width="400" height="400" alt={alt} />
+            <img
+              className={institution ? "hero-portrait hero-institution" : "hero-portrait"}
+              src={image}
+              width="400"
+              height="400"
+              alt={alt}
+            />
           )}
         </div>
         {children}

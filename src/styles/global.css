@@ -158,7 +158,7 @@
 }
 
 .homepage-logo {
-  width: clamp(68px, 18vw, 80px);
+  width: clamp(84px, 23vw, 100px);
   aspect-ratio: 1;
   height: auto;
   flex: none;
@@ -172,12 +172,25 @@
 
 @media (min-width: 48rem) {
   .homepage-logo {
-    width: 96px;
+    width: 120px;
+  }
+}
+
+.institution-row {
+  @apply relative flex items-start gap-4 py-4 md:items-center;
+}
+
+@media (max-width: 28rem) {
+  .institution-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-wrap: balance;
   }
 }
 
 .institution-logo {
-  @apply size-20 md:size-24 p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none bg-muted;
+  @apply size-22 md:size-28 p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none bg-muted;
 }
 
 html {
@@ -429,7 +442,7 @@ html {
   @variant dark { color: #83caff; }
 }
 
-.research-heading {
+.portfolio-heading {
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -.025em;
@@ -437,7 +450,15 @@ html {
   text-wrap: balance;
 }
 
-.research-entry {
+.entry-title {
+  @apply text-base font-semibold leading-snug text-balance sm:text-lg;
+}
+
+.entry-description {
+  @apply max-w-[80ch] text-pretty text-sm leading-relaxed text-muted-foreground;
+}
+
+.portfolio-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -445,15 +466,16 @@ html {
   padding-block: 1.6rem;
 }
 
-.research-entry .entry-body { grid-column: 1 / -1; }
+.portfolio-entry .entry-body { grid-column: 1 / -1; }
 
 @media (min-width: 48rem) {
-  .research-entry {
+  .portfolio-entry {
     align-items: start;
+    grid-template-rows: auto 1fr;
     gap: .45rem 1.5rem;
   }
-  .research-entry .homepage-logo { grid-row: span 2; }
-  .research-entry .entry-body { grid-column: 2; }
+  .portfolio-entry .homepage-logo { grid-row: span 2; }
+  .portfolio-entry .entry-body { grid-column: 2; }
 }
 
 .paper-actions .research-link {
@@ -561,12 +583,14 @@ html {
   text-wrap: balance;
 }
 .detail-hero .hero-portrait { width: clamp(140px, 18vw, 240px); }
+.detail-hero .hero-institution { width: clamp(164px, 21vw, 280px); }
 
 @media (max-width: 42rem) {
   /* The stacked portrait and actions put the title above the hero's midpoint. */
   .signal-waves { top: -20%; }
   .detail-hero .hero-identity { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
   .detail-hero .hero-portrait { width: 140px; }
+  .detail-hero .hero-institution { width: 164px; }
 }
 
 @media (max-width: 64rem) {

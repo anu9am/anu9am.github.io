@@ -1,6 +1,5 @@
 import CopyButton from "@/components/CopyButton";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { DATA } from "@/data/resume";
 import { projects } from "@/data/projects";
 import {
   publicationGroups,
@@ -13,7 +12,7 @@ import {
 function PublicationCard({ paper }: { paper: Publication | Preprint }) {
   const project = projects[paper.relatedProject];
   return (
-    <article id={paper.id} className="research-entry">
+    <article id={paper.id} className="portfolio-entry">
       <img src={paper.logoUrl} alt="" className="homepage-logo" />
       <div className="flex flex-col-reverse gap-1 md:flex-row md:items-baseline md:justify-between md:gap-5">
         <p className="text-xs font-medium leading-relaxed text-muted-foreground md:text-sm">
@@ -22,9 +21,7 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
         <time className="portfolio-date">{paper.year}</time>
       </div>
       <div className="entry-body">
-        <h4 className="max-w-[80ch] text-base font-semibold leading-snug text-balance sm:text-lg">
-          {paper.title}
-        </h4>
+        <h4 className="entry-title max-w-[80ch]">{paper.title}</h4>
         <p className="mt-2 text-sm text-muted-foreground">
           {paper.authors.map((name, index) => (
             <span key={name}>
@@ -76,21 +73,16 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
 }
 
 export default function PublicationsSection() {
-  return (
-    <>
-      <h2 className="research-heading">{DATA.sections.publications.heading}</h2>
-      {publicationGroups.map((group) => (
-        <div key={group.category} className="mt-6">
-          <h3 className="flex items-center gap-4 text-balance text-sm font-semibold after:h-px after:flex-1 after:bg-border">
-            {group.category}
-          </h3>
-          <div className="divide-y">
-            {group.items.map((paper) => (
-              <PublicationCard key={paper.id} paper={paper} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </>
-  );
+  return publicationGroups.map((group) => (
+    <div key={group.category} className="mt-6">
+      <h3 className="flex items-center gap-4 text-balance text-sm font-semibold after:h-px after:flex-1 after:bg-border">
+        {group.category}
+      </h3>
+      <div className="divide-y">
+        {group.items.map((paper) => (
+          <PublicationCard key={paper.id} paper={paper} />
+        ))}
+      </div>
+    </div>
+  ));
 }

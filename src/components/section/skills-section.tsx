@@ -1,36 +1,18 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 
 export default function SkillsSection() {
   return (
-    <section id="skills">
-      <div className="flex min-h-0 flex-col gap-y-4">
-        <BlurFade>
-          <h2 className="text-xl font-bold">{DATA.sections.skills.heading}</h2>
-        </BlurFade>
-        <div className="flex flex-wrap gap-2">
-          {DATA.skills.map((skill) => (
-            <BlurFade key={skill.name}>
-              <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                {skill.icon &&
-                  (typeof skill.icon === "string" ? (
-                    <img
-                      src={skill.icon}
-                      alt=""
-                      className="size-4 rounded overflow-hidden object-contain"
-                    />
-                  ) : (
-                    <skill.icon
-                      aria-hidden="true"
-                      className="size-4 rounded overflow-hidden object-contain"
-                    />
-                  ))}
-                <span className="text-foreground text-sm font-medium">{skill.name}</span>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 border-t pt-7 text-sm font-medium sm:grid-cols-3 lg:grid-cols-5">
+      {DATA.skills.map(({ name, icon: Icon }) => (
+        <li key={name} className="flex items-center gap-2.5">
+          {typeof Icon === "string" ? (
+            <img src={Icon} alt="" className="size-5 shrink-0 object-contain" />
+          ) : (
+            <Icon aria-hidden="true" className="size-5 shrink-0" />
+          )}
+          {name}
+        </li>
+      ))}
+    </ul>
   );
 }

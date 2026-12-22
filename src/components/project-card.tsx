@@ -29,32 +29,36 @@ export function ProjectCard({
   className,
 }: Props) {
   return (
-    <article
-      className={cn(
-        "relative flex flex-col h-full border rounded-xl transition-shadow hover:ring-2 hover:ring-muted",
-        className,
-      )}
-    >
+    <article className={cn("relative flex flex-col gap-4 py-7 md:flex-row md:gap-6", className)}>
       {video ? (
         <video
           src={video}
           aria-label={title}
           controls
           playsInline
-          className="relative z-10 h-48 w-full rounded-t-xl object-cover"
+          className="relative z-10 aspect-[35/22] w-full rounded-xl object-cover md:w-1/4 md:self-start"
         />
       ) : image ? (
-        <img src={image} alt="" className="w-full h-48 object-cover rounded-t-xl" />
+        <img
+          src={image}
+          alt=""
+          className="aspect-[35/22] w-full rounded-xl object-cover md:w-1/4 md:self-start"
+        />
       ) : null}
-      <div className="p-4 sm:p-6 flex flex-col gap-3 flex-1">
-        <h3 className="font-semibold">
-          <a href={href} className="project-link flex justify-between items-start gap-2">
-            {title}
-            <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          </a>
-        </h3>
-        <p className="portfolio-date">{dates}</p>
-        <p className="text-sm flex-1 leading-relaxed text-muted-foreground">{description}</p>
+      <div className="flex flex-1 flex-col gap-3">
+        <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4">
+          <h3 className="entry-title">
+            <a
+              href={href}
+              className="project-link flex items-center gap-1 hover:underline underline-offset-4"
+            >
+              {title}
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </a>
+          </h3>
+          <p className="portfolio-date shrink-0">{dates}</p>
+        </div>
+        <p className="entry-description">{description}</p>
         {links && links.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {links.map((link) => (
@@ -72,11 +76,11 @@ export function ProjectCard({
           </div>
         )}
         {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
+          <div className="flex flex-wrap gap-1.5">
             {tags.map((tag) => (
               <Badge
                 key={tag}
-                className="text-[11px] font-medium border border-border h-6 w-fit px-2"
+                className="text-xs font-medium border-0 bg-muted text-muted-foreground h-6 w-fit px-2"
                 variant="outline"
               >
                 {tag}

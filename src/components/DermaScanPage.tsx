@@ -85,7 +85,7 @@ export default function DermaScanPage() {
         <SectionBadge label="Demonstrated At" />
         <div className="flex flex-col gap-2">
           <BlurFade>
-            <div className="group flex items-start md:items-center gap-4 w-full text-left py-4 hover:bg-muted/50 rounded-xl px-2 -mx-2 transition-colors">
+            <div className="institution-row">
               <img
                 src="/Logos/BETIC.svg"
                 alt="Medical Device Hackathon"

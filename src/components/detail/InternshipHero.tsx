@@ -10,7 +10,7 @@ export default function InternshipHero({
   title?: string;
 }) {
   return (
-    <SignalHero label="Internship" title={title} image={work.logoUrl}>
+    <SignalHero label="Internship" title={title} image={work.logoUrl} institution>
       <p className="text-xl font-bold flex items-center gap-2">
         {work.location}
         <CountryFlag country={work.country} />

@@ -6,7 +6,7 @@ export default function WorkSection() {
     <ul className="mt-5 divide-y border-t">
       {Object.values(internships).map((work) => (
         <li key={work.href}>
-          <a href={work.href} className="research-entry group">
+          <a href={work.href} className="portfolio-entry group">
             <img src={work.logoUrl} alt="" className="homepage-logo" />
             <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-4">
               <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-3">
@@ -30,9 +30,7 @@ export default function WorkSection() {
                   </span>
                 )}
               </p>
-              <p className="mt-2 max-w-[80ch] text-pretty text-sm leading-relaxed text-muted-foreground">
-                {work.description}
-              </p>
+              <p className="entry-description mt-2">{work.description}</p>
             </div>
           </a>
         </li>

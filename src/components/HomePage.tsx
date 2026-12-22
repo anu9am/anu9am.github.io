@@ -2,9 +2,8 @@ import PatentSection from "@/components/section/patent-section";
 import SkillsSection from "@/components/section/skills-section";
 import EducationSection from "@/components/section/education-section";
 import CountryFlag from "@/components/CountryFlag";
-import React from "react";
+import type { ReactNode } from "react";
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
-import BlurFade from "@/components/magicui/blur-fade";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
@@ -16,42 +15,20 @@ import WorkSection from "@/components/section/work-section";
 
 type Section = Exclude<keyof typeof DATA.sections, "contact">;
 
-const sectionComponents: Record<Section, React.ReactNode> = {
+const sectionComponents: Record<Section, ReactNode> = {
   about: (
-    <section id="about">
-      <div className="flex min-h-0 flex-col gap-y-4">
-        <BlurFade>
-          <h2 className="text-xl font-bold">{DATA.sections.about.heading}</h2>
-        </BlurFade>
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-            <Markdown>{DATA.summary}</Markdown>
-          </div>
-        </BlurFade>
-      </div>
-    </section>
+    <div className="mt-5 border-t pt-6 prose max-w-full text-pretty leading-relaxed text-muted-foreground dark:prose-invert">
+      <Markdown>{DATA.summary}</Markdown>
+    </div>
   ),
-  work: (
-    <section id="work">
-      <h2 className="research-heading">{DATA.sections.work.heading}</h2>
-      <WorkSection />
-    </section>
-  ),
-  publications: (
-    <section id="publications">
-      <PublicationsSection />
-    </section>
-  ),
-  education: <EducationSection />,
-  skills: <SkillsSection />,
-  patent: <PatentSection />,
+  work: <WorkSection />,
+  publications: <PublicationsSection />,
   projects: <ProjectsSection />,
   hackathons: <HackathonsSection />,
-  leadership: (
-    <section id="leadership">
-      <LeadershipSection />
-    </section>
-  ),
+  patent: <PatentSection />,
+  leadership: <LeadershipSection />,
+  education: <EducationSection />,
+  skills: <SkillsSection />,
 };
 
 export default function HomePage() {
@@ -105,9 +82,20 @@ export default function HomePage() {
       </SignalHero>
 
       <div className="site-width flex flex-col gap-14 pt-12">
-        {orderedSections.map((key) => (
-          <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
-        ))}
+        {orderedSections.map((key) => {
+          const section = DATA.sections[key];
+          return (
+            <section key={key} id={key}>
+              <h2 className="portfolio-heading">{section.heading}</h2>
+              {"text" in section && (
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {section.text}
+                </p>
+              )}
+              {sectionComponents[key]}
+            </section>
+          );
+        })}
       </div>
     </>
   );
