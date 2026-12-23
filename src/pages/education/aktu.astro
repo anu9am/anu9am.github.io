@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowLeft, ChevronDown } from "lucide-react";
 import Layout from "@/layouts/Layout.astro";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
-import { projects } from "@/data/projects";
+
 
 const degree = DATA.education[0];
 const years = [
@@ -19,21 +19,18 @@ const years = [
     ["Integrated Circuits", "Microprocessors & Microcontrollers", "Digital Signal Processing", "IoT Architecture and Communication", "Optical Communication"],
     ["Digital Communication", "Control Systems", "Antenna and Wave Propagation", "Data Communication Networks", "Database Management Systems"],
   ],
+  [["VLSI Design", "Drone Systems: Design Control and Navigation"]],
 ];
 const certificates = [
-  { title: "Basics of Embedded Systems and Robotics", id: "1s60SbGd1X5ONsQFLRppryJvrXv6lfe72" },
-  { title: "ROS 2", id: "1bU9515-HgY7IRx0bwwjczJcKiqFL77Ht" },
-];
-const applications = [
-  { project: projects.BalancingBuilderBot, topic: "Control systems", text: "The Balancing Builder had to stay upright on two wheels as it picked up and placed blocks. Moving the load changed the balance point while the robot was moving." },
-  { project: projects.MazeSolverBot, topic: "Digital system design", text: "For the Maze Solver, we used a DE0-Nano FPGA to guide the robot through a warehouse maze and collect environmental readings at designated stops." },
+  { title: "Basics of Embedded Systems and Robotics", href: "/Certificates/eYantra-embedded.pdf" },
+  { title: "Getting Started with ROS 2", href: "/Certificates/eYantra-ros2.pdf" },
 ];
 ---
 
-<Layout title="B.Tech. in Electronics and Communication Engineering | AKTU" description={degree.degree + " in " + degree.department + " at " + degree.college + ", Ghaziabad. Coursework, robotics projects and e-Yantra certificates."}>
+<Layout title="B.Tech. in Electronics and Communication Engineering | AKTU" description={degree.degree + " in " + degree.department + " at " + degree.college + ", Ghaziabad. Coursework and e-Yantra certificates."}>
   <SignalHero label="Education / Bachelor of Technology" title={degree.department} image={degree.logoUrl} institution>
     <p class="text-xl font-bold">{degree.college}, Ghaziabad</p>
-    <p class="mt-1 text-muted-foreground">{degree.school}</p>
+    <p class="mt-1 text-muted-foreground"><span class="hidden md:inline">Affiliated with </span>{degree.school}</p>
     <p class="portfolio-date mt-3">{degree.start} &ndash; {degree.end} (expected)</p>
   </SignalHero>
   <div class="site-width space-y-12 pt-9">
@@ -62,22 +59,10 @@ const applications = [
       </div>
     </section>
     <section>
-      <h2 class="text-2xl font-semibold">Coursework in practice</h2>
-      <div class="mt-5 grid gap-7 md:grid-cols-2">
-        {applications.map(({project, topic, text}) => (
-          <article class="border-t pt-5">
-            <p class="portfolio-date">{topic}</p>
-            <h3 class="mt-2 text-xl font-semibold"><a class="inline-flex items-center gap-2 hover:underline" href={project.href}>{project.title}<ArrowUpRight aria-hidden="true" className="size-4" /></a></h3>
-            <p class="mt-2 leading-relaxed text-muted-foreground">{text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-    <section>
       <h2 class="text-2xl font-semibold">e-Yantra MOOC certificates</h2>
       <ul class="mt-5 divide-y border-y">
-        {certificates.map(({title, id}) => (
-          <li><a href={"https://drive.google.com/file/d/" + id + "/view"} target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 py-5">
+        {certificates.map(({title, href}) => (
+          <li><a href={href} target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 py-5">
             <span class="flex-1 font-semibold group-hover:underline">{title}</span>
             <span class="portfolio-date">Merit</span>
             <ArrowUpRight aria-hidden="true" className="size-4" />

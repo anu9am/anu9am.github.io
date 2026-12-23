@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X, Moon, Sun } from "lucide-react";
 import { achievements, achievementHref } from "@/data/achievements";
 import { internships } from "@/data/internships";
 import { projects } from "@/data/projects";
@@ -11,6 +11,7 @@ interface Branch {
   key: Section;
   label: string;
   compact?: string;
+  intro: string;
   links: Link[];
 }
 
@@ -26,6 +27,7 @@ function sectionLinks(...keys: Section[]): Link[] {
 const branches: Branch[] = [
   {
     key: "work",
+    intro: "Research labs and leadership roles",
     label: "Experience",
     compact: "Work",
     links: [
@@ -39,6 +41,7 @@ const branches: Branch[] = [
   },
   {
     key: "publications",
+    intro: "Papers, preprints and patents",
     label: "Publications",
     compact: "Papers",
     links: [
@@ -54,6 +57,7 @@ const branches: Branch[] = [
   },
   {
     key: "projects",
+    intro: "Robotics and medical devices",
     label: "Projects",
     links: [
       { label: "All projects", href: "/#projects" },
@@ -62,6 +66,7 @@ const branches: Branch[] = [
   },
   {
     key: "hackathons",
+    intro: "Competitions and achievements",
     label: DATA.sections.hackathons.heading,
     compact: "Awards",
     links: [
@@ -74,16 +79,18 @@ const branches: Branch[] = [
   },
   {
     key: "education",
+    intro: "Academic background and skills",
     label: "Education",
     compact: "Study",
     links: [
       ...sectionLinks("education"),
       { label: "B.Tech. at AKTU", href: DATA.education[0].href },
-      ...sectionLinks("skills"),
+      ...sectionLinks("skills", "languages"),
     ],
   },
   {
     key: "contact",
+    intro: "Contact and academic profiles",
     label: "Contact",
     links: [
       ...sectionLinks("contact"),
@@ -134,10 +141,21 @@ export default function Navbar() {
         <a href="/" className="profile-brand">
           {DATA.name}
         </a>
-        <div className="profile-sections">
+        <button
+          type="button"
+          className="menu-toggle"
+          hidden
+          aria-expanded="false"
+          aria-controls="main-sections"
+          aria-label="Main menu"
+        >
+          <Menu aria-hidden="true" />
+          <X aria-hidden="true" />
+        </button>
+        <div className="profile-sections" id="main-sections">
           {branches
             .filter(({ key }) => DATA.sections[key].enabled)
-            .map(({ key, label, compact, links }) => (
+            .map(({ key, label, compact, links, intro }) => (
               <details key={key} name="navigation" className="nav-branch">
                 <summary>
                   {compact ? (
@@ -150,25 +168,28 @@ export default function Navbar() {
                   )}
                   <ChevronDown aria-hidden="true" className="size-3.5" />
                 </summary>
-                <ul className="nav-links">
-                  {links.map(({ label, href }) => {
-                    const external = href.startsWith("https://");
-                    return (
-                      <li key={href}>
-                        <a
-                          href={href}
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
-                        >
-                          {label}
-                          {external && (
-                            <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
-                          )}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <div className="nav-panel">
+                  <p className="nav-intro">{intro}</p>
+                  <ul className="nav-links">
+                    {links.map(({ label, href }) => {
+                      const external = href.startsWith("https://");
+                      return (
+                        <li key={href}>
+                          <a
+                            href={href}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noopener noreferrer" : undefined}
+                          >
+                            {label}
+                            {external && (
+                              <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+                            )}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </details>
             ))}
         </div>

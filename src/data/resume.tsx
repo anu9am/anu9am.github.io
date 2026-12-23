@@ -47,11 +47,17 @@ export const DATA = {
     leadership: { order: 6, enabled: true, heading: "Leadership & Mentorship" },
     education: { order: 7, enabled: true, heading: "Education" },
     skills: { order: 8, enabled: true, heading: "Skills" },
+    languages: { order: 9, enabled: true, heading: "Languages" },
     contact: {
       enabled: true,
       heading: "Get in Touch",
     },
   },
+  languages: [
+    { name: "English", proficiency: "Professional working proficiency" },
+    { name: "Hindi", proficiency: "Native or bilingual proficiency" },
+    { name: "Bengali", proficiency: "Native or bilingual proficiency" },
+  ],
   skills: [
     { name: "ROS 2", icon: "/Icons/ros.svg" },
     { name: "C / C++", icon: "/Icons/cplusplus.svg" },

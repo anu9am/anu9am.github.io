@@ -30,6 +30,16 @@ const sectionComponents: Record<Section, ReactNode> = {
   leadership: <LeadershipSection />,
   education: <EducationSection />,
   skills: <SkillsSection />,
+  languages: (
+    <dl className="mt-5 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+      {DATA.languages.map(({ name, proficiency }) => (
+        <div key={name} className="py-5 md:px-6 md:first:pl-0 md:last:pr-0">
+          <dt className="text-lg font-semibold">{name}</dt>
+          <dd className="mt-1 text-sm text-muted-foreground">{proficiency}</dd>
+        </div>
+      ))}
+    </dl>
+  ),
 };
 
 export default function HomePage() {
