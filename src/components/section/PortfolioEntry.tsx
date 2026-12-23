@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 
 interface Props {
   logo: string;
@@ -35,7 +35,7 @@ export default function PortfolioEntry({ logo, href, context, date, title, child
               href={href}
             >
               {title}
-              <ArrowUpRight
+              <ArrowRight
                 aria-hidden="true"
                 className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
               />

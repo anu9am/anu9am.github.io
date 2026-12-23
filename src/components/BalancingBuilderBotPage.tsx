@@ -15,6 +15,16 @@ export default function BalancingBuilderBotPage() {
   const season = "2024-25";
   return (
     <CaseStudy
+      sections={[
+        ["robot-run", "Final run"],
+        ["importance", "Balance"],
+        ["project-details", "Tilt estimation"],
+        ["simulation", "Simulation"],
+        ["integration", "Gripper"],
+        ["hardware-stack", "Hardware"],
+        ["certificate", "Certificate"],
+        ["team", "Team"],
+      ]}
       project={projects.BalancingBuilderBot}
       image={folder + "DP_BalancingBuilderBot.png"}
       related={{ title: seasons[season].menuTitle + " at IIT Bombay", href: seasonHref(season) }}

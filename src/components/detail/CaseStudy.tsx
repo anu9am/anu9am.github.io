@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import SignalHero from "@/components/SignalHero";
 import CountryFlag from "@/components/CountryFlag";
@@ -6,7 +6,10 @@ import DetailPage from "./DetailPage";
 import { internshipDates, type Internship } from "@/data/internships";
 import type { projects } from "@/data/projects";
 
+import SectionNav, { type SectionLinks } from "./SectionNav";
+
 type Study = {
+  sections: SectionLinks;
   facts: readonly [string, string][];
   related?: { title: string; href: string };
   children: ReactNode;
@@ -24,7 +27,6 @@ export default function CaseStudy(props: Study) {
     : { title: props.project.title, image: props.image, dates: props.project.dates };
   return (
     <DetailPage
-      study
       hero={
         <SignalHero
           label={internship ? "Internship" : "Project"}
@@ -39,22 +41,20 @@ export default function CaseStudy(props: Study) {
             </p>
           )}
           <p className="portfolio-date mt-2">{hero.dates}</p>
-          <div
-            id={internship ? undefined : "demonstrated-at"}
-            className="mt-2 flex flex-wrap gap-x-5"
-          >
-            {related && (
+          {related && (
+            <div
+              id={internship ? undefined : "demonstrated-at"}
+              className="mt-2 flex flex-wrap gap-x-5"
+            >
               <a className="research-link" href={related.href}>
-                {related.title} <ArrowUpRight aria-hidden="true" className="size-4" />
+                {related.title} <ArrowRight aria-hidden="true" className="size-4" />
               </a>
-            )}
-            <a className="research-link" href="#certificate">
-              Certificate <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
-          </div>
+            </div>
+          )}
         </SignalHero>
       }
     >
+      <SectionNav links={props.sections} />
       <dl className="grid grid-cols-2 gap-5 border-b pb-6 md:grid-cols-4">
         {facts.map(([label, value]) => (
           <div key={label}>
@@ -66,7 +66,7 @@ export default function CaseStudy(props: Study) {
       {children}
       <a className="research-link w-fit" href={internship ? "/#work" : "/#projects"}>
         <ArrowLeft aria-hidden="true" className="size-4" />
-        {internship ? "All research and work experience" : "All projects"}
+        {internship ? "All research and work experience" : "Back to projects"}
       </a>
     </DetailPage>
   );

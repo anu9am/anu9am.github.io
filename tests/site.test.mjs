@@ -108,6 +108,75 @@ test("the expandable navigation includes every project, internship and achieveme
   }
 });
 
+test("detail pages identify the current destination and link back through breadcrumbs", () => {
+  for (const [file, nodes] of pages) {
+    if (file === "index.html" || !file.endsWith("/index.html") || file.startsWith("blog/"))
+      continue;
+    const path = "/" + file.replace(/index\.html$/, "");
+    const nav = nodes.find(({ attrs }) => attrs["aria-label"] === "Main");
+    const active = [...elements(nav.node)].filter(({ attrs }) => attrs["aria-current"] === "page");
+    assert.deepEqual(
+      active.map(({ attrs }) => attrs.href),
+      [path],
+      file,
+    );
+    const trail = nodes.find(({ attrs }) => attrs["aria-label"] === "Breadcrumb");
+    assert.ok(trail, file);
+    const crumbs = [...elements(trail.node)];
+    assert.ok(
+      crumbs.some(({ attrs }) => attrs["aria-current"] === "page"),
+      file,
+    );
+    const parents = crumbs.filter(({ tag }) => tag === "a").map(({ attrs }) => attrs.href);
+    assert.equal(parents[0], "/", file);
+    if (/^\/achievements\/e-yantra\/.+/.test(path))
+      assert.equal(parents.at(-1), "/achievements/e-yantra/");
+  }
+});
+
+test("case studies link directly to their sections and certificates", () => {
+  for (const [file, nodes] of pages) {
+    if (!nodes.some(({ attrs }) => attrs.id === "certificate")) continue;
+    const nav = nodes.find(({ attrs }) => attrs["aria-label"] === "On this page");
+    assert.ok(nav, file);
+    const targets = [...elements(nav.node)]
+      .filter(({ tag }) => tag === "a")
+      .map(({ attrs }) => attrs.href);
+    assert.ok(targets.length >= 3 && targets.includes("#certificate"), file);
+    assert.ok(
+      targets.every((href) => href.startsWith("#")),
+      file,
+    );
+    assert.equal(new Set(targets).size, targets.length, file);
+  }
+});
+
+test("the project list keeps every project accessible with native disclosure", () => {
+  const nodes = pages.get("index.html");
+  const projectList = nodes.find(({ attrs }) => attrs.id === "projects");
+  const items = [...elements(projectList.node)];
+  const disclosure = items.find(({ tag }) => tag === "details");
+  assert.ok(disclosure && !("open" in disclosure.attrs));
+  const all = items.filter(({ tag }) => tag === "article");
+  const more = [...elements(disclosure.node)].filter(({ tag }) => tag === "article");
+  assert.equal(all.length - more.length, 3);
+  const menu = nodes.find(({ attrs }) => attrs["data-branch"] === "projects");
+  const urls = [...elements(menu.node)]
+    .filter(({ tag, attrs }) => tag === "a" && !attrs.href.includes("#"))
+    .map(({ attrs }) => attrs.href);
+  assert.deepEqual(
+    all.map(({ node }) => [...elements(node)].find(({ tag }) => tag === "a").attrs.href).sort(),
+    urls.sort(),
+  );
+});
+
+test("the error page offers direct routes to the portfolio", () => {
+  const nav = pages.get("404.html").find(({ attrs }) => attrs["aria-label"] === "Find a page");
+  const urls = [...elements(nav.node)].map(({ attrs }) => attrs.href);
+  for (const target of ["/", "/#work", "/#publications", "/#projects", "/#education"])
+    assert.ok(urls.includes(target));
+});
+
 test("each achievement links to its own gallery or season selection", () => {
   const section = pages.get("index.html").find(({ attrs }) => attrs.id === "hackathons");
   const rows = [...elements(section.node)].filter(({ tag }) => tag === "li");

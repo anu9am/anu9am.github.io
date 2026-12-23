@@ -44,5 +44,5 @@ export const internships = {
 export type Internship = (typeof internships)[keyof typeof internships];
 
 export function internshipDates(work: Internship) {
-  return `${work.start} - ${work.end ?? "Present"}`;
+  return `${work.start} – ${work.end ?? "Present"}`;
 }

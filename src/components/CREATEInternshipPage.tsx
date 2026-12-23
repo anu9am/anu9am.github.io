@@ -11,7 +11,7 @@ import HandDemonstration from "@/components/HandDemonstration";
 export default function CREATEInternshipPage() {
   const work = internships.CREATEInternship;
   const photos = [
-    { src: "/Photos/CREATE_Lab/The_OPH.png", alt: "Open Parametric Hand with a motorized forearm" },
+    { src: "/Photos/CREATE_Lab/The_OPH.png", alt: "Open Parametric Hand with a motorised forearm" },
     {
       src: "/Photos/CREATE_Lab/Load_Test.png",
       alt: "Testing the prosthetic grip by lifting a weight from a strap",
@@ -24,6 +24,14 @@ export default function CREATEInternshipPage() {
 
   return (
     <CaseStudy
+      sections={[
+        ["about", "Overview"],
+        ["project", "Control system"],
+        ["photos", "Testing"],
+        ["tech-stack", "Tools"],
+        ["certificate", "Certificate"],
+        ["reference", "References"],
+      ]}
       work={work}
       related={projects.OpenParametricHand}
       facts={[

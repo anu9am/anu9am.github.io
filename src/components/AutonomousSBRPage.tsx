@@ -10,6 +10,12 @@ import NavigationDemos from "@/components/detail/NavigationDemos";
 export default function AutonomousSBRPage() {
   return (
     <CaseStudy
+      sections={[
+        ["in-a-nutshell", "Overview"],
+        ["project-details", "Navigation"],
+        ["related-research", "Research"],
+        ["certificate", "Certificate"],
+      ]}
       project={projects.AutonomousSBR}
       image="/Photos/eYantra/DP_AutoSBR.png"
       related={{
@@ -54,7 +60,7 @@ export default function AutonomousSBRPage() {
           ],
           [
             "Magnetic tracking",
-            "A five-channel analog Hall effect array follows a magnetic strip. This gives the robot a track reference when changes in ambient light affect optical readings.",
+            "A five-channel analogue Hall effect array follows a magnetic strip. This gives the robot a track reference when changes in ambient light affect optical readings.",
           ],
         ]}
       >

@@ -11,7 +11,7 @@ export default function EducationSection() {
           logo={item.logoUrl}
           title={item.school}
           context={item.college}
-          date={item.start + " - " + item.end}
+          date={item.start + " – " + item.end + " (expected)"}
         >
           <p className="entry-description mt-2">
             <span className="font-medium text-foreground">{item.degree}</span> in {item.department}

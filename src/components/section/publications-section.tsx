@@ -42,6 +42,7 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
               <a
                 href={"https://doi.org/" + preprintDoi(paper)}
                 title={preprintDoi(paper)}
+                aria-label={"arXiv preprint for " + paper.title}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 text-sm font-medium text-red-950 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100 dark:hover:bg-red-950"

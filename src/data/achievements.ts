@@ -183,7 +183,7 @@ export const achievementDetails: Record<string, Achievement> = {
   "quest-2025": {
     title: "QUEST 2025 Innovation Challenge",
     menuTitle: "HMEL QUEST 2025",
-    dates: "Sep 2025 - Nov 2025",
+    dates: "Sep 2025 – Nov 2025",
     location: "HMEL",
     description:
       "We proposed Dynamic Floating Hydrogen Islands, an offshore system that uses renewable energy to desalinate seawater and produce green hydrogen.",

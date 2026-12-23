@@ -1,5 +1,21 @@
-import { ArrowUpRight, ChevronDown, Menu, X, Moon, Sun } from "lucide-react";
-import { achievements, achievementHref } from "@/data/achievements";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
+  ChevronDown,
+  Menu,
+  X,
+  Moon,
+  Sun,
+} from "lucide-react";
+import {
+  achievements,
+  achievementHref,
+  seasons,
+  seasonHref,
+  type SeasonId,
+} from "@/data/achievements";
 import { internships } from "@/data/internships";
 import { projects } from "@/data/projects";
 import { publicationGroups } from "@/data/publications";
@@ -19,7 +35,7 @@ function sectionLinks(...keys: Section[]): Link[] {
   return keys
     .filter((key) => DATA.sections[key].enabled)
     .map((key) => ({
-      label: DATA.sections[key].heading,
+      label: key === "education" ? "Education overview" : DATA.sections[key].heading,
       href: key === "contact" ? "#contact" : "/#" + key,
     }));
 }
@@ -60,21 +76,28 @@ const branches: Branch[] = [
     intro: "Robotics and medical devices",
     label: "Projects",
     links: [
-      { label: "All projects", href: "/#projects" },
+      { label: "Projects overview", href: "/#projects" },
       ...Object.values(projects).map((project) => ({ label: project.title, href: project.href })),
     ],
   },
   {
     key: "hackathons",
-    intro: "Competitions and achievements",
-    label: DATA.sections.hackathons.heading,
+    intro: "Robotics competitions and innovation challenges",
+    label: "Achievements",
     compact: "Awards",
     links: [
       ...sectionLinks("hackathons"),
-      ...Object.entries(achievements).map(([slug, event]) => ({
-        label: event.menuTitle,
-        href: achievementHref(slug),
-      })),
+      ...Object.entries(achievements).flatMap(([slug, event]) => {
+        const overview = { label: event.menuTitle, href: achievementHref(slug) };
+        if (slug !== "e-yantra") return [overview];
+        return [
+          overview,
+          ...(Object.keys(seasons) as SeasonId[]).map((year) => ({
+            label: seasons[year].menuTitle + " · " + seasons[year].title,
+            href: seasonHref(year),
+          })),
+        ];
+      }),
     ],
   },
   {
@@ -100,7 +123,38 @@ const branches: Branch[] = [
   },
 ];
 
-export default function Navbar() {
+type PageProps = { pathname: string };
+
+export function Breadcrumbs({ pathname }: PageProps) {
+  const branch = branches.find(({ links }) => links.some(({ href }) => href === pathname));
+  if (!branch) return null;
+  const current = branch.links.find(({ href }) => href === pathname)!;
+  const parents = [
+    { label: "Home", href: "/" },
+    { label: branch.label, href: branch.links[0].href },
+    ...branch.links
+      .filter(({ href }) => href !== pathname && pathname.startsWith(href))
+      .map(({ label, href }) => ({
+        href,
+        label: href === achievementHref("e-yantra") ? "e-Yantra" : label,
+      })),
+  ];
+  return (
+    <nav className="breadcrumbs site-width" aria-label="Breadcrumb">
+      <ol>
+        {parents.map(({ label, href }) => (
+          <li key={href}>
+            <a href={href}>{label}</a>
+            <ChevronRight className="size-3.5" aria-hidden="true" />
+          </li>
+        ))}
+        <li aria-current="page">{current.label}</li>
+      </ol>
+    </nav>
+  );
+}
+
+export default function Navbar({ pathname }: PageProps) {
   const social = Object.values(DATA.contact.social)
     .filter((item) => item.navbar)
     .map(({ name, url, icon }) => ({ label: name, href: url, icon }));
@@ -138,7 +192,7 @@ export default function Navbar() {
   return (
     <header className="profile-header">
       <nav aria-label="Main">
-        <a href="/" className="profile-brand">
+        <a href="/" className="profile-brand" aria-current={pathname === "/" ? "page" : undefined}>
           {DATA.name}
         </a>
         <details className="mobile-menu">
@@ -151,7 +205,7 @@ export default function Navbar() {
           {branches
             .filter(({ key }) => DATA.sections[key].enabled)
             .map(({ key, label, compact, links, intro }) => (
-              <details key={key} name="navigation" className="nav-branch">
+              <details key={key} name="navigation" className="nav-branch" data-branch={key}>
                 <summary>
                   {compact ? (
                     <>
@@ -168,16 +222,20 @@ export default function Navbar() {
                   <ul className="nav-links">
                     {links.map(({ label, href }) => {
                       const external = href.startsWith("https://");
+                      const jump =
+                        href.startsWith("#") || (pathname === "/" && href.startsWith("/#"));
+                      const Arrow = external ? ArrowUpRight : jump ? ArrowDown : ArrowRight;
                       return (
                         <li key={href}>
                           <a
                             href={href}
+                            aria-current={pathname === href ? "page" : undefined}
                             target={external ? "_blank" : undefined}
                             rel={external ? "noopener noreferrer" : undefined}
                           >
                             {label}
-                            {external && (
-                              <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+                            {!href.startsWith("mailto:") && (
+                              <Arrow aria-hidden="true" className="size-3.5 shrink-0" />
                             )}
                           </a>
                         </li>

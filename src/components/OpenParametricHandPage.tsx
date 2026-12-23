@@ -10,6 +10,13 @@ import HandDemonstration from "@/components/HandDemonstration";
 export default function OpenParametricHandPage() {
   return (
     <CaseStudy
+      sections={[
+        ["in-a-nutshell", "Overview"],
+        ["project-details", "Grasp control"],
+        ["tech-stack", "Tools"],
+        ["related-research", "Research"],
+        ["certificate", "Certificate"],
+      ]}
       project={projects.OpenParametricHand}
       image="/Photos/CREATE_Lab/DP_OpenParametricHand.png"
       related={{

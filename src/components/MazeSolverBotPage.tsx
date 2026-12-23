@@ -15,6 +15,15 @@ export default function MazeSolverBotPage() {
   const season = "2025-26";
   return (
     <CaseStudy
+      sections={[
+        ["robot-run", "Maze run"],
+        ["project-details", "Navigation"],
+        ["sampling", "Sampling"],
+        ["validation", "Testing"],
+        ["hardware-stack", "Hardware"],
+        ["certificate", "Certificate"],
+        ["team", "Team"],
+      ]}
       project={projects.MazeSolverBot}
       image={folder + "DP_MazeSolverBot.png"}
       related={{ title: seasons[season].menuTitle + " at IIT Bombay", href: seasonHref(season) }}

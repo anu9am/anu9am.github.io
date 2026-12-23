@@ -4,7 +4,7 @@ import SkillsSection from "@/components/section/skills-section";
 import EducationSection from "@/components/section/education-section";
 import CountryFlag from "@/components/CountryFlag";
 import type { ReactNode } from "react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
@@ -49,6 +49,7 @@ const sectionComponents: Record<Section, ReactNode> = {
 
 export default function HomePage() {
   const [firstName, ...surname] = DATA.name.split(" ");
+  const degree = DATA.education[0];
   const orderedSections = (Object.keys(sectionComponents) as Section[])
     .filter((key) => DATA.sections[key].enabled)
     .sort((a, b) => DATA.sections[a].order - DATA.sections[b].order);
@@ -66,6 +67,12 @@ export default function HomePage() {
         profile
       >
         <p className="hero-description">{DATA.description}</p>
+        <a className="hero-degree" href="#education">
+          <span>
+            B.Tech. in {degree.department} · Expected {degree.end}
+          </span>
+          <ArrowDown aria-hidden="true" className="size-3.5 shrink-0" />
+        </a>
         <div className="hero-actions">
           <a
             href={DATA.cvUrl}
@@ -75,6 +82,9 @@ export default function HomePage() {
             className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 gap-2 px-5 py-2 w-fit text-sm font-medium transition-colors shadow-sm"
           >
             View CV
+          </a>
+          <a className="research-link" href="#publications">
+            Explore research <ArrowDown aria-hidden="true" className="size-4" />
           </a>
           <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-3 sm:gap-x-5">
             {DATA.academicProfiles.map(({ name, url, icon: Icon }) => (
@@ -99,18 +109,13 @@ export default function HomePage() {
         </div>
       </SignalHero>
 
-      <div className="site-width flex flex-col gap-14 pt-12">
+      <div className="site-width flex flex-col gap-10 pt-7 md:gap-14 md:pt-10">
         <HandDemonstration home />
         {orderedSections.map((key) => {
           const section = DATA.sections[key];
           return (
-            <section key={key} id={key}>
+            <section key={key} id={key} data-home-section="">
               <h2 className="portfolio-heading">{section.heading}</h2>
-              {"text" in section && (
-                <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {section.text}
-                </p>
-              )}
               {sectionComponents[key]}
             </section>
           );

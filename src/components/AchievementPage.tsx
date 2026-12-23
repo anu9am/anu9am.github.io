@@ -1,5 +1,6 @@
 import { competitionCertificates } from "@/data/competitionCertificates";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import SectionNav from "@/components/detail/SectionNav";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Certificates from "@/components/detail/Certificates";
 import DetailPage from "@/components/detail/DetailPage";
 import SignalHero from "@/components/SignalHero";
@@ -54,7 +55,14 @@ export default function AchievementPage({ event }: { event: Achievement }) {
         </SignalHero>
       }
     >
-      <div className="grid gap-8 pt-2 lg:grid-cols-2 lg:gap-12">
+      <SectionNav
+        links={[
+          ["overview", "Overview"],
+          ["gallery", "Gallery"],
+          ["certificate", "Certificate"],
+        ]}
+      />
+      <div id="overview" className="grid gap-8 pt-2 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-6">
           {event.stories.map(({ heading, text }) => (
             <section key={heading}>
@@ -65,15 +73,14 @@ export default function AchievementPage({ event }: { event: Achievement }) {
           {project && (
             <div className="flex flex-wrap gap-x-6 border-t pt-3">
               <a className="research-link" href={project.href}>
-                {project.title} <ArrowUpRight aria-hidden="true" className="size-4" />
-              </a>
-              <a className="research-link" href="#certificate">
-                Certificate <ArrowUpRight aria-hidden="true" className="size-4" />
+                {project.title} <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
           )}
         </div>
-        <EventGallery event={event} />
+        <div id="gallery">
+          <EventGallery event={event} />
+        </div>
       </div>
       {event.project && <Certificates {...competitionCertificates[event.project]} />}
       {event.certificate && <Certificates layout="wide" pages={[event.certificate]} />}

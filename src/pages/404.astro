@@ -2,19 +2,32 @@
 export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import SignalHero from "@/components/SignalHero";
-import { Home } from "lucide-react";
+import { ArrowRight, Home } from "lucide-react";
 ---
 
 <Layout
-  title="404 - Page Not Found"
+  title="404 · Page not found"
   description="This page could not be found. Return to Anupam Chatterjee’s portfolio."
   canonicalPath="/404.html"
   noindex
 >
-  <SignalHero label="Error 404" title="Page Not Found">
-    <p class="hero-description">The page you're looking for doesn't exist or may have been moved.</p>
-    <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2 text-sm font-medium">
-      <Home aria-hidden="true" className="size-4" /> Go to Home
+  <SignalHero label="Error 404" title="Page not found">
+    <p class="hero-description">This address may have changed. Try one of the sections below or return to the homepage.</p>
+    <nav class="hero-actions" aria-label="Find a page">
+    <a href="/" class="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-2 text-sm font-medium">
+      <Home aria-hidden="true" className="size-4" /> Home
     </a>
+    {[
+      ["Experience", "work"],
+      ["Publications", "publications"],
+      ["Projects", "projects"],
+      ["Achievements", "hackathons"],
+      ["Education", "education"],
+    ].map(([label, id]) => (
+      <a class="research-link" href={"/#" + id}>
+        {label} <ArrowRight aria-hidden="true" className="size-4" />
+      </a>
+    ))}
+    </nav>
   </SignalHero>
 </Layout>

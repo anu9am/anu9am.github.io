@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { publicationGroups } from "@/data/publications";
 import type { projects } from "@/data/projects";
 import SectionBadge from "@/components/SectionBadge";
@@ -18,7 +18,7 @@ export default function RelatedResearch({ project }: { project: keyof typeof pro
             <p className="text-xs font-medium text-muted-foreground">{category}</p>
             <a href={"/#" + paper.id} className="research-link justify-between w-full py-2">
               {paper.title}
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <ArrowRight aria-hidden="true" className="size-4" />
             </a>
           </li>
         ))}

@@ -7,9 +7,9 @@ export const DATA = {
   name: "Anupam Chatterjee",
   location: "Delhi-NCR, India",
   description:
-    "I’m a Research Intern at EPFL’s CREATE Lab. I design feedback controllers for robots, from two-wheeled balancing platforms to a voice-controlled prosthetic hand.",
+    "I’m a Research Intern at EPFL’s CREATE Lab. I design feedback controllers for two-wheeled balancing robots and a voice-controlled prosthetic hand.",
   summary:
-    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specializing in robotics, embedded systems, and machine learning. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning. I also filed a patent application for a machine learning system that detects skin conditions.",
+    "I am an engineering student at Dr. A. P. J. Abdul Kalam Technical University specialising in robotics, embedded systems, and machine learning. I have pursued research internships at EPFL, IIT Madras, and IIT Bombay, working on everything from smart actuator control systems to autonomous navigation and bioimpedance signal conditioning. I also filed a patent application for a machine learning system that detects skin conditions.",
   academicProfiles: [
     { name: "ORCID", url: "https://orcid.org/0009-0005-5764-0505", icon: Icons.orcid },
     {
@@ -34,14 +34,12 @@ export const DATA = {
     projects: {
       order: 3,
       enabled: true,
-      heading: "Featured Robotics & Edge AI Projects",
-      text: "From self-balancing robots to FPGA-based maze solvers, here are some of the hardware and software systems I have built.",
+      heading: "Robotics & Edge AI Projects",
     },
     hackathons: {
       order: 4,
       enabled: true,
       heading: "Hackathons & Achievements",
-      text: "I’ve competed in robotics, renewable energy and medical device challenges.",
     },
     patent: { order: 5, enabled: true, heading: "Patent & Intellectual Property" },
     leadership: { order: 6, enabled: true, heading: "Leadership & Mentorship" },
@@ -64,21 +62,46 @@ export const DATA = {
     { name: "Bengali", label: "বাংলা", lang: "bn", proficiency: "Native or bilingual proficiency" },
   ],
   skills: [
-    { name: "ROS 2", icon: "/Icons/ros.svg" },
-    { name: "C / C++", icon: "/Icons/cplusplus.svg" },
-    { name: "Python", icon: "/Icons/python.svg" },
-    { name: "MATLAB", icon: "/Icons/matlab.svg" },
-    { name: "Verilog HDL", icon: "/Icons/verilog.svg" },
-    { name: "PyTorch", icon: "/Icons/pytorch.svg" },
-    { name: "OpenCV", icon: "/Icons/opencv.svg" },
-    { name: "Git & GitHub", icon: Icons.github },
-    { name: "Embedded Systems", icon: CircuitBoard },
-    { name: "Autodesk Fusion", icon: "/Icons/fusion.svg" },
-    { name: "LaTeX", icon: "/Icons/latex.svg" },
-    { name: "Adobe Photoshop", icon: "/Icons/adobe-photoshop.svg" },
-    { name: "Adobe Illustrator", icon: "/Icons/adobe-illustrator.svg" },
-    { name: "Adobe Premiere Pro", icon: "/Icons/adobe-premiere.svg" },
-    { name: "CorelDRAW", icon: "/Icons/coreldraw.svg" },
+    {
+      category: "Robotics & design",
+      items: [
+        { name: "ROS 2", icon: "/Icons/ros.svg" },
+        { name: "MATLAB", icon: "/Icons/matlab.svg" },
+        { name: "Autodesk Fusion", icon: "/Icons/fusion.svg" },
+      ],
+    },
+    {
+      category: "Embedded programming",
+      items: [
+        { name: "C / C++", icon: "/Icons/cplusplus.svg" },
+        { name: "Verilog HDL", icon: "/Icons/verilog.svg" },
+        { name: "Embedded Systems", icon: CircuitBoard },
+      ],
+    },
+    {
+      category: "Machine learning & vision",
+      items: [
+        { name: "Python", icon: "/Icons/python.svg" },
+        { name: "PyTorch", icon: "/Icons/pytorch.svg" },
+        { name: "OpenCV", icon: "/Icons/opencv.svg" },
+      ],
+    },
+    {
+      category: "Research & development",
+      items: [
+        { name: "Git & GitHub", icon: Icons.github },
+        { name: "LaTeX", icon: "/Icons/latex.svg" },
+      ],
+    },
+    {
+      category: "Creative tools",
+      items: [
+        { name: "Adobe Photoshop", icon: "/Icons/adobe-photoshop.svg" },
+        { name: "Adobe Illustrator", icon: "/Icons/adobe-illustrator.svg" },
+        { name: "Adobe Premiere Pro", icon: "/Icons/adobe-premiere.svg" },
+        { name: "CorelDRAW", icon: "/Icons/coreldraw.svg" },
+      ],
+    },
   ],
   contact: {
     email,
@@ -123,7 +146,7 @@ export const DATA = {
       searchUrl:
         "https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationStatus",
       applicationNumber: "202511061177",
-      date: "Filed in Jun 2025",
+      date: "Filed Jun 2025",
       logoUrl: "/Logos/Patent.svg",
     },
   ],
@@ -131,7 +154,7 @@ export const DATA = {
     {
       title: "Global Soft Robotics Day 2026 (IEEE RAS Technical Committee on Soft Robotics)",
       role: "Co-Lead, India Hub",
-      date: "20th November 2026",
+      date: "20 Nov 2026",
       location: "Delhi-NCR, India",
       description:
         "Co-led the India Hub at KIET Deemed to be University. I coordinated speakers, presentations by early-career researchers and national outreach with hubs in Switzerland, the USA, Mexico, Australia and Nigeria.",

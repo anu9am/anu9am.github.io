@@ -51,6 +51,7 @@ export default function RobotRun({ run }: { run: keyof typeof runs }) {
   const film = runs[run];
   return (
     <section
+      id={run === "simulation" ? "simulation" : "robot-run"}
       data-robot-run=""
       className="grid items-center gap-5 border-y py-7 lg:grid-cols-[1.6fr_1fr] lg:gap-9"
     >

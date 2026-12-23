@@ -25,7 +25,17 @@ if (header) {
   menu.addEventListener("toggle", () => {
     if (mobile.matches && !menu.open) closeMenu();
   });
-  mobile.addEventListener("change", closeMenu);
+  const tools = header.querySelector<HTMLElement>(".profile-tools")!;
+  const arrangeControls = () => {
+    // Match keyboard order to the visible position of the theme switch.
+    if (mobile.matches) menu.before(tools);
+    else sections.after(tools);
+  };
+  arrangeControls();
+  mobile.addEventListener("change", () => {
+    closeMenu();
+    arrangeControls();
+  });
 
   for (const branch of header.querySelectorAll<HTMLDetailsElement>(".nav-branch")) {
     branch.addEventListener("pointerenter", (event) => {
@@ -99,13 +109,46 @@ if (header && scrollTopButton) {
   measure();
   new ResizeObserver(measure).observe(header);
 
+  // Only homepage anchors have a location within this document. Detail pages
+  // receive their current page directly from the server.
+  const destinations = Array.from(
+    header.querySelectorAll<HTMLAnchorElement>(".nav-links a[href*='#']"),
+  )
+    .filter((link) => location.pathname === "/" && link.pathname === location.pathname)
+    .flatMap((link) => {
+      const section = document.getElementById(link.hash.slice(1));
+      return section?.matches("[data-home-section], footer") ? [{ link, section }] : [];
+    });
+  let current: HTMLAnchorElement | undefined;
+  const highlightSection = () => {
+    if (!destinations.length) return;
+    const boundary = header.offsetHeight + Math.min(120, innerHeight * 0.2);
+    let closest = -Infinity;
+    let active: HTMLAnchorElement | undefined;
+    for (const { section, link } of destinations) {
+      const top = section.getBoundingClientRect().top;
+      const atEnd =
+        section.id === "contact" &&
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd || (top <= boundary && top > closest)) {
+        active = link;
+        closest = top;
+      }
+    }
+    if (active === current) return;
+    current?.removeAttribute("aria-current");
+    current = active;
+    current?.setAttribute("aria-current", "location");
+  };
   const onScroll = () => {
+    highlightSection();
     header.toggleAttribute("data-scrolled", window.scrollY > 60);
     scrollTopButton.hidden = window.scrollY < 300;
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pageshow", onScroll);
+  window.addEventListener("resize", highlightSection);
 
   scrollTopButton.addEventListener("click", () => {
     header.querySelector<HTMLElement>(".profile-brand")?.focus({ preventScroll: true });

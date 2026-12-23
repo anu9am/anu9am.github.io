@@ -11,6 +11,12 @@ export default function DermaScanPage() {
   const event = achievementDetails["medha-2024"];
   return (
     <CaseStudy
+      sections={[
+        ["in-a-nutshell", "Overview"],
+        ["project-details", "Image processing"],
+        ["tech-stack", "Tools"],
+        ["certificate", "Certificate"],
+      ]}
       project={projects.DermaScan}
       image="/Photos/Projects/DermaScan/DP_DermaScan.png"
       related={{ title: event.menuTitle + " at IIT Bombay", href: achievementHref("medha-2024") }}

@@ -24,6 +24,13 @@ export default function eYantraInternshipPage() {
 
   return (
     <CaseStudy
+      sections={[
+        ["about", "Overview"],
+        ["project", "Trials"],
+        ["photos", "Lab photos"],
+        ["certificate", "Certificate"],
+        ["reference", "References"],
+      ]}
       work={work}
       related={projects.AutonomousSBR}
       facts={[

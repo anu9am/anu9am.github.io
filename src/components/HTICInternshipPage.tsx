@@ -9,6 +9,13 @@ export default function HTICInternshipPage() {
   const work = internships.HTICInternship;
   return (
     <CaseStudy
+      sections={[
+        ["about", "Overview"],
+        ["project", "Measurements"],
+        ["tech-stack", "Tools"],
+        ["certificate", "Certificate"],
+        ["reference", "References"],
+      ]}
       work={work}
       facts={[
         ["Role", work.title],
@@ -32,7 +39,7 @@ export default function HTICInternshipPage() {
         steps={[
           [
             "Setting the input range",
-            "I configured the MAX30009 analog front end, adjusted the programmable gain and calibrated the offset before comparing recordings.",
+            "I configured the MAX30009 analogue front end, adjusted the programmable gain and calibrated the offset before comparing recordings.",
           ],
           [
             "Filtering the waveform",
@@ -61,16 +68,13 @@ export default function HTICInternshipPage() {
           </ol>
         </aside>
       </StudySteps>
-      <section
-        id="photos"
-        className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground"
-      >
+      <section id="photos" className="border-l-2 pl-4 text-sm text-muted-foreground">
         <p>The signal analysis demo and photos from ACT Lab will be added soon.</p>
       </section>
       <TechStack
         technologies={[
           "MAX30009 AFE",
-          "Analog Circuits",
+          "Analogue Circuits",
           "Signal Processing",
           "MATLAB",
           "Python",

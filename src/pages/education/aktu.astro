@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, ArrowLeft, ChevronDown } from "lucide-react";
+import SectionNav from "@/components/detail/SectionNav";
 import Layout from "@/layouts/Layout.astro";
 import SignalHero from "@/components/SignalHero";
 import { DATA } from "@/data/resume";
@@ -27,14 +28,15 @@ const certificates = [
 ];
 ---
 
-<Layout title="B.Tech. in Electronics and Communication Engineering | AKTU" description={degree.degree + " in " + degree.department + " at " + degree.college + ", Ghaziabad. Coursework and e-Yantra certificates."}>
+<Layout title="B.Tech. in Electronics and Communication Engineering at AKTU" description={degree.degree + " in " + degree.department + " at " + degree.college + ", Ghaziabad. Coursework and e-Yantra certificates."}>
   <SignalHero label="Education / Bachelor of Technology" title={degree.department} image={degree.logoUrl} institution>
     <p class="text-xl font-bold">{degree.college}, Ghaziabad</p>
     <p class="mt-1 text-muted-foreground"><span class="hidden md:inline">Affiliated with </span>{degree.school}</p>
     <p class="portfolio-date mt-3">{degree.start} &ndash; {degree.end} (expected)</p>
   </SignalHero>
-  <div class="site-width space-y-12 pt-9">
-    <section>
+  <div class="site-width space-y-8 pt-6">
+    <SectionNav links={[["coursework", "Coursework"], ["certificates", "MOOC certificates"]]} />
+    <section id="coursework">
       <h2 class="text-2xl font-semibold">Selected coursework</h2>
       <div class="mt-5 divide-y border-y">
         {years.map((terms, i) => (
@@ -58,7 +60,7 @@ const certificates = [
         ))}
       </div>
     </section>
-    <section>
+    <section id="certificates">
       <h2 class="text-2xl font-semibold">e-Yantra MOOC certificates</h2>
       <ul class="mt-5 divide-y border-y">
         {certificates.map(({title, href}) => (

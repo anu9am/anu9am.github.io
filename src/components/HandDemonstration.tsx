@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play, Square } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, Square } from "lucide-react";
 import { projects } from "@/data/projects";
 
 const hand = projects.OpenParametricHand;
@@ -7,7 +7,7 @@ const feature =
 
 export default function HandDemonstration({ home = false }: { home?: boolean }) {
   return (
-    <figure className={home ? "mx-auto w-full max-w-[703px]" : "w-full"} data-hand-demo="">
+    <figure className={home ? "hand-feature" : "w-full"} data-hand-demo="">
       <div className="relative overflow-hidden rounded-xl border bg-muted">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcSet={hand.image} />
@@ -37,11 +37,19 @@ export default function HandDemonstration({ home = false }: { home?: boolean }) 
         </button>
       </div>
       {home ? (
-        <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
-          <a className="research-link" href={hand.href}>
-            {hand.title} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </a>
-          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
+        <figcaption>
+          <div className="hand-description">
+            <p className="portfolio-date">Research demonstration</p>
+            <h2 className="portfolio-heading mt-2">{hand.title}</h2>
+            <p className="mt-3 max-w-[46ch] text-pretty leading-relaxed text-muted-foreground">
+              A voice command selects a grasp. My controller adjusts five motors to pull the tendons
+              that bend the fingers of this 3D-printed hand.
+            </p>
+            <a className="research-link mt-3" href={hand.href}>
+              Explore the project <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <span className="hand-credit">
             CREATE Lab, <img src="/Logos/EPFL-wordmark.svg" alt="EPFL" width="47" height="14" />
           </span>
         </figcaption>

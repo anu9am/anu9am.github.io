@@ -12,7 +12,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import SectionBadge from "@/components/SectionBadge";
 
 const technologyIcons = {
-  "Analog Circuits": CircuitBoard,
+  "Analogue Circuits": CircuitBoard,
   "Autodesk Fusion": "/Icons/fusion.svg",
   "C++": "/Icons/cplusplus.svg",
   "C/C++": "/Icons/cplusplus.svg",

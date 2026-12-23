@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 interface Props {
   title: string;
   href: string;
@@ -29,7 +29,9 @@ export function ProjectCard({
   className,
 }: Props) {
   return (
-    <article className={cn("relative flex flex-col gap-4 py-7 md:flex-row md:gap-6", className)}>
+    <article
+      className={cn("group relative flex flex-col gap-4 py-6 md:flex-row md:gap-6", className)}
+    >
       {video ? (
         <video
           src={video}
@@ -50,10 +52,10 @@ export function ProjectCard({
           <h3 className="entry-title">
             <a
               href={href}
-              className="project-link flex items-center gap-1 hover:underline underline-offset-4"
+              className="project-link flex items-center gap-1 group-hover:underline underline-offset-4"
             >
               {title}
-              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </a>
           </h3>
           <p className="portfolio-date shrink-0">{dates}</p>

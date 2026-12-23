@@ -11,6 +11,12 @@ export default function FastLFRPage() {
   const event = achievementDetails["technoxian"];
   return (
     <CaseStudy
+      sections={[
+        ["in-a-nutshell", "Overview"],
+        ["project-details", "Steering"],
+        ["tech-stack", "Tools"],
+        ["certificate", "Certificate"],
+      ]}
       project={projects.FastLFR}
       image="/Photos/Projects/LineFollower/DP_LineFollowerRobot.png"
       related={{ title: event.title + " (AICRA)", href: achievementHref("technoxian") }}
@@ -41,7 +47,7 @@ export default function FastLFRPage() {
         steps={[
           [
             "Sample the line",
-            "I used the STM32 analog-to-digital converter to sample the Pololu QTRX-16MD array. Direct memory access moved the readings into memory for processing in embedded C.",
+            "I used the STM32 analogue-to-digital converter to sample the Pololu QTRX-16MD array. Direct memory access moved the readings into memory for processing in embedded C.",
           ],
           [
             "Correct the heading",
