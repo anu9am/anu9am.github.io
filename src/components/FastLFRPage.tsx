@@ -1,3 +1,4 @@
+import { competitionCertificates } from "@/data/competitionCertificates";
 import { achievementHref } from "@/data/achievements";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
@@ -106,15 +107,7 @@ export default function FastLFRPage() {
         </div>
       </section>
 
-      <Certificates
-        layout="wide"
-        pages={[
-          {
-            src: "/Photos/Projects/LineFollower/Certificate_Technoxian.png",
-            alt: "Technoxian Certificate",
-          },
-        ]}
-      />
+      <Certificates {...competitionCertificates.FastLFR} />
     </DetailPage>
   );
 }

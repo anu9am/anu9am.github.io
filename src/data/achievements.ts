@@ -1,3 +1,4 @@
+import type { CompetitionProject } from "@/data/competitionCertificates";
 import { projects } from "@/data/projects";
 
 interface Overview {
@@ -13,16 +14,15 @@ interface Overview {
 interface Photo {
   src: string;
   alt: string;
-  portrait?: boolean;
+  aspect?: "portrait" | "square";
   contain?: boolean;
 }
 
 export interface Achievement extends Overview {
-  project?: keyof typeof projects;
+  project?: CompetitionProject;
   certificate?: Photo;
   stories: { heading: string; text: string }[];
   photos: [Photo, ...Photo[]];
-  source?: string;
 }
 
 export const eYantra = {
@@ -95,7 +95,6 @@ export const seasons = {
         alt: "Receiving our certificates on stage at the grand finale",
       },
     ],
-    source: "https://okayarpita.github.io/achievements/e-yantra/2024-25/",
   },
   "2025-26": {
     ...eYantra,
@@ -106,6 +105,7 @@ export const seasons = {
     description:
       "An FPGA-controlled robot that navigated a warehouse maze and collected environmental readings at marked stops.",
     project: "MazeSolverBot",
+    thumbnail: "/Photos/Competitions/Maze-Anupam.png",
     arena: {
       src: "/Photos/Competitions/Maze-Arena.png",
       alt: "Warehouse maze showing the entry and exit and nine numbered measuring positions at dead ends",
@@ -142,11 +142,16 @@ export const seasons = {
     photos: [
       {
         src: "/Photos/Competitions/Maze-Testing.jpg",
+        aspect: "square",
         alt: "Arpita testing the robot in our warehouse maze",
       },
-      { src: "/Photos/Competitions/Maze-Kit.jpg", alt: "The DE0-Nano kit for the hardware round" },
       {
-        src: "/Photos/Competitions/eYantra-Maze.jpg",
+        src: "/Photos/Projects/MazeSolver/DE0NanoFPGA.png",
+        aspect: "square",
+        alt: "The DE0-Nano kit for the hardware round",
+      },
+      {
+        src: "/Photos/Competitions/Maze-Workbench.jpg",
         alt: "Assembling the Maze Solver Bot at the workbench",
       },
       {
@@ -154,18 +159,22 @@ export const seasons = {
         alt: "The completed robot with its onboard sensors",
       },
     ],
-    source: "https://okayarpita.github.io/achievements/e-yantra/2025-26/",
   },
 } satisfies Record<string, Season>;
 
 interface Season extends Achievement {
-  project: keyof typeof projects;
+  thumbnail?: string;
+  project: CompetitionProject;
   arena: Photo & { caption: string };
   official: { label: string; href: string };
   theme: { label: string; href: string };
   facts: [string, string][];
   brief: string;
   rules: string;
+}
+
+export function seasonThumbnail(season: Season) {
+  return season.thumbnail ?? season.photos[0].src;
 }
 
 export type SeasonId = keyof typeof seasons;
@@ -213,7 +222,6 @@ export const achievementDetails: Record<string, Achievement> = {
         alt: "The winning teams with our hosts at HMEL",
       },
     ],
-    source: "https://okayarpita.github.io/achievements/hmel/",
   },
   technoxian: {
     title: "TechnoXian World Robotics Championship",
@@ -251,15 +259,14 @@ export const achievementDetails: Record<string, Achievement> = {
       {
         src: "/Photos/Competitions/Technoxian-Practice.jpg",
         alt: "Our homemade practice track",
-        portrait: true,
+        aspect: "portrait",
       },
       {
         src: "/Photos/Competitions/Technoxian-Track.jpg",
         alt: "The Fastest Line Follower course at the championship",
-        portrait: true,
+        aspect: "portrait",
       },
     ],
-    source: "https://okayarpita.github.io/achievements/technoxian/",
   },
   "medha-2024": {
     title: "Medical Device Hackathon",

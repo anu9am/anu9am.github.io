@@ -51,7 +51,7 @@ To add a project or internship, create a data entry, a page component, and a mat
 
 ## Competition media and technology marks
 
-The season pages and the TechnoXian and HMEL galleries use selected photos from Arpita Kumari’s [Balancing Builder](https://okayarpita.github.io/achievements/e-yantra/2024-25/), [Maze Solver](https://okayarpita.github.io/achievements/e-yantra/2025-26/), [TechnoXian](https://okayarpita.github.io/achievements/technoxian/) and [HMEL](https://okayarpita.github.io/achievements/hmel/) reports. The photos are served locally from `public/Photos/Competitions/`.
+Competition galleries use local images from `public/Photos/Competitions/` and the corresponding project folders.
 
 The two arena diagrams and CoppeliaSim preview come from the IIT Bombay e-Yantra task guides (Balancing Builder theme run and Task 2A, MazeSolver Bot theme description). See the [2024–25 finale](https://eyrc24.e-yantra.org/finale#bb) and [2025–26 themes](https://eyrc25.e-yantra.org/eyrc-themes). The season pages and robot projects share the original recordings. Update chapter times in `src/components/detail/RobotRun.tsx` if a recording changes. The Maze Solver log example is from the final seconds of the Task 6 video.
 

@@ -1,3 +1,4 @@
+import { competitionCertificates } from "@/data/competitionCertificates";
 import { achievementHref } from "@/data/achievements";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
@@ -114,19 +115,7 @@ export default function DermaScanPage() {
         </div>
       </section>
 
-      <Certificates
-        layout="full"
-        pages={[
-          {
-            src: "/Photos/Projects/DermaScan/MEDHA_Certificate1.png",
-            alt: "MEDHA Certificate Page 1",
-          },
-          {
-            src: "/Photos/Projects/DermaScan/MEDHA_Certificate2.png",
-            alt: "MEDHA Certificate Page 2",
-          },
-        ]}
-      />
+      <Certificates {...competitionCertificates.DermaScan} />
     </DetailPage>
   );
 }

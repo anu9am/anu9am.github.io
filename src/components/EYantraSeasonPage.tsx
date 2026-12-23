@@ -1,3 +1,6 @@
+import Certificates from "@/components/detail/Certificates";
+import EYantraTeam from "@/components/detail/EYantraTeam";
+import { competitionCertificates } from "@/data/competitionCertificates";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { EventGallery } from "@/components/AchievementPage";
 import DetailPage from "@/components/detail/DetailPage";
@@ -23,7 +26,7 @@ export default function EYantraSeasonPage({ year }: { year: SeasonId }) {
             <a className="research-link" href={project.href}>
               Explore the robot <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
-            <a className="research-link" href={project.href + "#certificate"}>
+            <a className="research-link" href="#certificate">
               Certificate <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           </div>
@@ -87,6 +90,8 @@ export default function EYantraSeasonPage({ year }: { year: SeasonId }) {
           <EventGallery event={event} />
         </div>
       </section>
+      <Certificates {...competitionCertificates[event.project]} />
+      <EYantraTeam />
       <div className="flex flex-wrap items-center justify-between gap-x-5 border-t pt-4">
         <a className="research-link" href={achievementHref("e-yantra")}>
           <ArrowLeft aria-hidden="true" className="size-4" />

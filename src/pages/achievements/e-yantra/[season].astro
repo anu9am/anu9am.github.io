@@ -1,7 +1,7 @@
 ---
 import EYantraSeasonPage from "@/components/EYantraSeasonPage";
 import GalleryDialog from "@/components/GalleryDialog.astro";
-import { seasons, type SeasonId } from "@/data/achievements";
+import { seasons, seasonThumbnail, type SeasonId } from "@/data/achievements";
 import Layout from "@/layouts/Layout.astro";
 
 export const prerender = true;
@@ -21,7 +21,7 @@ const { season } = Astro.props;
 const event = seasons[season];
 ---
 
-<Layout title={event.menuTitle + " · " + event.title} description={event.description} image={event.photos[0].src}>
+<Layout title={event.menuTitle + " · " + event.title} description={event.description} image={seasonThumbnail(event)}>
   <EYantraSeasonPage year={season} />
   <GalleryDialog />
 </Layout>

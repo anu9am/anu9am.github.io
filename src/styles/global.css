@@ -589,7 +589,14 @@ html {
   text-wrap: balance;
 }
 .detail-hero .hero-portrait { width: clamp(140px, 18vw, 240px); }
-.detail-hero .hero-institution { width: clamp(164px, 21vw, 280px); }
+.detail-hero .hero-institution {
+  flex: none;
+  width: clamp(164px, 21vw, 280px);
+  color-scheme: light;
+  height: auto;
+  object-fit: contain;
+}
+.dark .detail-hero .hero-institution { color-scheme: dark; }
 
 @media (max-width: 42rem) {
   /* The stacked portrait and actions put the title above the hero's midpoint. */

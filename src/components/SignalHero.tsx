@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 
+function heroImage(src: string, institution: boolean) {
+  if (!institution) return { src, width: 400, height: 400 };
+  if (src === "/Logos/EPFL.svg") {
+    return { src: "/Logos/EPFL-wordmark.svg", width: 372, height: 110 };
+  }
+  return { src: src.replace("/Logos/", "/institution-logos/"), width: 512, height: 512 };
+}
+
 interface Props {
   label: string | readonly string[];
   title: ReactNode;
@@ -36,10 +44,8 @@ export default function SignalHero({
           <h1 className="signal-title">{title}</h1>
           {image && (
             <img
-              className={institution ? "hero-portrait hero-institution" : "hero-portrait"}
-              src={image}
-              width="400"
-              height="400"
+              className={institution ? "hero-institution" : "hero-portrait"}
+              {...heroImage(image, institution)}
               alt={alt}
             />
           )}

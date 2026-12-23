@@ -1,3 +1,4 @@
+import { competitionCertificates } from "@/data/competitionCertificates";
 import DetailPage from "@/components/detail/DetailPage";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
@@ -162,20 +163,7 @@ export default function BalancingBuilderBotPage() {
           },
         ]}
       />
-      <Certificates
-        layout="compact"
-        zoomable
-        pages={[
-          {
-            src: "/Photos/Projects/BalancingBuilder/eYRC24_Certificate_1.png",
-            alt: "e-Yantra 2024-25 certificate for Anupam Chatterjee",
-          },
-          {
-            src: "/Photos/Projects/BalancingBuilder/eYRC24_Certificate_2.png",
-            alt: "Theme description and certificate level",
-          },
-        ]}
-      />
+      <Certificates {...competitionCertificates.BalancingBuilderBot} />
 
       <EYantraTeam />
     </DetailPage>

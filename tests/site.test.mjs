@@ -142,10 +142,67 @@ test("the two e-Yantra cards lead to the correct seasons and project certificate
   assert.deepEqual(links, ["/achievements/e-yantra/2024-25", "/achievements/e-yantra/2025-26"]);
   for (const [i, project] of ["BalancingBuilderBot", "MazeSolverBot"].entries()) {
     const season = pages.get(links[i].slice(1) + "/index.html");
-    assert.ok(season.some(({ attrs }) => attrs.href === "/" + project + "#certificate"));
+    assert.ok(season.some(({ attrs }) => attrs.href === "#certificate"));
     assert.ok(season.some(({ attrs }) => "data-gallery" in attrs));
     assert.ok(pages.get(project + "/index.html").some(({ attrs }) => attrs.href === links[i]));
   }
+});
+
+test("the Maze Solver card and gallery use their own photos", () => {
+  const base = "achievements/e-yantra/";
+  const cards = pages.get(base + "index.html").find(({ attrs }) => "data-seasons" in attrs);
+  const card = [...elements(cards.node)].find(
+    ({ attrs }) => attrs.href === "/achievements/e-yantra/2025-26",
+  );
+  assert.ok(
+    [...elements(card.node)].some(
+      ({ attrs }) => attrs.src === "/Photos/Competitions/Maze-Anupam.png",
+    ),
+  );
+  const season = pages.get(base + "2025-26/index.html");
+  for (const [src, alt] of [
+    ["/Photos/Projects/MazeSolver/DE0NanoFPGA.png", "The DE0-Nano kit for the hardware round"],
+    ["/Photos/Competitions/Maze-Workbench.jpg", "Assembling the Maze Solver Bot at the workbench"],
+  ]) {
+    assert.ok(season.some(({ attrs }) => attrs.src === src && attrs.alt === alt));
+  }
+});
+
+test("competition pages show the same certificates and team members as their projects", () => {
+  for (const [slug, project] of [
+    ["e-yantra/2024-25", "BalancingBuilderBot"],
+    ["e-yantra/2025-26", "MazeSolverBot"],
+    ["technoxian", "FastLFR"],
+    ["medha-2024", "DermaScan"],
+  ]) {
+    const event = pages.get("achievements/" + slug + "/index.html");
+    const build = pages.get(project + "/index.html");
+    const sections = slug.startsWith("e-yantra/") ? ["certificate", "team"] : ["certificate"];
+    for (const id of sections) {
+      const images = (page) => {
+        const section = page.find(({ attrs }) => attrs.id === id);
+        assert.ok(section, slug + " #" + id);
+        return [...elements(section.node)]
+          .filter(({ tag }) => tag === "img")
+          .map(({ attrs }) => attrs.src);
+      };
+      assert.deepEqual(images(event), images(build));
+    }
+  }
+});
+
+test("detail heroes use unframed SVG marks and preserve the homepage badges", () => {
+  for (const [path, page] of pages) {
+    if (!path.startsWith("achievements/") && !path.endsWith("Internship/index.html")) continue;
+    const logo = page.find(({ attrs }) => attrs.class === "hero-institution");
+    assert.ok(logo, path);
+    assert.match(logo.attrs.src, /^\/(institution-logos\/\w+|Logos\/EPFL-wordmark)\.svg$/);
+    const svg = readFileSync("dist" + logo.attrs.src, "utf8");
+    assert.doesNotMatch(svg, /<rect[^>]*width="512"[^>]*height="512"/);
+  }
+  const home = pages.get("index.html");
+  assert.ok(home.some(({ attrs }) => attrs.src === "/Logos/EPFL.svg"));
+  assert.ok(!home.some(({ attrs }) => attrs.src?.startsWith("/institution-logos/")));
 });
 
 test("e-Yantra seasons show the arena, official source and matching project run", () => {
