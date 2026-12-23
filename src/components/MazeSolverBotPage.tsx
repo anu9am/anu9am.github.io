@@ -1,10 +1,10 @@
 import { competitionCertificates } from "@/data/competitionCertificates";
-import DetailPage from "@/components/detail/DetailPage";
+import CaseStudy from "@/components/detail/CaseStudy";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
 import HardwareStack from "@/components/detail/HardwareStack";
 import EYantraTeam from "@/components/detail/EYantraTeam";
-import EYantraHero from "@/components/detail/EYantraHero";
+import { seasons, seasonHref } from "@/data/achievements";
 import Certificates from "@/components/detail/Certificates";
 import RobotFigures from "@/components/detail/RobotFigures";
 import RobotRun from "@/components/detail/RobotRun";
@@ -12,15 +12,18 @@ import RobotRun from "@/components/detail/RobotRun";
 const folder = "/Photos/Projects/MazeSolver/";
 
 export default function MazeSolverBotPage() {
+  const season = "2025-26";
   return (
-    <DetailPage
-      hero={
-        <EYantraHero
-          title={projects.MazeSolverBot.title}
-          image={folder + "DP_MazeSolverBot.png"}
-          season="2025-26"
-        />
-      }
+    <CaseStudy
+      project={projects.MazeSolverBot}
+      image={folder + "DP_MazeSolverBot.png"}
+      related={{ title: seasons[season].menuTitle + " at IIT Bombay", href: seasonHref(season) }}
+      facts={[
+        ["Controller", "Cyclone IV FPGA"],
+        ["Navigation", "Wall following"],
+        ["Measurements", "Soil and air"],
+        ["Theme result", seasons[season].win],
+      ]}
     >
       <section id="in-a-nutshell">
         <h2 className="text-2xl font-semibold">Navigation and sensing on one FPGA</h2>
@@ -179,6 +182,6 @@ export default function MazeSolverBotPage() {
       <Certificates {...competitionCertificates.MazeSolverBot} />
 
       <EYantraTeam />
-    </DetailPage>
+    </CaseStudy>
   );
 }

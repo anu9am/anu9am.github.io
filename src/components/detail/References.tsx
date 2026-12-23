@@ -9,21 +9,21 @@ export default function References({
   return (
     <section id="reference">
       <SectionBadge label={people.length === 1 ? "Reference" : "References"} />
-      <div className="flex flex-col gap-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {people.map(({ name, role, photo, email }) => (
           <BlurFade key={email}>
-            <div className="flex items-start md:items-center gap-4 w-full text-left py-4">
+            <div className="flex items-start md:items-center gap-4 w-full text-left">
               <img
                 src={photo}
                 alt=""
-                className="size-16 md:size-20 p-1 border rounded-xl shadow ring-4 ring-border overflow-hidden object-contain flex-none bg-muted"
+                className="size-16 md:size-20 rounded-xl object-cover flex-none"
               />
               <div className="flex-1 min-w-0 gap-1 flex flex-col">
                 <div className="font-semibold text-lg leading-none">{name}</div>
                 <div className="font-sans text-sm font-medium text-foreground">{role}</div>
                 <a
                   href={"mailto:" + email}
-                  className="font-sans text-sm italic text-primary hover:underline mt-1 break-all w-fit"
+                  className="font-sans text-sm text-primary underline underline-offset-4 mt-1 max-w-full w-fit"
                 >
                   {email}
                 </a>

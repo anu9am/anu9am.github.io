@@ -1,15 +1,15 @@
-import HandDemonstration from "@/components/HandDemonstration";
-import DetailPage from "@/components/detail/DetailPage";
+import CaseStudy from "@/components/detail/CaseStudy";
+import StudySteps from "@/components/detail/StudySteps";
 import { internships } from "@/data/internships";
 import TechStack from "@/components/detail/TechStack";
 import References from "@/components/detail/References";
-import InternshipHero from "@/components/detail/InternshipHero";
 import Certificates from "@/components/detail/Certificates";
-import SectionBadge from "@/components/SectionBadge";
-import PhotoGallery from "@/components/PhotoGallery";
-import BlurFade from "@/components/magicui/blur-fade";
+import { projects } from "@/data/projects";
+import RobotFigures from "@/components/detail/RobotFigures";
+import HandDemonstration from "@/components/HandDemonstration";
 
 export default function CREATEInternshipPage() {
+  const work = internships.CREATEInternship;
   const photos = [
     { src: "/Photos/CREATE_Lab/The_OPH.png", alt: "Open Parametric Hand with a motorized forearm" },
     {
@@ -23,50 +23,49 @@ export default function CREATEInternshipPage() {
   ];
 
   return (
-    <DetailPage hero={<InternshipHero work={internships.CREATEInternship} />}>
+    <CaseStudy
+      work={work}
+      related={projects.OpenParametricHand}
+      facts={[
+        ["Role", work.title],
+        ["Supervisor", work.supervisor],
+        ["Research area", "Prosthetic hands"],
+        ["Control", "Tendon actuation"],
+      ]}
+    >
       <section id="about">
-        <SectionBadge label="About the Internship" />
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-            <p>
-              I am working as a Research Intern at CREATE Lab, EPFL (École Polytechnique Fédérale de
-              Lausanne) under the supervision of Prof. Josie Hughes. I developed the control and
-              actuation system for the Open Parametric Hand (OPH). We completed the hardware build
-              in July 2026 and continue to collaborate on our manuscript submitted to IEEE RoboSoft
-              2027.
-            </p>
-          </div>
-        </BlurFade>
+        <h2 className="text-2xl font-semibold">Motorising the Open Parametric Hand</h2>
+        <p className="mt-3 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground">
+          The original hand closes when a person pulls its tendons. At CREATE Lab I developed a way
+          to pull those same tendons with motors, so a spoken command could move several fingers
+          together. We completed the hardware in July 2026 and continue to collaborate on the
+          manuscript submitted to IEEE RoboSoft 2027.
+        </p>
       </section>
-
-      <section id="project">
-        <SectionBadge label="The Project" />
-        <div className="flex flex-col gap-6">
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <p>
-                The Voice-Controlled Open Parametric Hand is a compact, lightweight, tendon-driven
-                bionic hand designed to replicate the anatomical structure and movement of the human
-                hand. Unlike the manually operated OPH platform, this project aimed to create a
-                fully motorized version using five micro metal gear motors with integrated voice
-                control, enabling users to perform multiple grasping patterns and gestures through a
-                single input source. By combining biomimetic tendon routing, intelligent actuation,
-                and voice-based interaction, the project explores an accessible, high-performance
-                alternative to conventional body-powered and EMG-controlled prosthetic hands. The
-                OPH platform is highly customizable, lightweight, and intended for advanced
-                prosthetic and robotic manipulation applications.
-              </p>
-            </div>
-          </BlurFade>
-          <HandDemonstration />
-        </div>
-      </section>
-
+      <StudySteps
+        id="project"
+        title="From a voice command to a grasp"
+        steps={[
+          [
+            "Fitting the motors",
+            "I integrated five small metal gear motors into the printed hand. The layout had to leave space for the tendons to travel as the fingers curled.",
+          ],
+          [
+            "Coordinating the fingers",
+            "I connected the speech recognition module to a Teensy 4.1 and mapped commands to grasp patterns. The controller used feedback to adjust how far each motor pulled.",
+          ],
+          [
+            "Testing the grip",
+            "We hung a weight from a strap held by the hand. I used load tests to tune the response of the motors as the fingers took up the load.",
+          ],
+        ]}
+      >
+        <HandDemonstration />
+      </StudySteps>
       <section id="photos">
-        <SectionBadge label="Photos" />
-        <PhotoGallery photos={photos} layout="photos" />
+        <h2 className="text-2xl font-semibold">Hardware and load testing</h2>
+        <RobotFigures figures={photos} />
       </section>
-
       <TechStack
         technologies={[
           "PID Control",
@@ -79,6 +78,7 @@ export default function CREATEInternshipPage() {
       />
 
       <Certificates
+        zoomable
         pages={[
           {
             src: "/Photos/CREATE_Lab/Internship_Certificate_CREATE.png",
@@ -103,6 +103,6 @@ export default function CREATEInternshipPage() {
           },
         ]}
       />
-    </DetailPage>
+    </CaseStudy>
   );
 }

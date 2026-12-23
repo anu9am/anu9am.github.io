@@ -1,10 +1,10 @@
 import { competitionCertificates } from "@/data/competitionCertificates";
-import DetailPage from "@/components/detail/DetailPage";
+import CaseStudy from "@/components/detail/CaseStudy";
 import { projects } from "@/data/projects";
 import TechStack from "@/components/detail/TechStack";
 import HardwareStack from "@/components/detail/HardwareStack";
 import EYantraTeam from "@/components/detail/EYantraTeam";
-import EYantraHero from "@/components/detail/EYantraHero";
+import { seasons, seasonHref } from "@/data/achievements";
 import Certificates from "@/components/detail/Certificates";
 import RobotFigures from "@/components/detail/RobotFigures";
 import RobotRun from "@/components/detail/RobotRun";
@@ -12,15 +12,18 @@ import RobotRun from "@/components/detail/RobotRun";
 const folder = "/Photos/Projects/BalancingBuilder/";
 
 export default function BalancingBuilderBotPage() {
+  const season = "2024-25";
   return (
-    <DetailPage
-      hero={
-        <EYantraHero
-          title={projects.BalancingBuilderBot.title}
-          image={folder + "DP_BalancingBuilderBot.png"}
-          season="2024-25"
-        />
-      }
+    <CaseStudy
+      project={projects.BalancingBuilderBot}
+      image={folder + "DP_BalancingBuilderBot.png"}
+      related={{ title: seasons[season].menuTitle + " at IIT Bombay", href: seasonHref(season) }}
+      facts={[
+        ["Controller", "Arduino Nano"],
+        ["Motion", "Two-wheel balance"],
+        ["Operator link", "Bluetooth"],
+        ["Theme result", seasons[season].win],
+      ]}
     >
       <section id="in-a-nutshell">
         <h2 className="text-2xl font-semibold">Keeping the wheels under a moving load</h2>
@@ -166,6 +169,6 @@ export default function BalancingBuilderBotPage() {
       <Certificates {...competitionCertificates.BalancingBuilderBot} />
 
       <EYantraTeam />
-    </DetailPage>
+    </CaseStudy>
   );
 }

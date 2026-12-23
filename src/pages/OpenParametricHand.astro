@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "@/layouts/Layout.astro";
 import { projects } from "@/data/projects";
 import OpenParametricHandPage from "@/components/OpenParametricHandPage";
@@ -10,4 +11,5 @@ import OpenParametricHandPage from "@/components/OpenParametricHandPage";
   description="A voice-controlled prosthetic hand with five motors, tendon-driven fingers and closed-loop control, developed with EPFL’s CREATE Lab."
 >
   <OpenParametricHandPage />
+  <GalleryDialog />
 </Layout>

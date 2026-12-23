@@ -32,9 +32,14 @@ const sectionComponents: Record<Section, ReactNode> = {
   skills: <SkillsSection />,
   languages: (
     <dl className="mt-5 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
-      {DATA.languages.map(({ name, proficiency }) => (
+      {DATA.languages.map(({ name, label, lang, proficiency }) => (
         <div key={name} className="py-5 md:px-6 md:first:pl-0 md:last:pr-0">
-          <dt className="text-lg font-semibold">{name}</dt>
+          <dt className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
+            {name}
+            <span lang={lang} className="text-base font-normal text-muted-foreground">
+              {label}
+            </span>
+          </dt>
           <dd className="mt-1 text-sm text-muted-foreground">{proficiency}</dd>
         </div>
       ))}
@@ -69,7 +74,7 @@ export default function HomePage() {
             title="Open CV as a PDF in a new tab"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 gap-2 px-5 py-2 w-fit text-sm font-medium transition-colors shadow-sm"
           >
-            View CV <ArrowUpRight aria-hidden="true" className="size-4" />
+            View CV
           </a>
           <nav aria-label="Academic profiles" className="flex flex-wrap gap-x-3 sm:gap-x-5">
             {DATA.academicProfiles.map(({ name, url, icon: Icon }) => (

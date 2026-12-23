@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "@/layouts/Layout.astro";
 import { projects } from "@/data/projects";
 import AutonomousSBRPage from "@/components/AutonomousSBRPage";
@@ -10,4 +11,5 @@ import AutonomousSBRPage from "@/components/AutonomousSBRPage";
   description="A two-wheeled robot combines ArUco vision, optical and magnetic line tracking, and LQR and PID control to navigate while balancing."
 >
   <AutonomousSBRPage />
+  <GalleryDialog />
 </Layout>

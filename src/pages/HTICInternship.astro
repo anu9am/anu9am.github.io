@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "@/layouts/Layout.astro";
 import { internships } from "@/data/internships";
 import HTICInternshipPage from "@/components/HTICInternshipPage";
@@ -10,4 +11,5 @@ import HTICInternshipPage from "@/components/HTICInternshipPage";
   description="At IIT Madras’s ACT Lab, I characterized the MAX30009 bioimpedance front end and tuned filters to measure cardiac signals."
 >
   <HTICInternshipPage />
+  <GalleryDialog />
 </Layout>

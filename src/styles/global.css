@@ -176,21 +176,14 @@
   }
 }
 
-.institution-row {
-  @apply relative flex items-start gap-4 py-4 md:items-center;
+[data-study] .section-badge {
+  @apply mt-0 mb-5 border-t pt-7;
 }
 
-@media (max-width: 28rem) {
-  .institution-row {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    text-wrap: balance;
-  }
-}
+[data-study] .section-badge > div { display: none; }
 
-.institution-logo {
-  @apply size-22 md:size-28 p-1 border rounded-xl shadow ring-2 ring-border object-contain flex-none bg-muted;
+[data-study] .section-badge h2 {
+  @apply border-0 bg-transparent p-0 text-left text-2xl font-semibold text-foreground;
 }
 
 html {

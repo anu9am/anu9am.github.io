@@ -48,19 +48,19 @@ export default function TechStack({
 }) {
   return (
     <section id="tech-stack">
-      <SectionBadge label="Tech Stack" />
-      <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+      <SectionBadge label="Tools and technologies" />
+      <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
         {technologies.map((name) => {
           const Icon = technologyIcons[name];
           return (
             <BlurFade key={name}>
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 hover:bg-muted transition-colors border border-border rounded-lg text-sm font-medium text-foreground">
+              <div className="flex items-center gap-3 text-sm font-medium text-foreground">
                 {typeof Icon === "string" ? (
-                  <img src={Icon} alt="" className="size-6 object-contain" />
+                  <img src={Icon} alt="" className="size-7 shrink-0 object-contain" />
                 ) : (
                   <Icon
                     aria-hidden="true"
-                    className="size-6 text-blue-700 dark:text-sky-300"
+                    className="size-7 shrink-0 text-blue-700 dark:text-sky-300"
                     strokeWidth={1.7}
                   />
                 )}

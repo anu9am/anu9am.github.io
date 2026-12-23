@@ -11,7 +11,7 @@ export default function RelatedResearch({ project }: { project: keyof typeof pro
 
   return (
     <section id="related-research">
-      <SectionBadge label="Related Research" />
+      <SectionBadge label="Related research" />
       <ul className="divide-y divide-border">
         {papers.map(({ paper, category }) => (
           <li key={paper.id} className="py-3">

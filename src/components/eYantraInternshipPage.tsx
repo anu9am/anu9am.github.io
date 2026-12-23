@@ -1,14 +1,15 @@
-import DetailPage from "@/components/detail/DetailPage";
+import CaseStudy from "@/components/detail/CaseStudy";
+import StudySteps from "@/components/detail/StudySteps";
 import { internships } from "@/data/internships";
 import TechStack from "@/components/detail/TechStack";
 import References from "@/components/detail/References";
-import InternshipHero from "@/components/detail/InternshipHero";
 import Certificates from "@/components/detail/Certificates";
-import SectionBadge from "@/components/SectionBadge";
-import PhotoGallery from "@/components/PhotoGallery";
-import BlurFade from "@/components/magicui/blur-fade";
+import { projects } from "@/data/projects";
+import RobotFigures from "@/components/detail/RobotFigures";
+import NavigationDemos from "@/components/detail/NavigationDemos";
 
 export default function eYantraInternshipPage() {
+  const work = internships.eYantraInternship;
   const photos = [
     {
       src: "/Photos/eYantra/Photo_1.png",
@@ -22,124 +23,53 @@ export default function eYantraInternshipPage() {
   ];
 
   return (
-    <DetailPage hero={<InternshipHero work={internships.eYantraInternship} />}>
+    <CaseStudy
+      work={work}
+      related={projects.AutonomousSBR}
+      facts={[
+        ["Role", work.title],
+        ["Supervisor", work.supervisor],
+        ["Research area", "Robot navigation"],
+        ["Control", "LQR and PID"],
+      ]}
+    >
       <section id="about">
-        <SectionBadge label="About the Internship" />
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-            <p>
-              Conducted a Research Internship at the e-Yantra Lab, IIT Bombay under Prof. Kavi Arya,
-              focusing on autonomous navigation for a two-wheeled self-balancing robot. My work
-              involved developing vision-based and line-based navigation techniques while the robot
-              maintained dynamic balance using LQR and PID control.
-            </p>
-          </div>
-        </BlurFade>
+        <h2 className="text-2xl font-semibold">Teaching a balancing robot to follow a route</h2>
+        <p className="mt-3 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground">
+          At IIT Bombay I worked on two ways to guide the same two-wheeled robot. An overhead camera
+          could see the whole course, while sensors on the robot could follow a track directly. Both
+          approaches had to leave the balance controller free to correct a lean at any point in a
+          turn.
+        </p>
       </section>
-
-      <section id="project">
-        <SectionBadge label="The Project" />
-        <div className="flex flex-col gap-6">
-          {/* Vision Navigation Text */}
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <h3 className="text-foreground font-semibold mb-2">Vision-Based Navigation</h3>
-              <ul className="list-disc pl-6 space-y-1">
-                <li>
-                  Developed an autonomous navigation system using computer vision and ArUco marker
-                  detection.
-                </li>
-                <li>
-                  Implemented camera calibration, robot localization, and real-time path planning
-                  using an overhead camera.
-                </li>
-                <li>
-                  Enabled accurate navigation in controlled environments without requiring onboard
-                  cameras or complex sensors.
-                </li>
-              </ul>
-            </div>
-          </BlurFade>
-
-          {/* Vision Navigation Video */}
-          <BlurFade>
-            <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-              <video
-                src="/Photos/eYantra/Vision_Demo.mp4"
-                aria-label="Self-balancing robot following a route with ArUco vision guidance"
-                controls
-                muted
-                playsInline
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </BlurFade>
-
-          {/* Line Navigation Text */}
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <h3 className="text-foreground font-semibold mt-4 mb-2">Line-Based Navigation</h3>
-              <ul className="list-disc pl-6 space-y-1">
-                <li>Implemented autonomous path following while maintaining dynamic balance.</li>
-                <li>
-                  Developed white/black line following using a 3-channel optical sensor array.
-                </li>
-                <li>
-                  Designed a 5-channel analog Hall effect sensor array for magnetic track following,
-                  providing a reliable alternative to optical tracking under varying ambient
-                  lighting conditions.
-                </li>
-              </ul>
-            </div>
-          </BlurFade>
-
-          {/* Line Navigation Videos (Side-by-Side) */}
-          <BlurFade>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video
-                  src="/Photos/eYantra/Line_Demo1.mp4"
-                  aria-label="Self-balancing robot tracking a line, first run"
-                  controls
-                  muted
-                  playsInline
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-              <div className="w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted">
-                <video
-                  src="/Photos/eYantra/Line_Demo2.mp4"
-                  aria-label="Self-balancing robot tracking a line, second run"
-                  controls
-                  muted
-                  playsInline
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </BlurFade>
-
-          {/* Robot Platform Callout */}
-          <BlurFade>
-            <div className="bg-muted/50 border border-border rounded-lg p-4 mt-2">
-              <p className="text-sm font-medium text-foreground">
-                <strong className="text-primary">Robot Platform:</strong> Both navigation systems
-                were developed on the same two-wheeled self-balancing robot, with balance control
-                handled independently using LQR and PID controller.
-              </p>
-            </div>
-          </BlurFade>
-        </div>
-      </section>
-
+      <StudySteps
+        id="project"
+        title="Navigation trials in the lab"
+        steps={[
+          [
+            "Calibrating the overhead camera",
+            "I calibrated the camera and used OpenCV to detect ArUco markers. Their positions gave me a reference for locating the robot and planning a path across the arena.",
+          ],
+          [
+            "Following a painted line",
+            "I used a three-channel optical array to follow black and white lines. The PID controller adjusted steering as the line moved away from the centre of the array.",
+          ],
+          [
+            "Following a magnetic track",
+            "I designed a five-channel Hall effect array to sense the track magnetically. This gave us a way to test line following independently of changes in room lighting.",
+          ],
+        ]}
+      >
+        <NavigationDemos />
+      </StudySteps>
       <section id="photos">
-        <SectionBadge label="Photos" />
-        <PhotoGallery photos={photos} layout="photos" />
+        <h2 className="text-2xl font-semibold">Inside the e-Yantra lab</h2>
+        <RobotFigures figures={photos} />
       </section>
-
       <TechStack technologies={["OpenCV", "Python", "C++", "PID & LQR Control", "Sensor Fusion"]} />
 
       <Certificates
+        zoomable
         layout="compact"
         pages={[
           { src: "/Photos/eYantra/Certificate_Page1.png", alt: "e-Yantra Certificate Page 1" },
@@ -156,6 +86,6 @@ export default function eYantraInternshipPage() {
           },
         ]}
       />
-    </DetailPage>
+    </CaseStudy>
   );
 }

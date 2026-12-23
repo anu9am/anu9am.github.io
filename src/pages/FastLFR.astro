@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "@/layouts/Layout.astro";
 import { projects } from "@/data/projects";
 import FastLFRPage from "@/components/FastLFRPage";
@@ -10,4 +11,5 @@ import FastLFRPage from "@/components/FastLFRPage";
   description="An STM32 racing robot uses a 16-channel infrared array, motor encoders and PID control to follow tight turns at speed."
 >
   <FastLFRPage />
+  <GalleryDialog />
 </Layout>

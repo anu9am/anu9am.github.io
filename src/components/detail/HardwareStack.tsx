@@ -8,7 +8,7 @@ export default function HardwareStack({
 }) {
   return (
     <section id="hardware-stack">
-      <SectionBadge label="Hardware Stack" />
+      <SectionBadge label="Hardware and sensors" />
       <BlurFade>
         <dl className="divide-y rounded-xl border text-sm">
           {rows.map(({ component, purpose }) => (

@@ -1,77 +1,72 @@
-import DetailPage from "@/components/detail/DetailPage";
+import CaseStudy from "@/components/detail/CaseStudy";
+import StudySteps from "@/components/detail/StudySteps";
 import { internships } from "@/data/internships";
 import TechStack from "@/components/detail/TechStack";
 import References from "@/components/detail/References";
-import InternshipHero from "@/components/detail/InternshipHero";
 import Certificates from "@/components/detail/Certificates";
-import SectionBadge from "@/components/SectionBadge";
-import { Images, Presentation } from "lucide-react";
-import BlurFade from "@/components/magicui/blur-fade";
 
 export default function HTICInternshipPage() {
+  const work = internships.HTICInternship;
   return (
-    <DetailPage
-      hero={
-        <InternshipHero
-          work={internships.HTICInternship}
-          title={internships.HTICInternship.fullName}
-        />
-      }
+    <CaseStudy
+      work={work}
+      facts={[
+        ["Role", work.title],
+        ["Supervisor", work.supervisor],
+        ["Research area", "Bioimpedance"],
+        ["Front end", "MAX30009"],
+      ]}
     >
       <section id="about">
-        <SectionBadge label="About the Internship" />
-        <BlurFade>
-          <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-            <p>
-              I worked as a Research Intern at the {internships.HTICInternship.fullName} at IIT
-              Madras, under the supervision of Prof. Jayaraj Joseph and Dr. Raj Kiran V. My research
-              was deeply focused on biomedical instrumentation, specifically configuring and
-              characterizing the MAX30009 Bioimpedance (BioZ) analog front-end. The internship
-              required a strong intersection of analog circuit design, signal processing, and
-              physiological analysis to improve the capture and integrity of cardiac-induced
-              biosignals.
-            </p>
-          </div>
-        </BlurFade>
+        <h2 className="text-2xl font-semibold">Isolating the heartbeat in a bioimpedance signal</h2>
+        <p className="mt-3 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground">
+          Each heartbeat produces a small change in the electrical impedance measured across tissue.
+          At IIT Madras I worked with Prof. Jayaraj Joseph and Dr. Raj Kiran V to distinguish those
+          changes from baseline drift, electrode placement effects and noise in the measurement
+          circuit.
+        </p>
       </section>
-
-      <section id="project">
-        <SectionBadge label="The Project" />
-        <div className="flex flex-col gap-6">
-          <BlurFade>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <p>
-                The primary objective of the project was to optimize the acquisition parameters and
-                signal conditioning for physiological waveform capture. I developed and tuned analog
-                and digital signal-conditioning stages—including high-pass and low-pass filter
-                design, programmable gain configurations, baseline drift removal, and offset
-                calibration. Beyond the hardware setup, I analyzed complex Bioimpedance waveforms to
-                study cardiac-induced impedance variations. This involved rigorous testing to
-                evaluate noise under varying electrode placements and assessing how hardware
-                artifacts impacted overall signal quality, ultimately enhancing the reliability of
-                the diagnostic data.
-              </p>
-            </div>
-          </BlurFade>
-          <BlurFade>
-            <div className="grid justify-items-center gap-3 rounded-xl border border-dashed bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
-              <Presentation className="size-7" aria-hidden="true" />
-              <p>The bioimpedance signal analysis demo will be added soon.</p>
-            </div>
-          </BlurFade>
-        </div>
+      <StudySteps
+        id="project"
+        title="Characterising the measurement system"
+        steps={[
+          [
+            "Setting the input range",
+            "I configured the MAX30009 analog front end, adjusted the programmable gain and calibrated the offset before comparing recordings.",
+          ],
+          [
+            "Filtering the waveform",
+            "I tuned high-pass and low-pass filters to reduce slow baseline drift and high-frequency noise while retaining the changes associated with each beat.",
+          ],
+          [
+            "Checking electrode placement",
+            "I compared the waveforms across electrode positions and examined how hardware artefacts affected the signal.",
+          ],
+        ]}
+      >
+        <aside className="rounded-xl border bg-muted/30 p-6">
+          <h3 className="portfolio-date">Signal path</h3>
+          <ol className="mt-3 divide-y">
+            {[
+              ["Electrodes", "Measure changes in tissue impedance"],
+              ["MAX30009", "Acquire the signal with adjustable gain"],
+              ["Signal conditioning", "Remove offset, drift and high-frequency noise"],
+              ["Waveform analysis", "Compare beat patterns across recordings"],
+            ].map(([stage, purpose]) => (
+              <li key={stage} className="py-3">
+                <strong className="font-semibold">{stage}</strong>
+                <p className="mt-1 text-sm text-muted-foreground">{purpose}</p>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </StudySteps>
+      <section
+        id="photos"
+        className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground"
+      >
+        <p>The signal analysis demo and photos from ACT Lab will be added soon.</p>
       </section>
-
-      <section id="photos">
-        <SectionBadge label="Photos" />
-        <BlurFade>
-          <div className="grid justify-items-center gap-3 rounded-xl border border-dashed bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
-            <Images className="size-7" aria-hidden="true" />
-            <p>Photos from ACT Lab will be added soon.</p>
-          </div>
-        </BlurFade>
-      </section>
-
       <TechStack
         technologies={[
           "MAX30009 AFE",
@@ -84,6 +79,7 @@ export default function HTICInternshipPage() {
       />
 
       <Certificates
+        zoomable
         pages={[
           {
             src: "/Photos/IIT_Madras/Internship_Certificate_HTIC.png",
@@ -108,6 +104,6 @@ export default function HTICInternshipPage() {
           },
         ]}
       />
-    </DetailPage>
+    </CaseStudy>
   );
 }

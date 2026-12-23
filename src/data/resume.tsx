@@ -54,9 +54,14 @@ export const DATA = {
     },
   },
   languages: [
-    { name: "English", proficiency: "Professional working proficiency" },
-    { name: "Hindi", proficiency: "Native or bilingual proficiency" },
-    { name: "Bengali", proficiency: "Native or bilingual proficiency" },
+    {
+      name: "English",
+      label: "International",
+      lang: "en",
+      proficiency: "Professional working proficiency",
+    },
+    { name: "Hindi", label: "हिन्दी", lang: "hi", proficiency: "Native or bilingual proficiency" },
+    { name: "Bengali", label: "বাংলা", lang: "bn", proficiency: "Native or bilingual proficiency" },
   ],
   skills: [
     { name: "ROS 2", icon: "/Icons/ros.svg" },

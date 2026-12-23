@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import GalleryDialog from "@/components/GalleryDialog.astro";
 import Layout from "@/layouts/Layout.astro";
 import { projects } from "@/data/projects";
 import DermaScanPage from "@/components/DermaScanPage";
@@ -10,4 +11,5 @@ import DermaScanPage from "@/components/DermaScanPage";
   description="A portable Raspberry Pi prototype captures skin images and runs a convolutional neural network locally for the MEDHA hackathon at IIT Bombay."
 >
   <DermaScanPage />
+  <GalleryDialog />
 </Layout>
