@@ -5,7 +5,7 @@ function heroImage(src: string, institution: boolean) {
   if (src === "/Logos/EPFL.svg") {
     return { src: "/Logos/EPFL-wordmark.svg", width: 372, height: 110 };
   }
-  return { src: src.replace("/Logos/", "/institution-logos/"), width: 512, height: 512 };
+  return { src: src.replace("/Logos/", "/institution-logos/") };
 }
 
 interface Props {

@@ -591,7 +591,10 @@ html {
 .detail-hero .hero-portrait { width: clamp(140px, 18vw, 240px); }
 .detail-hero .hero-institution {
   flex: none;
-  width: clamp(164px, 21vw, 280px);
+  --mark-size: clamp(164px, 21vw, 280px);
+  max-width: var(--mark-size);
+  max-height: var(--mark-size);
+  width: auto;
   color-scheme: light;
   height: auto;
   object-fit: contain;
@@ -603,7 +606,7 @@ html {
   .signal-waves { top: -20%; }
   .detail-hero .hero-identity { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
   .detail-hero .hero-portrait { width: 140px; }
-  .detail-hero .hero-institution { width: 164px; }
+  .detail-hero .hero-institution { --mark-size: 164px; }
 }
 
 @media (max-width: 78rem) {

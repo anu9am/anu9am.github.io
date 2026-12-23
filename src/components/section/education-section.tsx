@@ -7,6 +7,7 @@ export default function EducationSection() {
       {DATA.education.map((item) => (
         <PortfolioEntry
           key={item.school}
+          href={item.href}
           logo={item.logoUrl}
           title={item.school}
           context={item.college}

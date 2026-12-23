@@ -76,7 +76,11 @@ const branches: Branch[] = [
     key: "education",
     label: "Education",
     compact: "Study",
-    links: sectionLinks("education", "skills"),
+    links: [
+      ...sectionLinks("education"),
+      { label: "B.Tech. at AKTU", href: DATA.education[0].href },
+      ...sectionLinks("skills"),
+    ],
   },
   {
     key: "contact",

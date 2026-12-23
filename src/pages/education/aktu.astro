@@ -1,0 +1,90 @@
+---
+import { ArrowUpRight, ArrowLeft, ChevronDown } from "lucide-react";
+import Layout from "@/layouts/Layout.astro";
+import SignalHero from "@/components/SignalHero";
+import { DATA } from "@/data/resume";
+import { projects } from "@/data/projects";
+
+const degree = DATA.education[0];
+const years = [
+  [
+    ["Engineering Mathematics I", "Engineering Chemistry", "Fundamentals of Electronics Engineering", "Fundamentals of Mechanical Engineering", "Workshop Practice Lab"],
+    ["Engineering Mathematics II", "Engineering Physics", "Fundamentals of Electrical Engineering", "Programming for Problem Solving", "Engineering Graphics & Design Lab"],
+  ],
+  [
+    ["Mathematics IV", "Electronic Devices", "Digital System Design", "Network Analysis and Synthesis", "Python Programming"],
+    ["Data Structures & Algorithms", "Communication Engineering", "Analog Circuits", "Signals and Systems", "Cyber Security"],
+  ],
+  [
+    ["Integrated Circuits", "Microprocessors & Microcontrollers", "Digital Signal Processing", "IoT Architecture and Communication", "Optical Communication"],
+    ["Digital Communication", "Control Systems", "Antenna and Wave Propagation", "Data Communication Networks", "Database Management Systems"],
+  ],
+];
+const certificates = [
+  { title: "Basics of Embedded Systems and Robotics", id: "1s60SbGd1X5ONsQFLRppryJvrXv6lfe72" },
+  { title: "ROS 2", id: "1bU9515-HgY7IRx0bwwjczJcKiqFL77Ht" },
+];
+const applications = [
+  { project: projects.BalancingBuilderBot, topic: "Control systems", text: "The Balancing Builder had to stay upright on two wheels as it picked up and placed blocks. Moving the load changed the balance point while the robot was moving." },
+  { project: projects.MazeSolverBot, topic: "Digital system design", text: "For the Maze Solver, we used a DE0-Nano FPGA to guide the robot through a warehouse maze and collect environmental readings at designated stops." },
+];
+---
+
+<Layout title="B.Tech. in Electronics and Communication Engineering | AKTU" description={degree.degree + " in " + degree.department + " at " + degree.college + ", Ghaziabad. Coursework, robotics projects and e-Yantra certificates."}>
+  <SignalHero label="Education / Bachelor of Technology" title={degree.department} image={degree.logoUrl} institution>
+    <p class="text-xl font-bold">{degree.college}, Ghaziabad</p>
+    <p class="mt-1 text-muted-foreground">{degree.school}</p>
+    <p class="portfolio-date mt-3">{degree.start} &ndash; {degree.end} (expected)</p>
+  </SignalHero>
+  <div class="site-width space-y-12 pt-9">
+    <section>
+      <h2 class="text-2xl font-semibold">Selected coursework</h2>
+      <div class="mt-5 divide-y border-y">
+        {years.map((terms, i) => (
+          <details class="group" open={i === years.length - 1}>
+            <summary class="flex cursor-pointer list-none items-center gap-4 py-5">
+              <span class="text-lg font-semibold">Year {i + 1}</span>
+              <span class="portfolio-date">{2023+i}&ndash;{24+i}</span>
+              <ChevronDown aria-hidden="true" className="ml-auto size-5 group-open:rotate-180" />
+            </summary>
+            <div class="grid gap-6 pb-6 md:grid-cols-2">
+              {terms.map((courses, j) => (
+                <div>
+                  <h3 class="portfolio-date mb-2">Semester {2*i+j+1}</h3>
+                  <ul class="space-y-1 text-muted-foreground">
+                    {courses.map(course => <li>{course}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold">Coursework in practice</h2>
+      <div class="mt-5 grid gap-7 md:grid-cols-2">
+        {applications.map(({project, topic, text}) => (
+          <article class="border-t pt-5">
+            <p class="portfolio-date">{topic}</p>
+            <h3 class="mt-2 text-xl font-semibold"><a class="inline-flex items-center gap-2 hover:underline" href={project.href}>{project.title}<ArrowUpRight aria-hidden="true" className="size-4" /></a></h3>
+            <p class="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold">e-Yantra MOOC certificates</h2>
+      <ul class="mt-5 divide-y border-y">
+        {certificates.map(({title, id}) => (
+          <li><a href={"https://drive.google.com/file/d/" + id + "/view"} target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 py-5">
+            <span class="flex-1 font-semibold group-hover:underline">{title}</span>
+            <span class="portfolio-date">Merit</span>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a></li>
+        ))}
+      </ul>
+    </section>
+    <a class="research-link" href="/#education"><ArrowLeft aria-hidden="true" className="size-4" /> Back to education</a>
+  </div>
+</Layout>
