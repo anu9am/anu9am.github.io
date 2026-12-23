@@ -6,7 +6,7 @@ export default function SkillsSection() {
       {DATA.skills.map(({ name, icon: Icon }) => (
         <li key={name} className="flex items-center gap-2.5">
           {typeof Icon === "string" ? (
-            <img src={Icon} alt="" className="size-6 shrink-0 object-contain" />
+            <img data-tech-icon="" src={Icon} alt="" className="size-6 shrink-0 object-contain" />
           ) : (
             <Icon aria-hidden="true" className="size-6 shrink-0" />
           )}

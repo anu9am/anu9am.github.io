@@ -5,56 +5,74 @@ if (header) {
   const openBranch = () => header.querySelector<HTMLDetailsElement>(".nav-branch[open]");
 
   const mobile = matchMedia("(max-width: 54rem)");
-  const toggle = header.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  const menu = header.querySelector<HTMLDetailsElement>(".mobile-menu")!;
+  const toggle = menu.querySelector("summary")!;
   const sections = header.querySelector<HTMLElement>(".profile-sections")!;
-  const setMenu = (expanded: boolean) => {
-    toggle.setAttribute("aria-expanded", String(expanded));
-    if (!expanded) openBranch()?.removeAttribute("open");
+  let switchTimer: number | undefined;
+  let closeTimer: number | undefined;
+  let hovered: HTMLDetailsElement | undefined;
+
+  const cancelHover = () => {
+    window.clearTimeout(switchTimer);
+    window.clearTimeout(closeTimer);
   };
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-  mobile.addEventListener("change", () => setMenu(false));
+  const closeMenu = () => {
+    cancelHover();
+    hovered = undefined;
+    menu.open = false;
+    openBranch()?.removeAttribute("open");
+  };
+  menu.addEventListener("toggle", () => {
+    if (mobile.matches && !menu.open) closeMenu();
+  });
+  mobile.addEventListener("change", closeMenu);
 
-  // Only a mouse should open a menu before the user activates its summary.
   for (const branch of header.querySelectorAll<HTMLDetailsElement>(".nav-branch")) {
-    let closeTimer: number | undefined;
-    let openedOnHover = false;
-
     branch.addEventListener("pointerenter", (event) => {
       if (mobile.matches || event.pointerType !== "mouse") return;
-      window.clearTimeout(closeTimer);
+      cancelHover();
       if (branch.open || header.querySelector(".nav-links a:focus-visible")) return;
-      branch.open = true;
-      openedOnHover = true;
+      const activate = () => {
+        branch.open = true;
+        hovered = branch;
+      };
+      // Cross neighbouring labels on the way into a wide panel without switching it.
+      if (openBranch()) switchTimer = window.setTimeout(activate, 240);
+      else activate();
     });
 
     branch.addEventListener("pointerleave", (event) => {
       if (mobile.matches || event.pointerType !== "mouse") return;
-      // Allow diagonal movement from the label into the wider dropdown.
+      cancelHover();
       closeTimer = window.setTimeout(() => {
-        if (!branch.querySelector(":focus-visible")) branch.open = false;
-      }, 180);
+        const active = openBranch();
+        if (active && !active.querySelector(":focus-visible")) active.open = false;
+        hovered = undefined;
+      }, 300);
     });
 
     branch.querySelector("summary")?.addEventListener("click", (event) => {
+      cancelHover();
       // A first mouse click after hovering should leave the menu open.
-      if (event.detail > 0 && openedOnHover && branch.open) event.preventDefault();
-      openedOnHover = false;
+      if (event.detail > 0 && hovered === branch && branch.open) event.preventDefault();
+      hovered = undefined;
     });
   }
 
   const dismiss = (event: Event) => {
     const branch = openBranch();
     if (!(event.target instanceof Element) || toggle.contains(event.target)) return;
-    if (
-      mobile.matches &&
-      (!sections.contains(event.target) || (event.type === "click" && event.target.closest("a")))
-    ) {
-      setMenu(false);
+    const followedLink = event.type === "click" && event.target.closest("a");
+    if (mobile.matches) {
+      // Native grouped details switch sections after activation. Closing on focus
+      // would move the next summary between pointerdown and click.
+      if (!sections.contains(event.target) || followedLink) closeMenu();
       return;
     }
     if (!branch) return;
-    if (!branch.contains(event.target) || (event.type === "click" && event.target.closest("a"))) {
+    if (!branch.contains(event.target) || followedLink) {
+      cancelHover();
+      hovered = undefined;
       branch.open = false;
     }
   };
@@ -64,11 +82,11 @@ if (header) {
   document.addEventListener("keydown", (event) => {
     const branch = openBranch();
     if (event.key !== "Escape") return;
-    if (toggle.getAttribute("aria-expanded") === "true") {
-      setMenu(false);
+    if (menu.open) {
+      closeMenu();
       toggle.focus();
     } else if (branch) {
-      branch.open = false;
+      closeMenu();
       branch.querySelector("summary")?.focus();
     }
   });

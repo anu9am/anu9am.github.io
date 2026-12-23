@@ -3,7 +3,7 @@ export const internships = {
     description:
       "I built the tendon control system for a voice-controlled prosthetic hand. We finished the hardware in July 2026 and continue to collaborate on the RoboSoft 2027 manuscript.",
     company: "CREATE Lab",
-    href: "/CREATEInternship",
+    href: "/CREATEInternship/",
     location: "EPFL, Switzerland",
     title: "Research Intern",
     supervisor: "Prof. Josie Hughes",
@@ -17,7 +17,7 @@ export const internships = {
       "I tuned the MAX30009 sensor and filtered bioimpedance signals to isolate changes caused by the heartbeat.",
     company: "ACT Lab",
     fullName: "Advanced Cardiovascular Technologies (ACT) Lab",
-    href: "/HTICInternship",
+    href: "/HTICInternship/",
     location: "IIT Madras, India",
     title: "Research Intern",
     supervisor: "Prof. Jayaraj Joseph",
@@ -30,7 +30,7 @@ export const internships = {
     description:
       "I developed vision-based and line-based navigation for a two-wheeled robot, using LQR to keep it upright and PID to follow the track.",
     company: "e-Yantra Lab",
-    href: "/eYantraInternship",
+    href: "/eYantraInternship/",
     location: "IIT Bombay, India",
     title: "Research Intern",
     supervisor: "Prof. Kavi Arya",

@@ -78,10 +78,11 @@ export default function CREATEInternshipPage() {
       />
 
       <Certificates
-        zoomable
         pages={[
           {
             src: "/Photos/CREATE_Lab/Internship_Certificate_CREATE.png",
+            width: 2480,
+            height: 3508,
             alt: "EPFL Internship Certificate",
           },
         ]}

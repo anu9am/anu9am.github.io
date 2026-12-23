@@ -21,6 +21,7 @@ const prettyCodeOptions = {
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  trailingSlash: 'always',
   site: CONFIG.site.url,
 
   vite: {

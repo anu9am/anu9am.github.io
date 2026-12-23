@@ -5,14 +5,12 @@ import { cn } from "@/lib/utils";
 export default function Certificates({
   pages,
   layout = "standard",
-  zoomable = false,
 }: {
-  pages: readonly { src: string; alt: string }[];
-  zoomable?: boolean;
+  pages: readonly { src: string; alt: string; width: number; height: number }[];
   layout?: "standard" | "compact" | "wide" | "full";
 }) {
   return (
-    <section id="certificate" data-gallery={zoomable ? "" : undefined}>
+    <section id="certificate" data-gallery="">
       <SectionBadge label="Certificate" />
       <div
         className={cn(
@@ -21,36 +19,30 @@ export default function Certificates({
           (layout === "wide" || layout === "full") && "w-full",
         )}
       >
-        {pages.map(({ src, alt }) => (
+        {pages.map(({ src, alt, width, height }) => (
           <BlurFade
             key={src}
             className={cn(
-              pages.length > 1 && "flex-1 w-full",
-              layout === "wide" && "w-full",
-              pages.length > 1 && layout === "compact" && "max-w-[400px]",
+              "w-full",
+              pages.length > 1 && "md:flex-1",
+              layout === "standard" && "max-w-[500px]",
+              layout === "wide" && "max-w-[800px]",
+              layout === "compact" && "max-w-[400px]",
             )}
           >
-            <div
-              className={cn(
-                "w-full rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted",
-                layout === "standard" && "max-w-[500px]",
-                layout === "wide" && "max-w-[800px] mx-auto",
-                layout === "compact" && pages.length === 1 && "max-w-[400px]",
-              )}
+            <a
+              href={src}
+              className="block w-full cursor-zoom-in rounded-xl overflow-hidden border shadow-sm ring-2 ring-border bg-muted"
             >
-              {zoomable ? (
-                <a href={src} className="block w-full cursor-zoom-in">
-                  <img
-                    src={src}
-                    alt={alt}
-                    loading="lazy"
-                    className="w-full h-auto object-contain"
-                  />
-                </a>
-              ) : (
-                <img src={src} alt={alt} className="w-full h-auto object-contain" />
-              )}
-            </div>
+              <img
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                loading="lazy"
+                className="w-full h-auto"
+              />
+            </a>
           </BlurFade>
         ))}
       </div>

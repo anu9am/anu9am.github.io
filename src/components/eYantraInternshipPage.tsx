@@ -69,10 +69,14 @@ export default function eYantraInternshipPage() {
       <TechStack technologies={["OpenCV", "Python", "C++", "PID & LQR Control", "Sensor Fusion"]} />
 
       <Certificates
-        zoomable
         layout="compact"
         pages={[
-          { src: "/Photos/eYantra/Certificate_Page1.png", alt: "e-Yantra Certificate Page 1" },
+          {
+            src: "/Photos/eYantra/Certificate_Page1.png",
+            width: 2480,
+            height: 3508,
+            alt: "e-Yantra Certificate Page 1",
+          },
         ]}
       />
 

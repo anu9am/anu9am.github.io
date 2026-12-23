@@ -73,7 +73,7 @@ const { baseFontSize } = CONFIG.typography;
         document.addEventListener("DOMContentLoaded", () => {
           const button = document.querySelector("[data-theme-toggle]");
           applyTheme();
-          button.hidden = false;
+          button.disabled = false;
           button.addEventListener("click", () => {
             preference = root.classList.contains("dark") ? "light" : "dark";
             applyTheme();

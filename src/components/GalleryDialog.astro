@@ -1,17 +1,26 @@
 ---
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from "lucide-react";
 ---
 
 <dialog id="gallery-viewer" aria-label="Photo gallery"
   class="fixed inset-0 m-auto w-full h-dvh max-w-none max-h-none bg-black/90 text-white backdrop:bg-transparent">
-  <div class="flex items-center justify-between gap-2 p-3">
-    <span aria-live="polite" aria-atomic="true" class="text-sm"></span>
-    <button type="button" aria-label="Close gallery"><X /></button>
+  <div class="flex items-center gap-2 p-3">
+    <span aria-live="polite" aria-atomic="true" class="mr-auto max-h-[20dvh] overflow-auto text-sm"></span>
+    <button type="button" data-zoom aria-label="Zoom in" title="Zoom in">
+      <ZoomIn /><ZoomOut />
+    </button>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Open original image in new tab" title="Open original image in new tab">
+      <ExternalLink />
+    </a>
+    <button type="button" data-close aria-label="Close gallery" title="Close gallery (Esc)"><X /></button>
   </div>
-  <img alt="" class="min-h-0 w-full h-full object-contain" />
+  <div class="stage" tabindex="0" role="region" aria-label="Image">
+    <img alt="" />
+  </div>
   <div class="flex items-center justify-center gap-6 p-3">
-    <button type="button" aria-label="Previous image"><ChevronLeft /></button>
-    <button type="button" aria-label="Next image"><ChevronRight /></button>
+    <button type="button" data-previous aria-label="Previous image" title="Previous image (←)"><ChevronLeft /></button>
+    <small class="hidden sm:block text-white/80">← / → to navigate · Esc to close</small>
+    <button type="button" data-next aria-label="Next image" title="Next image (→)"><ChevronRight /></button>
   </div>
 </dialog>
 
@@ -21,37 +30,66 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
     grid-template-rows: auto minmax(0, 1fr) auto;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
-  button {
+  .stage {
+    display: flex;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline-offset: -3px;
+  }
+  img {
+    margin: auto;
+    flex: none;
+    max-height: 100%;
+    max-width: 100%;
+  }
+  [data-zoomed] img { max-width: none; max-height: none; }
+  button, a {
     display: grid;
     place-items: center;
     cursor: pointer;
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: #333;
     outline-color: white;
   }
-  button[hidden] { display: none; }
-  button:hover { background: #555; }
+  button[hidden], [hidden] + small,
+  dialog[data-zoomed] [data-zoom] :global(svg:first-child),
+  dialog:not([data-zoomed]) [data-zoom] :global(svg:last-child) { display: none; }
+  button:hover, a:hover { background: #555; }
   :global(html:has(#gallery-viewer[open])) { overflow: hidden; }
 </style>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("#gallery-viewer")!;
+  const stage = dialog.querySelector<HTMLElement>(".stage")!;
   const image = dialog.querySelector("img")!;
   const caption = dialog.querySelector("span")!;
-  const [closeButton, previous, next] = dialog.querySelectorAll("button");
+  const original = dialog.querySelector("a")!;
+  const zoom = dialog.querySelector<HTMLButtonElement>("[data-zoom]")!;
+  const closeButton = dialog.querySelector<HTMLButtonElement>("[data-close]")!;
+  const previous = dialog.querySelector<HTMLButtonElement>("[data-previous]")!;
+  const next = dialog.querySelector<HTMLButtonElement>("[data-next]")!;
   let photos: HTMLImageElement[] = [];
   let current = 0;
-  let opener: HTMLButtonElement;
+  let opener: HTMLButtonElement | undefined;
+
+  function setZoom(enlarge: boolean) {
+    image.style.width = enlarge ? image.clientWidth * 2.5 + "px" : "";
+    dialog.toggleAttribute("data-zoomed", enlarge);
+    zoom.ariaLabel = zoom.title = enlarge ? "Zoom out" : "Zoom in";
+    stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+    stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+  }
 
   function show(index: number) {
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
-    image.src = photo.src;
+    image.src = original.href = photo.src;
     image.alt = photo.alt;
     caption.textContent = [current + 1, "of", photos.length, "—", photo.alt].join(" ");
+    setZoom(false);
   }
 
   // Keep direct links to full-size images until the modal can take over.
@@ -78,21 +116,38 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
     }
     previous.onclick = () => show(current - 1);
     next.onclick = () => show(current + 1);
+    zoom.onclick = () => {
+      if (!image.naturalWidth) return;
+      setZoom(!dialog.hasAttribute("data-zoomed"));
+      if (dialog.hasAttribute("data-zoomed")) stage.focus({ preventScroll: true });
+    };
     closeButton.onclick = () => dialog.close();
-    dialog.onclose = () => opener.focus({ preventScroll: true });
+    dialog.onclose = () => opener?.focus({ preventScroll: true });
     dialog.onclick = (event) => {
-      if (event.target === dialog || event.target === image) dialog.close();
+      if (event.target === dialog || event.target === stage) dialog.close();
     };
     dialog.onkeydown = (event) => {
-      if (event.key === "ArrowLeft") show(current - 1);
-      if (event.key === "ArrowRight") show(current + 1);
+      if (photos.length < 2 || (event.target === stage && dialog.hasAttribute("data-zoomed"))) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        show(current + (event.key === "ArrowLeft" ? -1 : 1));
+      }
     };
 
-    let startX = 0;
-    image.ontouchstart = (event) => { startX = event.touches[0].clientX; };
+    // Leave multi-touch and zoomed gestures to native scrolling and pinch zoom.
+    let start: Touch | undefined;
+    image.ontouchstart = (event) => {
+      start = event.touches.length === 1 && !dialog.hasAttribute("data-zoomed")
+        ? event.touches[0] : undefined;
+    };
+    image.ontouchcancel = () => { start = undefined; };
     image.ontouchend = (event) => {
-      const delta = event.changedTouches[0].clientX - startX;
-      if (Math.abs(delta) > 60) show(current + (delta < 0 ? 1 : -1));
+      if (!start || photos.length < 2) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) > Math.max(60, Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
     };
   }
 </script>

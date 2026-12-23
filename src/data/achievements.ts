@@ -20,7 +20,7 @@ interface Photo {
 
 export interface Achievement extends Overview {
   project?: CompetitionProject;
-  certificate?: Photo;
+  certificate?: Photo & { width: number; height: number };
   stories: { heading: string; text: string }[];
   photos: [Photo, ...Photo[]];
 }
@@ -191,6 +191,8 @@ export const achievementDetails: Record<string, Achievement> = {
     win: "2nd nationally · ₹1,00,000 prize",
     certificate: {
       src: "/Photos/Competitions/QUEST-Certificate.jpg",
+      width: 1280,
+      height: 911,
       alt: "HMEL QUEST 2025 second prize for Dynamic Floating Hydrogen Islands, awarded to Anupam Chatterjee and Arpita Kumari on 3 November 2025",
     },
     stories: [
@@ -308,7 +310,7 @@ export const achievements: Record<string, Overview> = {
 };
 
 export function achievementHref(slug: string) {
-  return "/achievements/" + slug;
+  return "/achievements/" + slug + "/";
 }
 
 export function seasonHref(year: SeasonId) {

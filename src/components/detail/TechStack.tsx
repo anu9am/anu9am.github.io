@@ -56,7 +56,12 @@ export default function TechStack({
             <BlurFade key={name}>
               <div className="flex items-center gap-3 text-sm font-medium text-foreground">
                 {typeof Icon === "string" ? (
-                  <img src={Icon} alt="" className="size-7 shrink-0 object-contain" />
+                  <img
+                    data-tech-icon=""
+                    src={Icon}
+                    alt=""
+                    className="size-7 shrink-0 object-contain"
+                  />
                 ) : (
                   <Icon
                     aria-hidden="true"

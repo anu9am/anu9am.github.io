@@ -1,7 +1,7 @@
 export const projects = {
   OpenParametricHand: {
     title: "Open Parametric Hand",
-    href: "/OpenParametricHand",
+    href: "/OpenParametricHand/",
     dates: "Mar 2026 - Jul 2026",
     description:
       "Developed closed-loop control for a voice-controlled, tendon-driven prosthetic hand. The hardware build finished in July 2026. Our collaboration continues on the RoboSoft 2027 manuscript.",
@@ -10,7 +10,7 @@ export const projects = {
   },
   AutonomousSBR: {
     title: "Autonomous Self-Balancing Robot",
-    href: "/AutonomousSBR",
+    href: "/AutonomousSBR/",
     dates: "May 2025 - Jul 2025",
     description:
       "Implemented vision-based and line-based navigation on a two-wheeled self-balancing robot using an MPU6050, motor encoders and LQR/PID control loops.",
@@ -19,7 +19,7 @@ export const projects = {
   },
   MazeSolverBot: {
     title: "Maze Solver Bot",
-    href: "/MazeSolverBot",
+    href: "/MazeSolverBot/",
     dates: "Aug 2025 - Mar 2026",
     description:
       "Built an autonomous warehouse robot on a DE0-Nano FPGA. Verilog modules handle wall following, soil sampling and wireless reporting of temperature and humidity.",
@@ -28,7 +28,7 @@ export const projects = {
   },
   BalancingBuilderBot: {
     title: "Balancing Builder Bot",
-    href: "/BalancingBuilderBot",
+    href: "/BalancingBuilderBot/",
     dates: "Aug 2024 - Mar 2025",
     description:
       "Built a two-wheeled robot that balances while a Bluetooth operator steers and moves blocks. The onboard controller uses inertial feedback to compensate as the arm extends.",
@@ -37,7 +37,7 @@ export const projects = {
   },
   FastLFR: {
     title: "Fast Line Follower",
-    href: "/FastLFR",
+    href: "/FastLFR/",
     dates: "Aug 2025 - Sep 2025",
     description:
       "Built a high-speed STM32-based line-follower robot using Pololu QTRX-16MD sensors and encoder-equipped micro metal-gear motors for precise and responsive navigation.",
@@ -46,7 +46,7 @@ export const projects = {
   },
   DermaScan: {
     title: "Derma Scan",
-    href: "/DermaScan",
+    href: "/DermaScan/",
     dates: "Sep 2024 - Oct 2024",
     description:
       "Designed and built a portable dermatological screening device using Raspberry Pi and a camera module. Deployed CNN-based image classification with optimized on-device inference.",

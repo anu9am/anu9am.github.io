@@ -317,6 +317,7 @@ html {
 }
 
 .profile-brand {
+  white-space: nowrap;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -.035em;
@@ -328,11 +329,19 @@ html {
   gap: .125rem;
 }
 
-#tech-stack img:is([src$="/kicad.svg"], [src$="/verilog.svg"], [src$="/intel.svg"]) {
+[data-tech-icon]:is([src$="/kicad.svg"], [src$="/verilog.svg"], [src$="/intel.svg"]) {
   @variant dark { filter: brightness(1.55); }
 }
 
-.menu-toggle { display: none; }
+[data-tech-icon][src$="/latex.svg"] {
+  @variant dark { filter: brightness(1.25) drop-shadow(0 0 1px #fff8); }
+}
+
+[data-tech-icon]:is([src$="/raspberrypi.svg"], [src$="/appinventor.svg"]) {
+  @variant dark { filter: brightness(1.15) drop-shadow(0 0 1px #fffd); }
+}
+
+.mobile-menu { display: none; }
 .nav-compact { display: none; }
 
 .nav-branch summary {
@@ -390,7 +399,7 @@ html {
 .nav-links li:first-child a { font-weight: 650; }
 .nav-links a:is(:hover, :focus-visible) { background: var(--muted); outline-offset: -2px; }
 
-.profile-tools > :not([hidden]) {
+.profile-tools > * {
   display: grid;
   place-items: center;
   width: 40px;
@@ -398,6 +407,7 @@ html {
   border-radius: .5rem;
   cursor: pointer;
 }
+.profile-tools button:disabled { visibility: hidden; }
 .profile-tools > :hover { background: var(--muted); }
 .profile-tools svg { width: 19px; height: 19px; }
 .profile-tools button { margin-left: .5rem; }
@@ -601,20 +611,31 @@ html {
   .detail-hero .hero-institution { --mark-size: 164px; }
 }
 
-@media (max-width: 82rem) and (width > 54rem) {
+@media (width > 54rem) {
+  /* Keep the open branch hovered across the gap below the summary row. */
+  .nav-branch[open]::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% + 22px) 0 0;
+  }
+}
+
+@media (max-width: 85rem) and (width > 54rem) {
   .nav-compact { display: inline; }
   .nav-label { display: none; }
   .nav-branch summary { padding-inline: .4rem; }
   .profile-header nav { gap: .25rem; }
-  .profile-tools > a:not([hidden]) { display: none; }
+  .profile-tools > a { display: none; }
 }
 
 @media (max-width: 54rem) {
   .profile-header nav { gap: .5rem; min-height: 58px; }
   .profile-tools { margin-left: auto; }
-  .profile-tools > a:not([hidden]) { display: none; }
-  .menu-toggle:not([hidden]) {
-    order: 3;
+  .profile-tools > a { display: none; }
+  .mobile-menu { display: block; order: 3; }
+  .menu-toggle::-webkit-details-marker { display: none; }
+  .menu-toggle {
+    list-style: none;
     display: grid;
     place-items: center;
     width: 44px;
@@ -622,10 +643,10 @@ html {
     border-radius: 50%;
     cursor: pointer;
   }
-  .menu-toggle[aria-expanded=true] { background: var(--muted); }
-  .menu-toggle[aria-expanded=true] svg:first-child,
-  .menu-toggle[aria-expanded=false] svg:last-child,
-  .menu-toggle:not([hidden])[aria-expanded=false] + .profile-sections { display: none; }
+  .mobile-menu[open] .menu-toggle { background: var(--muted); }
+  .mobile-menu[open] .menu-toggle svg:first-child,
+  .mobile-menu:not([open]) .menu-toggle svg:last-child,
+  .mobile-menu:not([open]) + .profile-sections { display: none; }
   .profile-sections {
     display: block;
     position: absolute;
@@ -638,8 +659,6 @@ html {
     box-shadow: 0 15px 25px #0002;
     border-block: 1px solid var(--border);
   }
-  .menu-toggle[hidden] + .profile-sections { position: static; width: 100%; order: 3; }
-  .profile-header nav:has(.menu-toggle[hidden]) { flex-wrap: wrap; }
   .nav-branch + .nav-branch { border-top: 1px solid var(--border); }
   .nav-branch summary {
     justify-content: space-between;
@@ -655,7 +674,7 @@ html {
 }
 
 @media (max-width: 36rem) {
-  .profile-tools > :not([hidden]) { width: 36px; }
+  .profile-tools > * { width: 36px; }
   .profile-tools button { margin-left: 0; }
   .profile-brand { font-size: .83rem; }
   .hero-portrait { border-width: 2px; }

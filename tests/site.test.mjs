@@ -55,7 +55,7 @@ test("the homepage and both hand pages show the demo and link to the project", (
     }
     const target =
       file === "index.html"
-        ? "/OpenParametricHand"
+        ? "/OpenParametricHand/"
         : "https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control";
     assert.ok(
       nodes.some(({ attrs }) => attrs.href === target),
@@ -117,10 +117,10 @@ test("each achievement links to its own gallery or season selection", () => {
     const links = [...elements(row.node)].filter(({ tag }) => tag === "a");
     assert.equal(links.length, 1);
     const href = links[0].attrs.href;
-    assert.match(href, /^\/achievements\/[a-z0-9-]+$/);
+    assert.match(href, /^\/achievements\/[a-z0-9-]+\/$/);
     destinations.add(href);
-    const detail = pages.get(href.slice(1) + "/index.html");
-    if (href === "/achievements/e-yantra") {
+    const detail = pages.get(href.slice(1) + "index.html");
+    if (href === "/achievements/e-yantra/") {
       assert.ok(detail.some(({ attrs }) => "data-seasons" in attrs));
       continue;
     }
@@ -139,9 +139,9 @@ test("the two e-Yantra cards lead to the correct seasons and project certificate
   const links = [...elements(cards.node)]
     .filter(({ tag }) => tag === "a")
     .map(({ attrs }) => attrs.href);
-  assert.deepEqual(links, ["/achievements/e-yantra/2024-25", "/achievements/e-yantra/2025-26"]);
+  assert.deepEqual(links, ["/achievements/e-yantra/2024-25/", "/achievements/e-yantra/2025-26/"]);
   for (const [i, project] of ["BalancingBuilderBot", "MazeSolverBot"].entries()) {
-    const season = pages.get(links[i].slice(1) + "/index.html");
+    const season = pages.get(links[i].slice(1) + "index.html");
     assert.ok(season.some(({ attrs }) => attrs.href === "#certificate"));
     assert.ok(season.some(({ attrs }) => "data-gallery" in attrs));
     assert.ok(pages.get(project + "/index.html").some(({ attrs }) => attrs.href === links[i]));
@@ -152,7 +152,7 @@ test("the Maze Solver card and gallery use their own photos", () => {
   const base = "achievements/e-yantra/";
   const cards = pages.get(base + "index.html").find(({ attrs }) => "data-seasons" in attrs);
   const card = [...elements(cards.node)].find(
-    ({ attrs }) => attrs.href === "/achievements/e-yantra/2025-26",
+    ({ attrs }) => attrs.href === "/achievements/e-yantra/2025-26/",
   );
   assert.ok(
     [...elements(card.node)].some(
@@ -165,6 +165,25 @@ test("the Maze Solver card and gallery use their own photos", () => {
     ["/Photos/Competitions/Maze-Workbench.jpg", "Assembling the Maze Solver Bot at the workbench"],
   ]) {
     assert.ok(season.some(({ attrs }) => attrs.src === src && attrs.alt === alt));
+  }
+});
+
+test("every certificate reserves space and links to a full-size image", () => {
+  for (const [file, nodes] of pages) {
+    const section = nodes.find(({ attrs }) => attrs.id === "certificate");
+    if (!section) continue;
+    assert.ok("data-gallery" in section.attrs, file);
+    const images = [...elements(section.node)].filter(({ tag }) => tag === "img");
+    assert.ok(images.length, file);
+    for (const { node, attrs } of images) {
+      assert.ok(Number(attrs.width) > 0 && Number(attrs.height) > 0, file);
+      assert.equal(node.parentNode.tagName, "a", file);
+      assert.equal(
+        node.parentNode.attrs.find(({ name }) => name === "href")?.value,
+        attrs.src,
+        file,
+      );
+    }
   }
 });
 
@@ -313,6 +332,8 @@ for (const [file, nodes] of pages) {
         const target = decodeURIComponent(url.pathname.slice(1));
         const index = target.replace(/\/?$/, "/") + "index.html";
         const destination = target === "" ? "index.html" : pages.has(index) ? index : target;
+        if (pages.has(index))
+          assert.ok(url.pathname.endsWith("/"), "Missing trailing slash on " + value);
         assert.ok(files.has(destination), "Missing target " + value);
         if (url.hash && pages.has(destination)) {
           const id = decodeURIComponent(url.hash.slice(1));

@@ -65,9 +65,13 @@ export default function AutonomousSBRPage() {
       <RelatedResearch project="AutonomousSBR" />
 
       <Certificates
-        zoomable
         pages={[
-          { src: "/Photos/eYantra/Certificate_Page1.png", alt: "Autonomous SBR Certificate" },
+          {
+            src: "/Photos/eYantra/Certificate_Page1.png",
+            width: 2480,
+            height: 3508,
+            alt: "Autonomous SBR Certificate",
+          },
         ]}
       />
     </CaseStudy>

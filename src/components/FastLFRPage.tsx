@@ -57,7 +57,7 @@ export default function FastLFRPage() {
       </StudySteps>
       <TechStack technologies={["STM32", "PID Control", "Embedded C"]} />
 
-      <Certificates zoomable {...competitionCertificates.FastLFR} />
+      <Certificates {...competitionCertificates.FastLFR} />
     </CaseStudy>
   );
 }

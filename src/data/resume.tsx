@@ -111,7 +111,7 @@ export const DATA = {
       degree: "Bachelor of Technology",
       department: "Electronics and Communication Engineering",
       logoUrl: "/Logos/AKTU.svg",
-      href: "/education/aktu",
+      href: "/education/aktu/",
       start: "Oct 2023",
       end: "Aug 2027",
     },

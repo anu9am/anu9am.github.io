@@ -79,10 +79,11 @@ export default function HTICInternshipPage() {
       />
 
       <Certificates
-        zoomable
         pages={[
           {
             src: "/Photos/IIT_Madras/Internship_Certificate_HTIC.png",
+            width: 2480,
+            height: 3508,
             alt: "IIT Madras Internship Certificate",
           },
         ]}

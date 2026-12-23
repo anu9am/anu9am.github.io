@@ -125,7 +125,7 @@ export default function Navbar() {
       <button
         type="button"
         data-theme-toggle=""
-        hidden
+        disabled
         aria-label="Dark mode"
         title="Toggle dark mode"
       >
@@ -141,17 +141,12 @@ export default function Navbar() {
         <a href="/" className="profile-brand">
           {DATA.name}
         </a>
-        <button
-          type="button"
-          className="menu-toggle"
-          hidden
-          aria-expanded="false"
-          aria-controls="main-sections"
-          aria-label="Main menu"
-        >
-          <Menu aria-hidden="true" />
-          <X aria-hidden="true" />
-        </button>
+        <details className="mobile-menu">
+          <summary className="menu-toggle" aria-controls="main-sections" aria-label="Main menu">
+            <Menu aria-hidden="true" />
+            <X aria-hidden="true" />
+          </summary>
+        </details>
         <div className="profile-sections" id="main-sections">
           {branches
             .filter(({ key }) => DATA.sections[key].enabled)

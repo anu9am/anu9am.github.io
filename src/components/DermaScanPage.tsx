@@ -60,7 +60,7 @@ export default function DermaScanPage() {
       </StudySteps>
       <TechStack technologies={["Raspberry Pi", "CNN", "Python"]} />
 
-      <Certificates zoomable {...competitionCertificates.DermaScan} />
+      <Certificates {...competitionCertificates.DermaScan} />
     </CaseStudy>
   );
 }
