@@ -439,16 +439,20 @@ html {
   position: relative;
   isolation: isolate;
   --grid-line: #1018280b;
-  --signal: #97d3fa;
+  --signal: #7ac3ee;
+  --cart: #2b548c;
+  --pendulum: #6551d3;
   --marker: #3686ac;
-  --carrier: #d7cdf4;
+  --carrier: #b3bfe1;
   --hero-muted: #526075;
   @variant dark {
     --grid-line: #adcbff1a;
     @media (max-width: 42rem) { --grid-line: #ffffff08; }
-    --signal: #1d3f4c;
+    --signal: #30627e;
+    --cart: #94c5f1;
+    --pendulum: #bc9dff;
     --marker: #a8d5eb;
-    --carrier: #383157;
+    --carrier: #485376;
     --hero-muted: #a3acba;
   }
   overflow: hidden;
@@ -697,6 +701,14 @@ html {
   margin-block: 1.1rem 1.4rem;
 }
 
+/* Give the cart its own rail when there is no gap beside the title. */
+@media (width > 48rem) {
+  .detail-hero .hero-identity:has(img) { gap: clamp(185px, 20vw, 310px); }
+}
+@media (max-width: 48rem) {
+  .signal-hero .hero-identity:has(img) { margin-bottom: 112px; }
+}
+
 .hero-portrait {
   position: relative;
   flex: none;
@@ -766,7 +778,6 @@ html {
   .hand-description { grid-row: 3; margin-top: .75rem; }
   .hand-description p:not(.portfolio-date) { font-size: .9rem; max-width: none; }
   .hero-interests { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .signal-hero:not(.detail-hero) .signal-waves { mask-image: linear-gradient(transparent 30%, black 42%, black 54%, transparent 62%); }
   .hero-interests li { align-items: baseline; }
   .hero-interests li::before { align-self: flex-start; margin-top: .5em; }
   .hero-actions nav { width: 100%; }
@@ -813,8 +824,6 @@ html {
 .dark .detail-hero .hero-institution { color-scheme: dark; }
 
 @media (max-width: 42rem) {
-  /* The stacked portrait and actions put the title above the hero's midpoint. */
-  .signal-waves { top: -20%; }
   .detail-hero .hero-identity { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
   .detail-hero .hero-portrait { width: 140px; }
   .detail-hero .hero-institution { --mark-size: 164px; }
@@ -894,7 +903,6 @@ html {
   .hero-portrait { border-width: 2px; }
   .hero-kicker { font-size: .64rem; letter-spacing: .035em; }
   .signal-hero { background-size: 30px 30px; }
-  .signal-waves { opacity: .72; }
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
