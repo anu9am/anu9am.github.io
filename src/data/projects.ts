@@ -1,5 +1,6 @@
 export const projects = {
   OpenParametricHand: {
+    repository: "https://github.com/anu9am/Open_Parametric_Hand",
     title: "Open Parametric Hand",
     href: "/OpenParametricHand/",
     dates: "Mar 2026 – Jul 2026",
@@ -9,6 +10,7 @@ export const projects = {
     image: "/Photos/CREATE_Lab/OpenParametricHand.png",
   },
   AutonomousSBR: {
+    repository: "https://github.com/anu9am/Autonomous_Self_Balancing_Bot",
     title: "Autonomous Self-Balancing Robot",
     href: "/AutonomousSBR/",
     dates: "May 2025 – Jul 2025",
@@ -18,6 +20,7 @@ export const projects = {
     image: "/Photos/eYantra/AutoSBR.png",
   },
   MazeSolverBot: {
+    repository: "https://github.com/anu9am/MazeSolver_Bot",
     title: "Maze Solver Bot",
     href: "/MazeSolverBot/",
     dates: "Aug 2025 – Mar 2026",
@@ -27,6 +30,7 @@ export const projects = {
     image: "/Photos/Projects/MazeSolver/MazeSolverBot.png",
   },
   BalancingBuilderBot: {
+    repository: "https://github.com/anu9am/Balancing_Builder_Bot",
     title: "Balancing Builder Bot",
     href: "/BalancingBuilderBot/",
     dates: "Aug 2024 – Mar 2025",
@@ -36,6 +40,7 @@ export const projects = {
     image: "/Photos/Projects/BalancingBuilder/BalancingBuilderBot.png",
   },
   FastLFR: {
+    repository: "https://github.com/anu9am/Fast_Line_Follower",
     title: "Fast Line Follower",
     href: "/FastLFR/",
     dates: "Aug 2025 – Sep 2025",
@@ -45,6 +50,7 @@ export const projects = {
     image: "/Photos/Projects/LineFollower/LineFollowerRobot.png",
   },
   DermaScan: {
+    repository: "https://github.com/anu9am/Derma_Scan",
     title: "Derma Scan",
     href: "/DermaScan/",
     dates: "Sep 2024 – Oct 2024",

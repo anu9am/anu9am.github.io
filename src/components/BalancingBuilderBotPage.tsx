@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import { competitionCertificates } from "@/data/competitionCertificates";
 import CaseStudy from "@/components/detail/CaseStudy";
 import { projects } from "@/data/projects";
@@ -21,6 +22,7 @@ export default function BalancingBuilderBotPage() {
         ["project-details", "Tilt estimation"],
         ["simulation", "Simulation"],
         ["integration", "Gripper"],
+        ["experiments", "Results"],
         ["hardware-stack", "Hardware"],
         ["certificate", "Certificate"],
         ["team", "Team"],
@@ -134,6 +136,7 @@ export default function BalancingBuilderBotPage() {
           ]}
         />
       </section>
+      <ProjectEvidence project="BalancingBuilderBot" />
       <TechStack
         technologies={[
           "PID & LQR Control",

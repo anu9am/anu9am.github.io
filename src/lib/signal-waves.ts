@@ -7,6 +7,10 @@ function attachWaves(canvas: HTMLCanvasElement) {
   if (!ctx) return;
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const desktop = matchMedia("(width > 48rem)");
+  const hero = canvas.closest(".signal-hero");
+  const image = hero?.querySelector(".hero-identity img");
+  let center = 0;
   let width = 0;
   let height = 0;
   let phase = 0;
@@ -18,7 +22,6 @@ function attachWaves(canvas: HTMLCanvasElement) {
 
   const draw = () => {
     if (!width || !height) return;
-    const center = height / 2;
     const amplitude = height * 0.16;
     ctx.clearRect(0, 0, width, height);
 
@@ -75,6 +78,12 @@ function attachWaves(canvas: HTMLCanvasElement) {
   const resize = () => {
     width = canvas.offsetWidth;
     height = canvas.offsetHeight;
+    // Measure only on layout changes. Keep the mobile wave in its original position.
+    center = height / 2;
+    if (desktop.matches && image) {
+      const bounds = image.getBoundingClientRect();
+      center = bounds.top + bounds.height / 2 - canvas.getBoundingClientRect().top;
+    }
     const scale = window.devicePixelRatio || 1;
     canvas.width = width * scale;
     canvas.height = height * scale;
@@ -91,7 +100,12 @@ function attachWaves(canvas: HTMLCanvasElement) {
   };
 
   readColors();
-  new ResizeObserver(resize).observe(canvas);
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  if (image) {
+    observer.observe(image);
+    hero?.querySelectorAll(".hero-kicker, .hero-identity").forEach((el) => observer.observe(el));
+  }
   new MutationObserver(readColors).observe(document.documentElement, {
     attributeFilter: ["class"],
   });

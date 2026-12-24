@@ -1,3 +1,4 @@
+import { seasonHref } from "./achievements";
 import { Icons } from "@/components/icons";
 import { CircuitBoard } from "lucide-react";
 
@@ -146,7 +147,11 @@ export const DATA = {
       searchUrl:
         "https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationStatus",
       applicationNumber: "202511061177",
-      date: "Filed Jun 2025",
+      applicant: "KIET Group of Institutions",
+      filed: "26 Jun 2025",
+      published: "11 Jul 2025",
+      journalUrl:
+        "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%5CPAT%5C2025%5C28_2025%5COfficial+Journal+%2828-2025%29+11.07.2025%29+1st+part.pdf#page=109",
       logoUrl: "/Logos/Patent.svg",
     },
   ],
@@ -155,18 +160,28 @@ export const DATA = {
       title: "Global Soft Robotics Day 2026 (IEEE RAS Technical Committee on Soft Robotics)",
       role: "Co-Lead, India Hub",
       date: "20 Nov 2026",
-      location: "Delhi-NCR, India",
+      location: "IDEA Lab, KIET Deemed to be University",
+      links: [
+        {
+          label: "IEEE RAS hub listing",
+          href: "https://www.ieee-ras.org/ieee-ras-soft-robotics-day/",
+        },
+      ],
       description:
-        "Co-led the India Hub at KIET Deemed to be University. I coordinated speakers, presentations by early-career researchers and national outreach with hubs in Switzerland, the USA, Mexico, Australia and Nigeria.",
+        "I coordinated speakers and presentations by early-career researchers for the in-person event at KIET. I worked with five international hubs and invited participants from across India.",
       logoUrl: "/Logos/IEEE.svg",
     },
     {
       title: "e-Yantra Mentorship",
+      links: [
+        { label: "Balancing Builder · 2024–25", href: seasonHref("2024-25") },
+        { label: "Maze Solver · 2025–26", href: seasonHref("2025-26") },
+      ],
       role: "Mentor",
       date: "eYRC 2025–26",
       location: "KIET Group of Institutions",
       description:
-        "I organised several sessions at KIET for junior students and robotics enthusiasts interested in the e-Yantra Robotics Competition (eYRC). Drawing on our two entries, I walked them through the steps from simulation to a working robot. Both teams we mentored in 2025–26 shared their experiences. One placed second in the final, and the other finished in the top 10.",
+        "I ran sessions for junior students and robotics enthusiasts at KIET. I used our Balancing Builder and Maze Solver entries to show how we moved from simulation to hardware. Both teams we mentored in 2025–26 shared their own experiences. One placed second in the final and the other finished in the top 10.",
       logoUrl: "/Logos/eYantra.svg",
     },
   ],

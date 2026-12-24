@@ -21,7 +21,9 @@ export default function WorkSection() {
                   />
                 </a>
               </h3>
-              <p className="text-sm text-muted-foreground">{work.location}</p>
+              <p className="text-sm text-muted-foreground">
+                {work.location} · {work.mode}
+              </p>
             </div>
             <p className="portfolio-date md:shrink-0">{internshipDates(work)}</p>
           </div>

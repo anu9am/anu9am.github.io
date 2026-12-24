@@ -6,19 +6,18 @@ import {
   formatBibTeX,
   preprintDoi,
   type Publication,
-  type Preprint,
 } from "@/data/publications";
 
-function PublicationCard({ paper }: { paper: Publication | Preprint }) {
+function PublicationCard({ paper }: { paper: Publication }) {
   const project = projects[paper.relatedProject];
   return (
-    <article id={paper.id} className="portfolio-entry">
+    <article id={paper.id} className="portfolio-entry" data-publication-status={paper.status}>
       <img src={paper.logoUrl} alt="" className="homepage-logo" />
-      <div className="flex flex-col-reverse gap-1 md:flex-row md:items-baseline md:justify-between md:gap-5">
-        <p className="text-xs font-medium leading-relaxed text-muted-foreground md:text-sm">
-          {paper.conference}
-        </p>
-        <time className="portfolio-date">{paper.year}</time>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="portfolio-date">
+          {paper.venue} <time>{paper.year}</time>
+        </span>
+        <span className="paper-status">{paper.status}</span>
       </div>
       <div className="entry-body">
         <h4 className="entry-title max-w-[80ch]">{paper.title}</h4>
@@ -36,8 +35,15 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
           ))}
           {paper.equalContributors && <span className="block text-xs">* Equal contribution</span>}
         </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {paper.status === "Under review" && "Submitted to the "}
+          {paper.conference}
+        </p>
+        <p className="mt-3 max-w-[82ch] text-pretty text-sm leading-relaxed">
+          {paper.contribution}
+        </p>
         <div className="paper-actions mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6">
-          {"arxiv" in paper && (
+          {paper.status === "Accepted and presented" && (
             <>
               <a
                 href={"https://doi.org/" + preprintDoi(paper)}
@@ -58,17 +64,18 @@ function PublicationCard({ paper }: { paper: Publication | Preprint }) {
               </a>
               <CopyButton
                 text={formatBibTeX(paper)}
-                label={"Copy BibTeX for " + paper.title}
+                label={"Copy BibTeX for the arXiv preprint of " + paper.title}
                 kind="BibTeX"
               />
             </>
           )}
-          <a href={project.href} className="research-link" title={project.title}>
-            <span>
-              <span className="max-[380px]:sr-only">Related </span>
-              <span className="max-[380px]:capitalize">project</span>
-              <span className="sr-only"> {project.title}</span>
-            </span>
+          <a
+            href={project.href + "#" + paper.projectAnchor}
+            className="research-link"
+            title={project.title}
+          >
+            {paper.arxiv ? "Experimental results" : "Grasp tests"}
+            <span className="sr-only"> for {paper.title}</span>
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -83,6 +90,11 @@ export default function PublicationsSection() {
       <h3 className="flex items-center gap-4 text-balance text-sm font-semibold after:h-px after:flex-1 after:bg-border">
         {group.category}
       </h3>
+      {group.items[0]?.arxiv && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          BibTeX cites the arXiv versions of these papers.
+        </p>
+      )}
       <div className="divide-y">
         {group.items.map((paper) => (
           <PublicationCard key={paper.id} paper={paper} />

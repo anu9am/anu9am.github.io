@@ -445,3 +445,70 @@ test("BibTeX copy buttons match the citation files and research metadata", () =>
     assert.ok([...elements(preprint.node)].some(({ attrs }) => attrs.alt === "arXiv"));
   }
 });
+
+test("publication status, preprint actions and project evidence agree", () => {
+  const home = pages.get("index.html");
+  const papers = home.filter(({ attrs }) => "data-publication-status" in attrs);
+  assert.equal(papers.length, 3);
+  for (const { node, attrs } of papers) {
+    const parts = [...elements(node)];
+    const underReview = attrs["data-publication-status"] === "Under review";
+    const hasPreprint = parts.some(({ attrs }) =>
+      attrs.href?.startsWith("https://doi.org/10.48550/arXiv."),
+    );
+    const hasCitation = parts.some(({ attrs }) => attrs["data-clipboard"] === "BibTeX");
+    assert.equal(hasPreprint, !underReview, attrs.id);
+    assert.equal(hasCitation, !underReview, attrs.id);
+    const evidence = parts.find(
+      ({ attrs }) => attrs.href?.startsWith("/") && attrs.href.includes("#"),
+    );
+    assert.ok(evidence, attrs.id);
+    const [route, id] = evidence.attrs.href.split("#");
+    const section = pages.get(route.slice(1) + "index.html").find(({ attrs }) => attrs.id === id);
+    assert.ok(section, attrs.id);
+    if (hasPreprint) {
+      const result = [...elements(section.node)];
+      assert.ok(result.some(({ tag }) => tag === "table"));
+      assert.ok(result.some(({ attrs }) => attrs.href?.startsWith("https://arxiv.org/pdf/")));
+    }
+  }
+});
+
+test("each featured or expanded project has a diagram, results and project documentation", () => {
+  const home = pages.get("index.html");
+  const list = home.find(({ attrs }) => attrs.id === "projects");
+  const links = [...elements(list.node)].filter(
+    ({ tag, attrs }) => tag === "a" && attrs.href.startsWith("/"),
+  );
+  assert.equal(links.length, 6);
+  const repositories = new Set();
+  for (const {
+    attrs: { href },
+  } of links) {
+    const detail = pages.get(href.slice(1) + "index.html");
+    const results = detail.find(({ attrs }) => attrs.id === "experiments");
+    assert.ok(results, href);
+    assert.ok(
+      [...elements(results.node)].some(({ attrs }) => attrs.class === "system-diagram"),
+      href,
+    );
+    const repository = detail.find(({ attrs }) =>
+      attrs.href?.startsWith("https://github.com/anu9am/"),
+    );
+    assert.ok(repository, href);
+    repositories.add(repository.attrs.href);
+  }
+  assert.equal(repositories.size, links.length);
+});
+
+test("the patent number can be copied and checked against the published journal", () => {
+  const section = pages.get("index.html").find(({ attrs }) => attrs.id === "patent");
+  const items = [...elements(section.node)];
+  const control = items.find(({ attrs }) => attrs["data-clipboard"] === "Application number");
+  assert.ok(
+    [...elements(control.node)].some(({ attrs }) => attrs["data-copy-text"] === "202511061177"),
+  );
+  assert.ok(
+    items.some(({ attrs }) => attrs.href?.startsWith("https://search.ipindia.gov.in/IPOJournal/")),
+  );
+});

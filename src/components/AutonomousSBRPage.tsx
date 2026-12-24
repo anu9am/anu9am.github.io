@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import RelatedResearch from "@/components/detail/RelatedResearch";
 import { projects } from "@/data/projects";
 import { internships } from "@/data/internships";
@@ -13,6 +14,7 @@ export default function AutonomousSBRPage() {
       sections={[
         ["in-a-nutshell", "Overview"],
         ["project-details", "Navigation"],
+        ["experiments", "Results"],
         ["related-research", "Research"],
         ["certificate", "Certificate"],
       ]}
@@ -66,6 +68,7 @@ export default function AutonomousSBRPage() {
       >
         <NavigationDemos />
       </StudySteps>
+      <ProjectEvidence project="AutonomousSBR" />
       <TechStack technologies={["Python", "C++", "OpenCV", "LQR & PID", "MPU6050"]} />
 
       <RelatedResearch project="AutonomousSBR" />

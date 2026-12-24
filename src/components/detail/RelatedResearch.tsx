@@ -4,8 +4,8 @@ import type { projects } from "@/data/projects";
 import SectionBadge from "@/components/SectionBadge";
 
 export default function RelatedResearch({ project }: { project: keyof typeof projects }) {
-  const papers = publicationGroups.flatMap(({ items, category }) =>
-    items.filter((paper) => paper.relatedProject === project).map((paper) => ({ paper, category })),
+  const papers = publicationGroups.flatMap(({ items }) =>
+    items.filter((paper) => paper.relatedProject === project),
   );
   if (!papers.length) return null;
 
@@ -13,9 +13,11 @@ export default function RelatedResearch({ project }: { project: keyof typeof pro
     <section id="related-research">
       <SectionBadge label="Related research" />
       <ul className="divide-y divide-border">
-        {papers.map(({ paper, category }) => (
+        {papers.map((paper) => (
           <li key={paper.id} className="py-3">
-            <p className="text-xs font-medium text-muted-foreground">{category}</p>
+            <p className="text-xs font-medium text-muted-foreground">
+              {paper.venue} {paper.year} · {paper.status}
+            </p>
             <a href={"/#" + paper.id} className="research-link justify-between w-full py-2">
               {paper.title}
               <ArrowRight aria-hidden="true" className="size-4" />

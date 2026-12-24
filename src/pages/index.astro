@@ -26,6 +26,7 @@ const profile = {
     "@type": "ScholarlyArticle",
     name: paper.title,
     author: paper.authors.map((name) => ({ "@type": "Person", name })),
+    abstract: paper.contribution,
     identifier: preprintDoi(paper),
     url: "https://doi.org/" + preprintDoi(paper),
   })),

@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import { competitionCertificates } from "@/data/competitionCertificates";
 import { achievementDetails, achievementHref } from "@/data/achievements";
 import { projects } from "@/data/projects";
@@ -14,6 +15,7 @@ export default function FastLFRPage() {
       sections={[
         ["in-a-nutshell", "Overview"],
         ["project-details", "Steering"],
+        ["experiments", "Results"],
         ["tech-stack", "Tools"],
         ["certificate", "Certificate"],
       ]}
@@ -61,6 +63,7 @@ export default function FastLFRPage() {
       >
         <RobotFigures figures={[event.photos[2], event.photos[3]]} />
       </StudySteps>
+      <ProjectEvidence project="FastLFR" />
       <TechStack technologies={["STM32", "PID Control", "Embedded C"]} />
 
       <Certificates {...competitionCertificates.FastLFR} />

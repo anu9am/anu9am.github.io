@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import { competitionCertificates } from "@/data/competitionCertificates";
 import CaseStudy from "@/components/detail/CaseStudy";
 import { projects } from "@/data/projects";
@@ -20,6 +21,7 @@ export default function MazeSolverBotPage() {
         ["project-details", "Navigation"],
         ["sampling", "Sampling"],
         ["validation", "Testing"],
+        ["experiments", "Results"],
         ["hardware-stack", "Hardware"],
         ["certificate", "Certificate"],
         ["team", "Team"],
@@ -148,6 +150,7 @@ export default function MazeSolverBotPage() {
           ]}
         />
       </section>
+      <ProjectEvidence project="MazeSolverBot" />
       <TechStack
         technologies={["Verilog HDL", "Intel Quartus Prime", "Autodesk Fusion", "KiCad"]}
       />

@@ -9,8 +9,8 @@ export default function EducationSection() {
           key={item.school}
           href={item.href}
           logo={item.logoUrl}
-          title={item.school}
-          context={item.college}
+          title={item.college}
+          context={"Affiliated with " + item.school}
           date={item.start + " – " + item.end + " (expected)"}
         >
           <p className="entry-description mt-2">

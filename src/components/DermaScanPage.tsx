@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import { competitionCertificates } from "@/data/competitionCertificates";
 import { achievementDetails, achievementHref } from "@/data/achievements";
 import { projects } from "@/data/projects";
@@ -14,6 +15,7 @@ export default function DermaScanPage() {
       sections={[
         ["in-a-nutshell", "Overview"],
         ["project-details", "Image processing"],
+        ["experiments", "Results"],
         ["tech-stack", "Tools"],
         ["certificate", "Certificate"],
       ]}
@@ -64,6 +66,7 @@ export default function DermaScanPage() {
       >
         <RobotFigures figures={event.photos} />
       </StudySteps>
+      <ProjectEvidence project="DermaScan" />
       <TechStack technologies={["Raspberry Pi", "CNN", "Python"]} />
 
       <Certificates {...competitionCertificates.DermaScan} />

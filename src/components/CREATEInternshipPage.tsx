@@ -46,8 +46,8 @@ export default function CREATEInternshipPage() {
         <p className="mt-3 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground">
           The original hand closes when a person pulls its tendons. At CREATE Lab I developed a way
           to pull those same tendons with motors, so a spoken command could move several fingers
-          together. We completed the hardware in July 2026 and continue to collaborate on the
-          manuscript submitted to IEEE RoboSoft 2027.
+          together. I worked with Prof. Josie Hughes and Dr. Kieran Gilday on the interface between
+          the printed hand and its actuators.
         </p>
       </section>
       <StudySteps

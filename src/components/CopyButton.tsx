@@ -3,7 +3,7 @@ import { Check, Copy } from "lucide-react";
 interface Props {
   text: string;
   label: string;
-  kind: "BibTeX" | "Email";
+  kind: "BibTeX" | "Email" | "Application number";
 }
 
 export default function CopyButton({ text, label, kind }: Props) {
@@ -17,7 +17,7 @@ export default function CopyButton({ text, label, kind }: Props) {
         aria-label={label}
         title={label}
         className={
-          citation
+          kind !== "Email"
             ? "group research-link cursor-pointer"
             : "group size-10 rounded-full border bg-background cursor-pointer hover:bg-muted"
         }
@@ -28,6 +28,7 @@ export default function CopyButton({ text, label, kind }: Props) {
           className="size-4 mx-auto hidden group-data-[copied]:block text-emerald-700 dark:text-emerald-400"
         />
         {citation && "BibTeX"}
+        {kind === "Application number" && "Copy number"}
       </button>
       <span role="status" className="sr-only" />
       {citation && (

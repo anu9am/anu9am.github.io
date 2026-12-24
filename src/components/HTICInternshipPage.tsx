@@ -1,3 +1,4 @@
+import SystemDiagram from "@/components/detail/SystemDiagram";
 import CaseStudy from "@/components/detail/CaseStudy";
 import StudySteps from "@/components/detail/StudySteps";
 import { internships } from "@/data/internships";
@@ -51,22 +52,15 @@ export default function HTICInternshipPage() {
           ],
         ]}
       >
-        <aside className="rounded-xl border bg-muted/30 p-6">
-          <h3 className="portfolio-date">Signal path</h3>
-          <ol className="mt-3 divide-y">
-            {[
-              ["Electrodes", "Measure changes in tissue impedance"],
-              ["MAX30009", "Acquire the signal with adjustable gain"],
-              ["Signal conditioning", "Remove offset, drift and high-frequency noise"],
-              ["Waveform analysis", "Compare beat patterns across recordings"],
-            ].map(([stage, purpose]) => (
-              <li key={stage} className="py-3">
-                <strong className="font-semibold">{stage}</strong>
-                <p className="mt-1 text-sm text-muted-foreground">{purpose}</p>
-              </li>
-            ))}
-          </ol>
-        </aside>
+        <SystemDiagram
+          title="Bioimpedance signal path"
+          stages={[
+            ["Electrodes", "Measure changes in tissue impedance"],
+            ["MAX30009", "Acquire the signal with adjustable gain"],
+            ["Signal conditioning", "Correct offset and filter out drift and noise"],
+            ["Waveform analysis", "Compare beat patterns across recordings"],
+          ]}
+        />
       </StudySteps>
       <section id="photos" className="border-l-2 pl-4 text-sm text-muted-foreground">
         <p>The signal analysis demo and photos from ACT Lab will be added soon.</p>

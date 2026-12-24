@@ -1,3 +1,4 @@
+import ProjectEvidence from "@/components/detail/ProjectEvidence";
 import RelatedResearch from "@/components/detail/RelatedResearch";
 import { projects } from "@/data/projects";
 import { internships } from "@/data/internships";
@@ -13,6 +14,7 @@ export default function OpenParametricHandPage() {
       sections={[
         ["in-a-nutshell", "Overview"],
         ["project-details", "Grasp control"],
+        ["experiments", "Results"],
         ["tech-stack", "Tools"],
         ["related-research", "Research"],
         ["certificate", "Certificate"],
@@ -71,6 +73,7 @@ export default function OpenParametricHandPage() {
         We completed the hardware in July 2026. Our collaboration with CREATE Lab continues on the
         manuscript submitted to IEEE RoboSoft 2027.
       </p>
+      <ProjectEvidence project="OpenParametricHand" />
       <TechStack
         technologies={[
           "C++",

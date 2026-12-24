@@ -69,7 +69,7 @@ export default function HomePage() {
         <p className="hero-description">{DATA.description}</p>
         <a className="hero-degree" href="#education">
           <span>
-            B.Tech. in {degree.department} · Expected {degree.end}
+            B.Tech. in {degree.department} at KIET · Expected {degree.end}
           </span>
           <ArrowDown aria-hidden="true" className="size-3.5 shrink-0" />
         </a>
